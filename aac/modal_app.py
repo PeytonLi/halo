@@ -34,7 +34,7 @@ train_image = (
             "PYTHONPATH": "/workspace",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
             "HF_HOME": "/mnt/halo/hf",
-            "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
+            "HF_DATASETS_CACHE": "/root/hf-datasets",  # container disk: map shards read back across processes
             "TMPDIR": "/mnt/halo/tmp",
             "HALO_DATA_ROOT": "/mnt/halo",
         }
@@ -145,8 +145,7 @@ def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int) -> dict
 def train(model: str, tag: str, overrides: list[str]) -> str:
     """Offline GRPO with LoRA on runs/<tag>/rows.jsonl, then merge; returns the merged model's Volume path."""
     run_dir = Path("/mnt/halo/aac/runs") / tag
-    for sub in ("hf/datasets", "tmp"):
-        (Path("/mnt/halo") / sub).mkdir(parents=True, exist_ok=True)
+    Path("/mnt/halo/tmp").mkdir(parents=True, exist_ok=True)
     config = yaml.safe_load(Path(RECIPE).read_text())
     config |= {
         "model_name_or_path": model,
