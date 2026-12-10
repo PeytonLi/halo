@@ -2232,3 +2232,836 @@
 {"id": "soda-test-835778", "pool": "soda-long", "context": "Yes, it was a very significant achievement for them. And it's something that we still use today in many countries around the world.", "gold": "Yes, I can see how their legacy has had a lasting impact on our world today.", "abbreviation": "yicshtlhhalioowt"}
 {"id": "soda-test-551575", "pool": "soda-long", "context": "Where are we going? Isn't this the shortcut to the restaurant?", "gold": "Yeah, I thought we could take a little detour and explore a bit before we eat.", "abbreviation": "yitwctaldaeabbwe"}
 {"id": "soda-test-6335573", "pool": "soda-long", "context": "Wow, that's incredible. Do you think others could find this fountain and gain eternal life as well?", "gold": "Yes, I think anyone could find it if they knew where to look.", "abbreviation": "yitacfiitkwtl"}
+{"id": "aac-en-ZA-223-4", "pool": "aac", "context": "But he loves it", "gold": "Love hurt him", "abbreviation": "lhh"}
+{"id": "aac-en-NZ-31-8", "pool": "aac", "context": "Absolutely! I’ll fix that.", "gold": "Lights dimmed, nice and soft", "abbreviation": "ldnas"}
+{"id": "aac-en-NZ-168-9", "pool": "aac", "context": "Like a more vibrant color?", "gold": "Yes, maybe sunny yellow or orange.", "abbreviation": "ymsyoo"}
+{"id": "aac-en-AU-176-12", "pool": "aac", "context": "Sounds perfect! Fun in summer.", "gold": "Yes, sun and sights.", "abbreviation": "ysas"}
+{"id": "aac-en-NZ-122-4", "pool": "aac", "context": "Wow, that's impressive!", "gold": "Sarah was shocked.", "abbreviation": "sws"}
+{"id": "aac-en-ZA-200-10", "pool": "aac", "context": "A real rollercoaster ride, huh?", "gold": "Hold on to your hats, folks!", "abbreviation": "hotyhf"}
+{"id": "aac-en-CA-241-3", "pool": "aac", "context": "Glad to hear that. You done eating?", "gold": "Yes, all done", "abbreviation": "yad"}
+{"id": "aac-en-ZA-102-2", "pool": "aac", "context": "Okay, do you have the number?", "gold": "Number on fridge door", "abbreviation": "nofd"}
+{"id": "aac-en-GB-1-8", "pool": "aac", "context": "That sounds exciting! When is it happening?", "gold": "Next month, I think", "abbreviation": "nmit"}
+{"id": "aac-en-CA-160-1", "pool": "aac", "context": "Hey Noah, how you doing?", "gold": "Feeling good, thanks", "abbreviation": "fgt"}
+{"id": "aac-en-GB-222-10", "pool": "aac", "context": "I love our diverse community.", "gold": "Makes life richer, more fun.", "abbreviation": "mlrmf"}
+{"id": "aac-en-AU-113-2", "pool": "aac", "context": "Okay, let's do this", "gold": "Need to be careful", "abbreviation": "ntbc"}
+{"id": "aac-en-AU-219-15", "pool": "aac", "context": "Always here for you.", "gold": "What time we leave?", "abbreviation": "wtwl"}
+{"id": "aac-en-US-199-6", "pool": "aac", "context": "Good to hear that. Safe?", "gold": "Yes, everyone is fine", "abbreviation": "yeif"}
+{"id": "aac-en-ZA-241-8", "pool": "aac", "context": "Everyone will miss her.", "gold": "Bongani crossed a line.", "abbreviation": "bcal"}
+{"id": "aac-en-NZ-256-1", "pool": "aac", "context": "Hey there! How's your afternoon going?", "gold": "I am feeling pretty good, thank you.", "abbreviation": "iafpgty"}
+{"id": "aac-en-GB-115-2", "pool": "aac", "context": "Sure, what's on your mind?", "gold": "Thinking about future family", "abbreviation": "taff"}
+{"id": "aac-en-ZA-131-6", "pool": "aac", "context": "Absolutely! It brings everyone together.", "gold": "We need more of that.", "abbreviation": "wnmot"}
+{"id": "aac-en-NZ-13-17", "pool": "aac", "context": "Exactly! Strength in diversity", "gold": "Liam would love that", "abbreviation": "lwlt"}
+{"id": "aac-en-AU-251-4", "pool": "aac", "context": "Alright, coming right up!", "gold": "Can we watch movie", "abbreviation": "cwwm"}
+{"id": "aac-en-US-45-8", "pool": "aac", "context": "Nosy can be good! At least they care.", "gold": "Sure, as long as they don’t show up uninvited.", "abbreviation": "salatdsuu"}
+{"id": "aac-en-CA-107-5", "pool": "aac", "context": "Classic Olivia, right?", "gold": "Always losing stuff.", "abbreviation": "als"}
+{"id": "aac-en-ZA-242-9", "pool": "aac", "context": "Living the cracker dream!", "gold": "Crackers or nothing, right?", "abbreviation": "conr"}
+{"id": "aac-en-AU-165-6", "pool": "aac", "context": "Oh no! Did it get worse?", "gold": "More water today.", "abbreviation": "mwt"}
+{"id": "aac-en-AU-102-4", "pool": "aac", "context": "Got it. Do you have a towing service in mind, or do you want me to help you find one?", "gold": "I have a number for a local tow truck service, but I want to make sure they can come quickly.", "abbreviation": "ihanfalttsbiwtmstccq"}
+{"id": "aac-en-US-252-1", "pool": "aac", "context": "Hey Andrew, how's lunch?", "gold": "Eating hamburger now", "abbreviation": "ehn"}
+{"id": "aac-en-GB-60-4", "pool": "aac", "context": "Okay, I can go to shop now for you.", "gold": "Also need pain meds", "abbreviation": "anpm"}
+{"id": "aac-en-AU-124-8", "pool": "aac", "context": "Exactly! We learn from each other.", "gold": "Like food and music.", "abbreviation": "lfam"}
+{"id": "aac-en-GB-248-1", "pool": "aac", "context": "How was your day today?", "gold": "Day was good, thank you.", "abbreviation": "dwgty"}
+{"id": "aac-en-GB-104-2", "pool": "aac", "context": "What’s making you feel that way?", "gold": "Too many people", "abbreviation": "tmp"}
+{"id": "aac-en-NZ-268-14", "pool": "aac", "context": "Absolutely, chips are a must.", "gold": "Let’s invite friends.", "abbreviation": "lif"}
+{"id": "aac-en-GB-61-2", "pool": "aac", "context": "Absolutely, I’ve met gamers from all over the world.", "gold": "Multicultural teams bring new ideas", "abbreviation": "mtbni"}
+{"id": "aac-en-AU-269-1", "pool": "aac", "context": "Hey, how's it going this evening?", "gold": "I am doing okay, thanks for asking.", "abbreviation": "iadotfa"}
+{"id": "aac-en-US-294-5", "pool": "aac", "context": "That sounds great! Do you think she needs to lay down a tarp first?", "gold": "Definitely, the floor needs protection.", "abbreviation": "dtfnp"}
+{"id": "aac-en-113-9", "pool": "aac", "context": "Chicken soup at Shalom Bistro, noted! Maybe I’ll finally have some luck with my cooking attempts if I get inspired there.", "gold": "Cooking hard work", "abbreviation": "chw"}
+{"id": "aac-en-GB-12-3", "pool": "aac", "context": "That's great to hear! Any plans for today?", "gold": "I want to check on the restaurant.", "abbreviation": "iwtcotr"}
+{"id": "aac-en-GB-33-6", "pool": "aac", "context": "Haha, essential exercise!", "gold": "Also lift cup", "abbreviation": "alc"}
+{"id": "aac-en-CA-294-9", "pool": "aac", "context": "Of course! Fresh air will be nice.", "gold": "Ava loves the garden!", "abbreviation": "altg"}
+{"id": "aac-en-US-105-15", "pool": "aac", "context": "I’ll help you with that. Sleep is important. You need rest!", "gold": "Thanks, need sleep", "abbreviation": "tns"}
+{"id": "aac-en-NZ-35-8", "pool": "aac", "context": "It will be great for winter.", "gold": "Yes, warm and stylish.", "abbreviation": "ywas"}
+{"id": "aac-en-US-145-7", "pool": "aac", "context": "Food again? That's classic Jennifer!", "gold": "Different cultures food", "abbreviation": "dcf"}
+{"id": "aac-en-US-288-8", "pool": "aac", "context": "Do you feel confident?", "gold": "I feel confident", "abbreviation": "ifc"}
+{"id": "aac-en-AU-161-11", "pool": "aac", "context": "What time does he call?", "gold": "Afternoon, around 2.", "abbreviation": "aa2"}
+{"id": "aac-en-NZ-34-11", "pool": "aac", "context": "True. Anything else?", "gold": "Jack should listen", "abbreviation": "jsl"}
+{"id": "aac-en-AU-117-11", "pool": "aac", "context": "Do you think we should do more in our community?", "gold": "Yes, maybe organize a food drive.", "abbreviation": "ymoafd"}
+{"id": "aac-en-NZ-20-6", "pool": "aac", "context": "Definitely! You’ll love it.", "gold": "What about commute?", "abbreviation": "wac"}
+{"id": "aac-en-ZA-149-2", "pool": "aac", "context": "Absolutely! There are so many cultures around us.", "gold": "Yes, each culture brings something special to the table.", "abbreviation": "yecbssttt"}
+{"id": "aac-en-AU-107-3", "pool": "aac", "context": "That’s great to hear! Did you drink enough water today?", "gold": "I think I need more water.", "abbreviation": "itinmw"}
+{"id": "aac-en-US-57-5", "pool": "aac", "context": "How about breakfast? Got some toast.", "gold": "Toast sounds good.", "abbreviation": "tsg"}
+{"id": "aac-en-US-35-6", "pool": "aac", "context": "That's great to hear. What chores do you need help with?", "gold": "Maybe laundry and dishes today.", "abbreviation": "mladt"}
+{"id": "aac-en-US-75-9", "pool": "aac", "context": "What did you talk about?", "gold": "Discussed my recovery plan.", "abbreviation": "dmrp"}
+{"id": "aac-en-CA-264-12", "pool": "aac", "context": "Exactly, it's important.", "gold": "Unity in diversity.", "abbreviation": "uid"}
+{"id": "aac-en-NZ-129-3", "pool": "aac", "context": "Sounds good! Did he eat well?", "gold": "Yes, he finished everything fast.", "abbreviation": "yhfef"}
+{"id": "aac-en-GB-156-4", "pool": "aac", "context": "Do you come here often?", "gold": "Not often now", "abbreviation": "non"}
+{"id": "aac-en-GB-124-12", "pool": "aac", "context": "Oh, my favorite! George is lucky", "gold": "We both are lucky", "abbreviation": "wbal"}
+{"id": "aac-en-US-245-9", "pool": "aac", "context": "That sounds intense. Why did she do it?", "gold": "Thought it was funny.", "abbreviation": "tiwf"}
+{"id": "aac-en-ZA-147-8", "pool": "aac", "context": "Sounds important! Do you need help with anything?", "gold": "Yes, I need to gather my notes and ideas.", "abbreviation": "yintgmnai"}
+{"id": "aac-en-AU-20-5", "pool": "aac", "context": "Sure! What about the community?", "gold": "Diversity is key", "abbreviation": "dik"}
+{"id": "aac-en-AU-97-3", "pool": "aac", "context": "Did you see Noah and Olivia talking?", "gold": "Yes, about community stuff.", "abbreviation": "yacs"}
+{"id": "aac-en-CA-195-7", "pool": "aac", "context": "Sounds like a good time! Any favorite game?", "gold": "Loved playing board games!", "abbreviation": "lpbg"}
+{"id": "aac-en-CA-149-11", "pool": "aac", "context": "It’s okay to feel that way. Let’s figure it out together.", "gold": "Thanks, need support.", "abbreviation": "tns"}
+{"id": "aac-en-94-6", "pool": "aac", "context": "Perhaps when you feel better, you can get one. Having a pet can be very comforting, especially at night.", "gold": "Want dog friend", "abbreviation": "wdf"}
+{"id": "aac-en-NZ-5-7", "pool": "aac", "context": "Harper? What about?", "gold": "Asking mom for help.", "abbreviation": "amfh"}
+{"id": "aac-en-74-2", "pool": "aac", "context": "I understand. What helps you?", "gold": "Focus breath deep calm", "abbreviation": "fbdc"}
+{"id": "aac-en-CA-18-1", "pool": "aac", "context": "Hey Ava, how was your day?", "gold": "Saw new restaurant", "abbreviation": "snr"}
+{"id": "aac-en-ZA-262-10", "pool": "aac", "context": "I bet she’ll enjoy it!", "gold": "Can you help her cook?", "abbreviation": "cyhhc"}
+{"id": "aac-en-NZ-239-10", "pool": "aac", "context": "And me too, buddy", "gold": "Double scoop then", "abbreviation": "dst"}
+{"id": "aac-en-US-240-9", "pool": "aac", "context": "Sounds fun! Any favorite food?", "gold": "I love sushi.", "abbreviation": "ils"}
+{"id": "aac-en-AU-160-10", "pool": "aac", "context": "It's okay to feel this way.", "gold": "Thanks for understanding me.", "abbreviation": "tfum"}
+{"id": "aac-en-US-164-7", "pool": "aac", "context": "Some kids were bullying him. It's really sad.", "gold": "That’s not right.", "abbreviation": "tnr"}
+{"id": "aac-en-CA-280-3", "pool": "aac", "context": "Nice! Any favorites lately?", "gold": "Yes, that new series.", "abbreviation": "ytns"}
+{"id": "aac-en-CA-43-10", "pool": "aac", "context": "Oh, that’s awkward.", "gold": "Very awkward indeed.", "abbreviation": "vai"}
+{"id": "aac-en-CA-83-8", "pool": "aac", "context": "What do you mean, Sophia?", "gold": "Engage community, celebrate diversity.", "abbreviation": "eccd"}
+{"id": "aac-en-AU-244-6", "pool": "aac", "context": "Stuck? How?", "gold": "In a door.", "abbreviation": "iad"}
+{"id": "aac-en-ZA-33-4", "pool": "aac", "context": "That sounds serious. Do you know what’s wrong?", "gold": "Fever and pain", "abbreviation": "fap"}
+{"id": "aac-en-CA-67-11", "pool": "aac", "context": "That's really hurtful. Did Mia say anything back?", "gold": "Mia threatened to fight her.", "abbreviation": "mttfh"}
+{"id": "aac-en-158-10", "pool": "aac", "context": "It’s great that technology can assist you this way. If you ever need anything else, just let me know.", "gold": "Thank you kind", "abbreviation": "tyk"}
+{"id": "aac-en-ZA-263-1", "pool": "aac", "context": "Hey Themba, did you enjoy the Italian food for lunch?", "gold": "Yes, I loved the pasta and sauce.", "abbreviation": "yiltpas"}
+{"id": "aac-en-US-159-6", "pool": "aac", "context": "I see. Do you want to rest?", "gold": "Yes, need more breaks now.", "abbreviation": "ynmbn"}
+{"id": "aac-en-NZ-181-7", "pool": "aac", "context": "You remember his favorite colors?", "gold": "Yes, blue and green.", "abbreviation": "ybag"}
+{"id": "aac-en-NZ-90-7", "pool": "aac", "context": "You can't just eat people!", "gold": "Harper is hungry, you know.", "abbreviation": "hihyk"}
+{"id": "aac-en-97-6", "pool": "aac", "context": "I don’t get it. Why can’t you just say something simple?", "gold": "Simple posts do not express what I truly feel inside.", "abbreviation": "spdnewitfi"}
+{"id": "aac-en-AU-101-12", "pool": "aac", "context": "That's a good goal. We will stick to it.", "gold": "Thanks for help.", "abbreviation": "tfh"}
+{"id": "aac-en-US-58-14", "pool": "aac", "context": "Absolutely! Anything else on your mind?", "gold": "No, just enjoying the evening.", "abbreviation": "njete"}
+{"id": "aac-en-CA-35-8", "pool": "aac", "context": "Of course, I can do that", "gold": "Thanks for staying", "abbreviation": "tfs"}
+{"id": "aac-en-AU-201-1", "pool": "aac", "context": "Hey there! How are you doing tonight?", "gold": "I am okay, thank you.", "abbreviation": "iaoty"}
+{"id": "aac-en-GB-201-8", "pool": "aac", "context": "That sounds tough. How can I help?", "gold": "Monitor her intake", "abbreviation": "mhi"}
+{"id": "aac-en-US-24-12", "pool": "aac", "context": "I’ll bet it’ll be the talk of the town. Everyone's gonna want a tour!", "gold": "Famous lime room", "abbreviation": "flr"}
+{"id": "aac-en-GB-154-2", "pool": "aac", "context": "Good idea, it helps digestion and reduces choking risk.", "gold": "Drink water often", "abbreviation": "dwo"}
+{"id": "aac-en-NZ-264-4", "pool": "aac", "context": "Food is the best part! What's your fave?", "gold": "Kumara fries, so yum!", "abbreviation": "kfsy"}
+{"id": "aac-en-NZ-284-2", "pool": "aac", "context": "Really? What did she say?", "gold": "Told him to keep going", "abbreviation": "thtkg"}
+{"id": "aac-en-NZ-278-15", "pool": "aac", "context": "Isla's journey inspires us all", "gold": "She is strong, motivates me too", "abbreviation": "sismmt"}
+{"id": "aac-en-NZ-27-8", "pool": "aac", "context": "She sure does. Do you think James would accept help?", "gold": "Yes, he friendly.", "abbreviation": "yhf"}
+{"id": "aac-en-US-185-5", "pool": "aac", "context": "Of course, it’s always James. What did he say?", "gold": "James is funny", "abbreviation": "jif"}
+{"id": "aac-en-US-130-7", "pool": "aac", "context": "What’s the plan for lunch? Wait, let me guess… more couch?", "gold": "Only if I can snack while I’m there.", "abbreviation": "oiicswit"}
+{"id": "aac-en-GB-20-5", "pool": "aac", "context": "Does she enjoy it?", "gold": "Yes, loves food.", "abbreviation": "ylf"}
+{"id": "aac-en-NZ-4-8", "pool": "aac", "context": "That’s really helpful", "gold": "Hannah sees better now", "abbreviation": "hsbn"}
+{"id": "aac-en-US-226-3", "pool": "aac", "context": "Glad to hear that! So, what's up with Susan's seat?", "gold": "She keeps taking my seat!", "abbreviation": "sktms"}
+{"id": "aac-en-GB-51-10", "pool": "aac", "context": "Same here, it’s enriching.", "gold": "Glad we have this mix.", "abbreviation": "gwhtm"}
+{"id": "aac-en-GB-198-2", "pool": "aac", "context": "Oh no, really? Why not?", "gold": "Busy with other job", "abbreviation": "bwoj"}
+{"id": "aac-en-AU-178-10", "pool": "aac", "context": "Sure, I’ll get that on for you", "gold": "Mom rocks me", "abbreviation": "mrm"}
+{"id": "aac-en-NZ-76-8", "pool": "aac", "context": "Maybe they are busy?", "gold": "I think they don't want to help.", "abbreviation": "ittdwth"}
+{"id": "aac-en-GB-56-9", "pool": "aac", "context": "That’s so sweet! Makes things easier for everyone.", "gold": "Definitely, happy atmosphere here.", "abbreviation": "dhah"}
+{"id": "aac-en-GB-69-4", "pool": "aac", "context": "Good idea! She'll love that.", "gold": "Can I pick colors?", "abbreviation": "cipc"}
+{"id": "aac-en-AU-247-2", "pool": "aac", "context": "Yeah, he got a job there. Big change, huh?", "gold": "When he leaving?", "abbreviation": "whl"}
+{"id": "aac-en-AU-98-9", "pool": "aac", "context": "Yeah, he cares a lot.", "gold": "Did they talk much?", "abbreviation": "dttm"}
+{"id": "aac-en-AU-60-1", "pool": "aac", "context": "Hey, how was your day?", "gold": "Day was good, thanks for asking.", "abbreviation": "dwgtfa"}
+{"id": "aac-en-AU-53-6", "pool": "aac", "context": "I understand. What next?", "gold": "Maybe talk to him", "abbreviation": "mtth"}
+{"id": "aac-en-NZ-215-4", "pool": "aac", "context": "Totally understand. Let’s be extra careful.", "gold": "Can you help me with lunch?", "abbreviation": "cyhmwl"}
+{"id": "aac-en-GB-105-4", "pool": "aac", "context": "Duran Duran, excellent choice! Their style was quite unique back then. Are you a big fan of their music?", "gold": "Yes, lot memories with songs.", "abbreviation": "ylmws"}
+{"id": "aac-en-CA-50-6", "pool": "aac", "context": "Absolutely! Any experiences to share?", "gold": "Went to festival last month.", "abbreviation": "wtflm"}
+{"id": "aac-en-US-28-4", "pool": "aac", "context": "Got it. Let me grab it.", "gold": "I like bright pink.", "abbreviation": "ilbp"}
+{"id": "aac-en-CA-45-10", "pool": "aac", "context": "Hey, that was one time! One time!", "gold": "Sure, if you say so.", "abbreviation": "siyss"}
+{"id": "aac-en-NZ-203-9", "pool": "aac", "context": "Yeah, like the Māori and Pasifika cultures", "gold": "Learn from each other", "abbreviation": "lfeo"}
+{"id": "aac-en-US-97-13", "pool": "aac", "context": "Did you dance?", "gold": "Yes, so fun", "abbreviation": "ysf"}
+{"id": "aac-en-CA-271-7", "pool": "aac", "context": "How was that? Did you talk about food?", "gold": "Yes, love their food", "abbreviation": "yltf"}
+{"id": "aac-en-AU-8-6", "pool": "aac", "context": "Sure! Anything specific?", "gold": "Chips and juice boxes.", "abbreviation": "cajb"}
+{"id": "aac-en-ZA-284-6", "pool": "aac", "context": "That sounds good. What kind of stories?", "gold": "Nkosi’s lessons, values, and love.", "abbreviation": "nlval"}
+{"id": "aac-en-AU-109-9", "pool": "aac", "context": "What else does he need?", "gold": "More time, more support.", "abbreviation": "mtms"}
+{"id": "aac-en-ZA-159-8", "pool": "aac", "context": "Right? It’s like she knows you well. And she always keeps things positive.", "gold": "Makes hard days easier.", "abbreviation": "mhde"}
+{"id": "aac-en-GB-165-8", "pool": "aac", "context": "Me too. We’ll stay positive.", "gold": "Thanks for being here.", "abbreviation": "tfbh"}
+{"id": "aac-en-ZA-283-1", "pool": "aac", "context": "Hey, how's your day going?", "gold": "Tired but okay, thanks.", "abbreviation": "tbot"}
+{"id": "aac-en-US-264-9", "pool": "aac", "context": "Coming right up! Smells good!", "gold": "I can’t wait for it.", "abbreviation": "icwfi"}
+{"id": "aac-en-US-42-2", "pool": "aac", "context": "Sure, I can get that for you. Want it cold or room temperature?", "gold": "Cold water please", "abbreviation": "cwp"}
+{"id": "aac-en-US-206-1", "pool": "aac", "context": "Hey Andrew, got any calls today?", "gold": "Yeah, tons of fun calls.", "abbreviation": "ytofc"}
+{"id": "aac-en-GB-153-2", "pool": "aac", "context": "Wow, really? Shocking!", "gold": "Thomas never wins", "abbreviation": "tnw"}
+{"id": "aac-en-164-6", "pool": "aac", "context": "Exactly. It will be a nice chance to connect with others. Did you want to help set up the event?", "gold": "Help set up", "abbreviation": "hsu"}
+{"id": "aac-en-182-6", "pool": "aac", "context": "Thank you for letting me know. I will make sure your food is ready within 20 minutes so you have time to eat and prepare for your trip.", "gold": "Thanks help quick", "abbreviation": "thq"}
+{"id": "aac-en-US-197-2", "pool": "aac", "context": "Good morning, Michael! How did you sleep?", "gold": "Slept okay, thanks.", "abbreviation": "sot"}
+{"id": "aac-en-CA-96-8", "pool": "aac", "context": "Do you want to check?", "gold": "Yes, please help me.", "abbreviation": "yphm"}
+{"id": "aac-en-CA-62-6", "pool": "aac", "context": "Of course! What do you need?", "gold": "Open bag chips", "abbreviation": "obc"}
+{"id": "aac-en-NZ-220-4", "pool": "aac", "context": "Right! Mutual respect is key in a team.", "gold": "Do you notice how happy she gets when we appreciate her?", "abbreviation": "dynhhsgwwah"}
+{"id": "aac-en-US-231-5", "pool": "aac", "context": "I know, right? She really loves her food.", "gold": "Orders so much food daily.", "abbreviation": "osmfd"}
+{"id": "aac-en-CA-81-2", "pool": "aac", "context": "Snacks, huh? What do you want?", "gold": "Chips and dip!", "abbreviation": "cad"}
+{"id": "aac-en-US-172-14", "pool": "aac", "context": "Festivals showcase cultures.", "gold": "Music and dance are amazing.", "abbreviation": "madaa"}
+{"id": "aac-en-ZA-236-4", "pool": "aac", "context": "What do you think helped him relax?", "gold": "Soft music played", "abbreviation": "smp"}
+{"id": "aac-en-GB-166-8", "pool": "aac", "context": "I understand. It’s tough to think about.", "gold": "I don’t want to feel like this", "abbreviation": "idwtflt"}
+{"id": "aac-en-CA-34-6", "pool": "aac", "context": "Oh really? What about?", "gold": "Painting walls different colors.", "abbreviation": "pwdc"}
+{"id": "aac-en-US-241-3", "pool": "aac", "context": "That sounds interesting! What did you see?", "gold": "Food from everywhere", "abbreviation": "ffe"}
+{"id": "aac-en-AU-111-11", "pool": "aac", "context": "Exactly! Everyone shines.", "gold": "Mia's nails sparkle", "abbreviation": "mns"}
+{"id": "aac-en-NZ-224-13", "pool": "aac", "context": "Me too. We should do something for him.", "gold": "Yeah, maybe a get well card.", "abbreviation": "ymagwc"}
+{"id": "aac-en-CA-13-3", "pool": "aac", "context": "That's great to hear! Any plans for today?", "gold": "I want to paint.", "abbreviation": "iwtp"}
+{"id": "aac-en-NZ-3-12", "pool": "aac", "context": "For sure! So many flavors and sounds.", "gold": "Love trying new foods from cultures.", "abbreviation": "ltnffc"}
+{"id": "aac-en-AU-293-15", "pool": "aac", "context": "Did he manage to get her out?", "gold": "Yes, pulled her out quickly.", "abbreviation": "yphoq"}
+{"id": "aac-en-AU-104-11", "pool": "aac", "context": "Yum! What else do you enjoy?", "gold": "Jack joins celebrations, learns more.", "abbreviation": "jjclm"}
+{"id": "aac-en-US-293-3", "pool": "aac", "context": "Nice choice! Do you want toppings?", "gold": "Yes, pepperoni and mushrooms.", "abbreviation": "ypam"}
+{"id": "aac-en-GB-207-13", "pool": "aac", "context": "Let’s take it slow. Deep breaths?", "gold": "Okay, deep breath", "abbreviation": "odb"}
+{"id": "aac-en-US-289-4", "pool": "aac", "context": "That's nice to hear! Any plans?", "gold": "Thinking about moving in.", "abbreviation": "tami"}
+{"id": "aac-en-US-254-1", "pool": "aac", "context": "Hey Joshua, how are you feeling?", "gold": "Feeling okay, thanks.", "abbreviation": "fot"}
+{"id": "aac-en-NZ-54-8", "pool": "aac", "context": "I’ll talk to him about it.", "gold": "Hope he listens this time", "abbreviation": "hhltt"}
+{"id": "aac-en-GB-108-2", "pool": "aac", "context": "What kind of items do you need to buy?", "gold": "Medicines, food, gifts", "abbreviation": "mfg"}
+{"id": "aac-en-AU-262-10", "pool": "aac", "context": "Exactly! Diverse ideas help a lot.", "gold": "Different cultures, better plans", "abbreviation": "dcbp"}
+{"id": "aac-en-US-190-4", "pool": "aac", "context": "I get that. Want me to put on a movie or something?", "gold": "No, that would just stab my interest to death too.", "abbreviation": "ntwjsmitdt"}
+{"id": "aac-en-ZA-268-5", "pool": "aac", "context": "How does this affect Thabo?", "gold": "Thabo needs to adjust plans.", "abbreviation": "tntap"}
+{"id": "aac-en-CA-297-5", "pool": "aac", "context": "That sounds great! How about some fruit too?", "gold": "Yes, fruit is good.", "abbreviation": "yfig"}
+{"id": "aac-en-US-253-9", "pool": "aac", "context": "Sounds like a great conversation!", "gold": "It was nice to catch up.", "abbreviation": "iwntcu"}
+{"id": "aac-en-NZ-270-10", "pool": "aac", "context": "I’ll get tools and fix it", "gold": "Make it quick, please", "abbreviation": "miqp"}
+{"id": "aac-en-US-91-1", "pool": "aac", "context": "Hey, Emily! How's your day?", "gold": "Good, just relaxing now.", "abbreviation": "gjrn"}
+{"id": "aac-en-NZ-79-2", "pool": "aac", "context": "You want to talk to him?", "gold": "Yes talk now", "abbreviation": "ytn"}
+{"id": "aac-en-ZA-25-7", "pool": "aac", "context": "That makes sense. Do you think it is effective?", "gold": "I have noticed some slight improvements, which is encouraging.", "abbreviation": "ihnssiwie"}
+{"id": "aac-en-GB-155-8", "pool": "aac", "context": "Yes, I know. She loves it.", "gold": "Why not my cereal?", "abbreviation": "wnmc"}
+{"id": "aac-en-ZA-37-8", "pool": "aac", "context": "Me too! Makes it so flavorful.", "gold": "Thabo shares cool stories", "abbreviation": "tscs"}
+{"id": "aac-en-CA-124-5", "pool": "aac", "context": "She offered to help James.", "gold": "Help with what?", "abbreviation": "hww"}
+{"id": "aac-en-ZA-83-11", "pool": "aac", "context": "You got it! Do you need anything else?", "gold": "No, just slice.", "abbreviation": "njs"}
+{"id": "aac-en-US-109-7", "pool": "aac", "context": "That’s great! What’s Bella doing now?", "gold": "I think she’s napping on the couch.", "abbreviation": "itsnotc"}
+{"id": "aac-en-35-2", "pool": "aac", "context": "Sure, what do you want to do?", "gold": "Play card game fast", "abbreviation": "pcgf"}
+{"id": "aac-en-ZA-266-7", "pool": "aac", "context": "I’ll look now. What kind?", "gold": "Chocolate or gummies, please.", "abbreviation": "cogp"}
+{"id": "aac-en-CA-31-4", "pool": "aac", "context": "That sounds interesting! What events did they mention?", "gold": "The multicultural festival and art fair.", "abbreviation": "tmfaaf"}
+{"id": "aac-en-AU-14-4", "pool": "aac", "context": "White will look great! Ready to start?", "gold": "Yes, start now", "abbreviation": "ysn"}
+{"id": "aac-en-ZA-255-2", "pool": "aac", "context": "That's great news", "gold": "Need more support", "abbreviation": "nms"}
+{"id": "aac-en-AU-25-12", "pool": "aac", "context": "Perfect, she will enjoy those!", "gold": "I hope she answers soon.", "abbreviation": "ihsas"}
+{"id": "aac-en-GB-256-12", "pool": "aac", "context": "I’m sure it will. You really have a talent for capturing emotions.", "gold": "I just want to show how much she means to me.", "abbreviation": "ijwtshmsmtm"}
+{"id": "aac-en-AU-65-14", "pool": "aac", "context": "Oh man, Lucas", "gold": "It's all in fun", "abbreviation": "iaif"}
+{"id": "aac-en-GB-216-1", "pool": "aac", "context": "Hey there! How's your night going?", "gold": "Not bad, just tired.", "abbreviation": "nbjt"}
+{"id": "aac-en-175-4", "pool": "aac", "context": "I would love to buy a painting from this gallery.", "gold": "Look price, choose best piece.", "abbreviation": "lpcbp"}
+{"id": "aac-en-GB-213-4", "pool": "aac", "context": "Oh wow, that's juicy. How do you know?", "gold": "Saw them together", "abbreviation": "stt"}
+{"id": "aac-en-39-6", "pool": "aac", "context": "I see. Do you often do DIY projects for this festival?", "gold": "Yes, it is a family tradition to make decorations together every year.", "abbreviation": "yiiafttmdtey"}
+{"id": "aac-en-ZA-235-2", "pool": "aac", "context": "Oh, it’s nothing really.", "gold": "No, really, serious help", "abbreviation": "nrsh"}
+{"id": "aac-en-AU-24-2", "pool": "aac", "context": "Oh really? What did they talk about?", "gold": "Community garden plans.", "abbreviation": "cgp"}
+{"id": "aac-en-US-88-4", "pool": "aac", "context": "What’s making you nervous?", "gold": "New people, new routine changes", "abbreviation": "npnrc"}
+{"id": "aac-en-GB-19-11", "pool": "aac", "context": "Right? She never learns.", "gold": "Olivia's too patient sometimes.", "abbreviation": "otps"}
+{"id": "aac-en-CA-266-5", "pool": "aac", "context": "Are you excited?", "gold": "Yes very much", "abbreviation": "yvm"}
+{"id": "aac-en-69-4", "pool": "aac", "context": "Maybe it’s jealous of the players’ speed!", "gold": "Device need coffee too.", "abbreviation": "dnct"}
+{"id": "aac-en-AU-220-2", "pool": "aac", "context": "Yeah, she has some great ones! What do you like most about them?", "gold": "She talks about her culture and food.", "abbreviation": "stahcaf"}
+{"id": "aac-en-GB-190-7", "pool": "aac", "context": "Okay, does he have a phone?", "gold": "No, he doesn't have one.", "abbreviation": "nhdho"}
+{"id": "aac-en-US-19-10", "pool": "aac", "context": "Of course! Because that’s the pinnacle of cultural understanding.", "gold": "Who needs real conversations when we can just eat tacos?", "abbreviation": "wnrcwwcjet"}
+{"id": "aac-en-NZ-209-11", "pool": "aac", "context": "That sounds like fun! Do you have a movie in mind?", "gold": "Yes, I want to see the new comedy.", "abbreviation": "yiwtstnc"}
+{"id": "aac-en-GB-59-6", "pool": "aac", "context": "Coming right up! How's your day?", "gold": "Feeling tired this morning", "abbreviation": "fttm"}
+{"id": "aac-en-ZA-171-8", "pool": "aac", "context": "You won’t be alone. I stay with you", "gold": "Promise me you stay", "abbreviation": "pmys"}
+{"id": "aac-en-NZ-77-11", "pool": "aac", "context": "Awesome! We need to keep you strong. Thinking about our community, how about we talk about different cultures later?", "gold": "Yes love cultures", "abbreviation": "ylc"}
+{"id": "aac-en-ZA-246-8", "pool": "aac", "context": "I’ll check my phone.", "gold": "Thanks, need it soon.", "abbreviation": "tnis"}
+{"id": "aac-en-US-284-1", "pool": "aac", "context": "Good morning Amanda! How did you sleep?", "gold": "Slept well last night", "abbreviation": "swln"}
+{"id": "aac-en-ZA-23-4", "pool": "aac", "context": "Totally normal! What did they say?", "gold": "Said everything looks good", "abbreviation": "selg"}
+{"id": "aac-en-CA-148-1", "pool": "aac", "context": "Good morning! Ready to chat?", "gold": "Talk about diversity", "abbreviation": "tad"}
+{"id": "aac-en-US-156-10", "pool": "aac", "context": "Sure! Do you have specific features in mind?", "gold": "I need a faster way to select words.", "abbreviation": "inafwtsw"}
+{"id": "aac-en-AU-159-4", "pool": "aac", "context": "Exactly. Some cultures celebrate death, right?", "gold": "Funerals, parties, all kinds.", "abbreviation": "fpak"}
+{"id": "aac-en-GB-189-7", "pool": "aac", "context": "Oh nice! What did you think about that Japanese film?", "gold": "Interesting story good acting", "abbreviation": "isga"}
+{"id": "aac-en-GB-305-8", "pool": "aac", "context": "Oh nice! Tell her I said hi!", "gold": "Sarah says hello back.", "abbreviation": "sshb"}
+{"id": "aac-en-NZ-63-6", "pool": "aac", "context": "You want to go to the park?", "gold": "Yes, food and fun", "abbreviation": "yfaf"}
+{"id": "aac-en-AU-162-8", "pool": "aac", "context": "It’s all good. Just have fun!", "gold": "Okay, I’ll try my best.", "abbreviation": "oitmb"}
+{"id": "aac-en-ZA-62-10", "pool": "aac", "context": "Lucky you! He’s sweet.", "gold": "Very sweet, love him.", "abbreviation": "vslh"}
+{"id": "aac-en-ZA-272-13", "pool": "aac", "context": "Yeah, because everyone needs to know how great she is.", "gold": "Gugu loves attention", "abbreviation": "gla"}
+{"id": "aac-en-US-234-4", "pool": "aac", "context": "That sounds great! Do you have anything specific in mind?", "gold": "Maybe a movie night or a picnic?", "abbreviation": "mamnoap"}
+{"id": "aac-en-CA-52-8", "pool": "aac", "context": "Haha, I can see him trying to dance!", "gold": "Maybe we should join him for a dance-off.", "abbreviation": "mwsjhfad"}
+{"id": "aac-en-CA-104-5", "pool": "aac", "context": "Does she need help?", "gold": "Noah without insurance.", "abbreviation": "nwi"}
+{"id": "aac-en-AU-46-6", "pool": "aac", "context": "Did you see anyone?", "gold": "Saw some neighbors outside", "abbreviation": "ssno"}
+{"id": "aac-en-ZA-60-13", "pool": "aac", "context": "Well said! Let’s keep an eye on how it develops, okay?", "gold": "Sounds good, I’ll follow closely.", "abbreviation": "sgifc"}
+{"id": "aac-en-US-122-11", "pool": "aac", "context": "Sounds good. Let’s make it fun!", "gold": "Fun is good.", "abbreviation": "fig"}
+{"id": "aac-en-NZ-229-4", "pool": "aac", "context": "That's great! Do you need help with anything?", "gold": "Could you help with the kitchen items?", "abbreviation": "cyhwtki"}
+{"id": "aac-en-196-6", "pool": "aac", "context": "I appreciate simple and fresh ingredients too. It really brings out the flavors.", "gold": "Cook slow time", "abbreviation": "cst"}
+{"id": "aac-en-82-14", "pool": "aac", "context": "You're very welcome! If you want, I can bring you some books or materials about different cultural arts next time.", "gold": "Yes please bring", "abbreviation": "ypb"}
+{"id": "aac-en-US-279-5", "pool": "aac", "context": "Right! They really need it.", "gold": "John's family struggles a lot.", "abbreviation": "jfsal"}
+{"id": "aac-en-121-8", "pool": "aac", "context": "Of course. We’ll go slow and I’ll explain words as we go along.", "gold": "Like learn culture too", "abbreviation": "llct"}
+{"id": "aac-en-GB-167-11", "pool": "aac", "context": "That can be frustrating. Do you want to discuss specific examples?", "gold": "Yes the last meeting", "abbreviation": "ytlm"}
+{"id": "aac-en-GB-13-6", "pool": "aac", "context": "Oh no! Were you okay?", "gold": "Yes, all fine, just laugh.", "abbreviation": "yafjl"}
+{"id": "aac-en-AU-189-12", "pool": "aac", "context": "Yes, it is. Lots of culture.", "gold": "I like that idea.", "abbreviation": "ilti"}
+{"id": "aac-en-ZA-13-2", "pool": "aac", "context": "Oh really? How does she do that?", "gold": "Nomvula explains concepts clearly.", "abbreviation": "necc"}
+{"id": "aac-en-AU-66-4", "pool": "aac", "context": "Nice! Does he like any toppings?", "gold": "He enjoys pickles and ketchup.", "abbreviation": "hepak"}
+{"id": "aac-en-GB-191-7", "pool": "aac", "context": "Really? That’s sweet", "gold": "Harry feels good", "abbreviation": "hfg"}
+{"id": "aac-en-AU-56-8", "pool": "aac", "context": "You got it. Got any shows in mind?", "gold": "Yeah, that new comedy series.", "abbreviation": "ytncs"}
+{"id": "aac-en-AU-5-4", "pool": "aac", "context": "You were great at it.", "gold": "They need you.", "abbreviation": "tny"}
+{"id": "aac-en-CA-262-6", "pool": "aac", "context": "Really? Even the chicken one?", "gold": "That one is classic.", "abbreviation": "toic"}
+{"id": "aac-en-NZ-93-3", "pool": "aac", "context": "Yeah? What’s on your mind?", "gold": "Charlotte moving away.", "abbreviation": "cma"}
+{"id": "aac-en-CA-55-2", "pool": "aac", "context": "You think so?", "gold": "Yes, always rambling.", "abbreviation": "yar"}
+{"id": "aac-en-CA-230-8", "pool": "aac", "context": "You want anything else with it?", "gold": "Maybe some snacks.", "abbreviation": "mss"}
+{"id": "aac-en-GB-78-6", "pool": "aac", "context": "I understand. Want to take a break or leave?", "gold": "Maybe leave now please", "abbreviation": "mlnp"}
+{"id": "aac-en-ZA-233-6", "pool": "aac", "context": "That's the spirit! Support is key", "gold": "Yes, family and friends help", "abbreviation": "yfafh"}
+{"id": "aac-en-152-1", "pool": "aac", "context": "Good evening! What kind of food do you like?", "gold": "Like spicy food.", "abbreviation": "lsf"}
+{"id": "aac-en-ZA-104-4", "pool": "aac", "context": "About diversity again?", "gold": "Yes, need to discuss our cultures.", "abbreviation": "yntdoc"}
+{"id": "aac-en-GB-26-4", "pool": "aac", "context": "This sounds serious. Are you experiencing any chest pain or severe shortness of breath?", "gold": "No chest pain but breathing fast, very scared.", "abbreviation": "ncpbbfvs"}
+{"id": "aac-en-CA-237-9", "pool": "aac", "context": "That sounds fun! You must be good at it.", "gold": "I find him easily!", "abbreviation": "ifhe"}
+{"id": "aac-en-GB-119-7", "pool": "aac", "context": "Awesome! Did they say anything else?", "gold": "Just routine stuff.", "abbreviation": "jrs"}
+{"id": "aac-en-CA-199-2", "pool": "aac", "context": "That's exciting! What do you think about it?", "gold": "Different cultures there.", "abbreviation": "dct"}
+{"id": "aac-en-CA-174-3", "pool": "aac", "context": "Oh, really? Did you pick the best option?", "gold": "Not sure best", "abbreviation": "nsb"}
+{"id": "aac-en-US-203-1", "pool": "aac", "context": "Hey, how was your day?", "gold": "Same, boring as usual.", "abbreviation": "sbau"}
+{"id": "aac-en-US-8-4", "pool": "aac", "context": "Right? He's really looking forward to it.", "gold": "New job there?", "abbreviation": "njt"}
+{"id": "aac-en-US-31-11", "pool": "aac", "context": "Wow, how fancy! What’s on the menu? Pizza? Sushi? Tacos?", "gold": "All of those, if lucky.", "abbreviation": "aotil"}
+{"id": "aac-en-US-107-2", "pool": "aac", "context": "Absolutely! Can't start the day without it.", "gold": "I need strong coffee today.", "abbreviation": "insct"}
+{"id": "aac-en-NZ-244-10", "pool": "aac", "context": "Could be true. Still worth a try.", "gold": "Just want peace, man.", "abbreviation": "jwpm"}
+{"id": "aac-en-GB-44-4", "pool": "aac", "context": "I don’t get it. Cricket is more strategic. Football is just running around.", "gold": "Wrong football skill", "abbreviation": "wfs"}
+{"id": "aac-en-NZ-16-6", "pool": "aac", "context": "I know but he has to learn. It’s important.", "gold": "He feels bad", "abbreviation": "hfb"}
+{"id": "aac-en-CA-155-9", "pool": "aac", "context": "Absolutely, safety first.", "gold": "Community is diverse", "abbreviation": "cid"}
+{"id": "aac-en-NZ-262-4", "pool": "aac", "context": "Absolutely! Did you chat with Sarah's husband today?", "gold": "Yes, he shared stories from his culture.", "abbreviation": "yhssfhc"}
+{"id": "aac-en-NZ-159-9", "pool": "aac", "context": "I love that one too!", "gold": "He makes best cookies", "abbreviation": "hmbc"}
+{"id": "aac-en-NZ-33-4", "pool": "aac", "context": "Yes, we have to go.", "gold": "I feel bad", "abbreviation": "ifb"}
+{"id": "aac-en-GB-75-4", "pool": "aac", "context": "Hey, it’s a step up from plain cereal. You could use some vitamins, you know.", "gold": "Sure, because vitamins make everything taste better, right?", "abbreviation": "sbvmetbr"}
+{"id": "aac-en-CA-151-5", "pool": "aac", "context": "It's on the top shelf", "gold": "Need help reaching it", "abbreviation": "nhri"}
+{"id": "aac-en-ZA-80-7", "pool": "aac", "context": "What do you think happened?", "gold": "Not sure, maybe too intense.", "abbreviation": "nsmti"}
+{"id": "aac-en-ZA-261-3", "pool": "aac", "context": "I know! His performance was amazing!", "gold": "So much talent in community.", "abbreviation": "smtic"}
+{"id": "aac-en-ZA-58-1", "pool": "aac", "context": "Hey Bongani, how's it going tonight?", "gold": "I feel okay, thanks.", "abbreviation": "ifot"}
+{"id": "aac-en-ZA-95-10", "pool": "aac", "context": "Oh wow, living on the edge with a new meal. How wild!", "gold": "You know you love it deep down.", "abbreviation": "ykylidd"}
+{"id": "aac-en-US-95-4", "pool": "aac", "context": "Okay, let me get the phone", "gold": "Thank you, please hurry", "abbreviation": "typh"}
+{"id": "aac-en-GB-130-2", "pool": "aac", "context": "I know, airports can be so frustrating especially with delays.", "gold": "Wish home better", "abbreviation": "whb"}
+{"id": "aac-en-CA-245-6", "pool": "aac", "context": "Sure. I’ll include that. Ready to send?", "gold": "Yes, send it now", "abbreviation": "ysin"}
+{"id": "aac-en-ZA-164-6", "pool": "aac", "context": "White trim will look great!", "gold": "When can we start?", "abbreviation": "wcws"}
+{"id": "aac-en-US-118-5", "pool": "aac", "context": "Nice! Which sport did they cover?", "gold": "They covered football highlights.", "abbreviation": "tcfh"}
+{"id": "aac-en-57-2", "pool": "aac", "context": "Sure, how do you want it?", "gold": "Black no sugar", "abbreviation": "bns"}
+{"id": "aac-en-US-9-7", "pool": "aac", "context": "What are you worried about?", "gold": "Too much noise", "abbreviation": "tmn"}
+{"id": "aac-en-NZ-259-4", "pool": "aac", "context": "Okay, let me check", "gold": "Feels like stabbing pain", "abbreviation": "flsp"}
+{"id": "aac-en-US-212-3", "pool": "aac", "context": "I bet! It must be a lot of work managing everything.", "gold": "Yes, it requires a lot of planning and effort to keep things running smoothly.", "abbreviation": "yiralopaetktrs"}
+{"id": "aac-en-ZA-115-9", "pool": "aac", "context": "Sure thing! I'll grab those for you. Do you want anything to drink?", "gold": "A glass of water would be perfect.", "abbreviation": "agowwbp"}
+{"id": "aac-en-NZ-19-12", "pool": "aac", "context": "I’m on it. Hang in there!", "gold": "Don’t want to feel like this.", "abbreviation": "dwtflt"}
+{"id": "aac-en-GB-54-4", "pool": "aac", "context": "Oh definitely! When Mr. Singh’s chilli peppers clash with Mrs. O’Connor’s potatoes, it’s a culinary drama!", "gold": "It is important to embrace differences and cultivate understanding, much like tending to various plants.", "abbreviation": "iiitedacumlttvp"}
+{"id": "aac-en-GB-117-10", "pool": "aac", "context": "Great! Have you thought about online roles that fit your skills?", "gold": "Need learn new skills", "abbreviation": "nlns"}
+{"id": "aac-en-50-6", "pool": "aac", "context": "Right, the traffic is heavier than usual because of the celebrations. It's great that so many people are out enjoying themselves though. I noticed you use an eye-gaze device to communicate. Is that correct?", "gold": "Yes use eyes", "abbreviation": "yue"}
+{"id": "aac-en-186-6", "pool": "aac", "context": "That must have been a wonderful experience, being part of the tradition.", "gold": "Yes, we wore traditional clothes and joined the community prayers.", "abbreviation": "ywwtcajtcp"}
+{"id": "aac-en-GB-228-4", "pool": "aac", "context": "Someone's gotta do it.", "gold": "Lucky me, huh?", "abbreviation": "lmh"}
+{"id": "aac-en-CA-126-1", "pool": "aac", "context": "Hey Emma, how's it going tonight?", "gold": "Feeling good, just had some soda.", "abbreviation": "fgjhss"}
+{"id": "aac-en-CA-243-7", "pool": "aac", "context": "Great! What do you want to hear?", "gold": "Maybe some soft rock?", "abbreviation": "mssr"}
+{"id": "aac-en-AU-81-12", "pool": "aac", "context": "Got it! What else do you enjoy?", "gold": "Sushi is great", "abbreviation": "sig"}
+{"id": "aac-en-AU-295-4", "pool": "aac", "context": "Totally! Always something to say.", "gold": "Sometimes too much.", "abbreviation": "stm"}
+{"id": "aac-en-US-200-11", "pool": "aac", "context": "Looks like you're busy this week", "gold": "Yes, a lot to do", "abbreviation": "yaltd"}
+{"id": "aac-en-NZ-9-12", "pool": "aac", "context": "Perfect choice! Romantic vibes", "gold": "Yeah, hope he doesn't mess up", "abbreviation": "yhhdmu"}
+{"id": "aac-en-AU-194-8", "pool": "aac", "context": "I'll get them ready", "gold": "Thanks, you’re great", "abbreviation": "tyg"}
+{"id": "aac-en-US-63-10", "pool": "aac", "context": "Fair point! But let’s eat some.", "gold": "Alright, but only if you share.", "abbreviation": "aboiys"}
+{"id": "aac-en-NZ-261-4", "pool": "aac", "context": "You can make new friends.", "gold": "Not same, don’t want change.", "abbreviation": "nsdwc"}
+{"id": "aac-en-GB-17-14", "pool": "aac", "context": "How about escargot snails", "gold": "Snails funny food", "abbreviation": "sff"}
+{"id": "aac-en-CA-209-4", "pool": "aac", "context": "Guess you’re a pizza expert now.", "gold": "Only expert on cheese.", "abbreviation": "oeoc"}
+{"id": "aac-en-ZA-206-1", "pool": "aac", "context": "Hey Bongani, how was your day?", "gold": "My day was frustrating.", "abbreviation": "mdwf"}
+{"id": "aac-en-AU-255-1", "pool": "aac", "context": "Hey there, how was your day?", "gold": "William helps much", "abbreviation": "whm"}
+{"id": "aac-en-ZA-253-6", "pool": "aac", "context": "Sounds like a great memory. Do you still see them?", "gold": "Not often, busy lives.", "abbreviation": "nobl"}
+{"id": "aac-en-ZA-134-10", "pool": "aac", "context": "Okay, let's take a deep breath now", "gold": "Inhale, hold, exhale", "abbreviation": "ihe"}
+{"id": "aac-en-AU-31-15", "pool": "aac", "context": "A giant sounds scary! Would you be afraid?", "gold": "A little bit afraid", "abbreviation": "alba"}
+{"id": "aac-en-CA-23-13", "pool": "aac", "context": "Do you want to help them talk?", "gold": "Yes, I can help with that.", "abbreviation": "yichwt"}
+{"id": "aac-en-AU-157-10", "pool": "aac", "context": "Got it! I will grab both", "gold": "Thanks for helping", "abbreviation": "tfh"}
+{"id": "aac-en-GB-57-10", "pool": "aac", "context": "Just a moment. Almost done.", "gold": "Not fast enough.", "abbreviation": "nfe"}
+{"id": "aac-en-ZA-219-2", "pool": "aac", "context": "Oh wow, what a shocker", "gold": "Diverse community, right", "abbreviation": "dcr"}
+{"id": "aac-en-130-4", "pool": "aac", "context": "Haha, cats ruling the world sounds hilarious!", "gold": "Cats boss humans", "abbreviation": "cbh"}
+{"id": "aac-en-GB-95-7", "pool": "aac", "context": "Noted. Also, there are some sweet dates if you want some.", "gold": "Dates yes good", "abbreviation": "dyg"}
+{"id": "aac-en-GB-173-13", "pool": "aac", "context": "Oh, right! She’ll be here soon.", "gold": "I hope she brings snacks.", "abbreviation": "ihsbs"}
+{"id": "aac-en-AU-211-4", "pool": "aac", "context": "Got it. Anything else?", "gold": "Eggs too, please.", "abbreviation": "etp"}
+{"id": "aac-en-NZ-104-17", "pool": "aac", "context": "I bet! She must be proud.", "gold": "Yes, very proud player", "abbreviation": "yvpp"}
+{"id": "aac-en-NZ-285-4", "pool": "aac", "context": "It needed it, James.", "gold": "You messed it up", "abbreviation": "ymiu"}
+{"id": "aac-en-NZ-172-4", "pool": "aac", "context": "Got it. Let's do it.", "gold": "Need help with him.", "abbreviation": "nhwh"}
+{"id": "aac-en-NZ-254-2", "pool": "aac", "context": "What did he do now?", "gold": "He won't stop talking.", "abbreviation": "hwst"}
+{"id": "aac-en-AU-71-6", "pool": "aac", "context": "That’s a great idea, Thomas!", "gold": "Next time, be more careful.", "abbreviation": "ntbmc"}
+{"id": "aac-en-NZ-37-11", "pool": "aac", "context": "Absolutely! Makes it special", "gold": "Diversity is strength", "abbreviation": "dis"}
+{"id": "aac-en-ZA-46-2", "pool": "aac", "context": "Oh no! Not again!", "gold": "He loves that cereal.", "abbreviation": "hltc"}
+{"id": "aac-en-NZ-280-4", "pool": "aac", "context": "That makes sense. What happened?", "gold": "Drunk at party last week", "abbreviation": "daplw"}
+{"id": "aac-en-CA-90-4", "pool": "aac", "context": "How about some juice too?", "gold": "Juice sounds nice", "abbreviation": "jsn"}
+{"id": "aac-en-CA-60-6", "pool": "aac", "context": "I love it! It’s got a nice ring to it! What’s your favorite pizza topping?", "gold": "Pepperoni and extra cheese!", "abbreviation": "paec"}
+{"id": "aac-en-AU-15-15", "pool": "aac", "context": "Understandable. Give it time", "gold": "Hope we can reconnect later", "abbreviation": "hwcrl"}
+{"id": "aac-en-CA-164-3", "pool": "aac", "context": "What do you want today?", "gold": "Ethan makes great dishes.", "abbreviation": "emgd"}
+{"id": "aac-en-CA-234-3", "pool": "aac", "context": "Did you sleep well last night?", "gold": "Not too bad, some rest.", "abbreviation": "ntbsr"}
+{"id": "aac-en-GB-303-4", "pool": "aac", "context": "Hey, you’re the brains of the operation.", "gold": "Sure, if brainstorming means watching you work.", "abbreviation": "sibmwyw"}
+{"id": "aac-en-CA-21-10", "pool": "aac", "context": "Coming right up! What about drinks?", "gold": "Water is fine", "abbreviation": "wif"}
+{"id": "aac-en-CA-156-11", "pool": "aac", "context": "Maybe lock up your snacks?", "gold": "Good idea, for sure.", "abbreviation": "gifs"}
+{"id": "aac-en-NZ-66-2", "pool": "aac", "context": "That sounds great, Jack! What do you want to tell them?", "gold": "I miss them a lot.", "abbreviation": "imtal"}
+{"id": "aac-en-NZ-300-2", "pool": "aac", "context": "But I'm not tired!", "gold": "You look sleepy.", "abbreviation": "yls"}
+{"id": "aac-en-ZA-97-6", "pool": "aac", "context": "What do you expect?", "gold": "More understanding, please.", "abbreviation": "mup"}
+{"id": "aac-en-AU-55-3", "pool": "aac", "context": "Did Ethan call Charlotte's husband?", "gold": "Yes, he called earlier.", "abbreviation": "yhce"}
+{"id": "aac-en-CA-167-2", "pool": "aac", "context": "How do you feel now?", "gold": "Feel a bit jittery.", "abbreviation": "fabj"}
+{"id": "aac-en-ZA-240-9", "pool": "aac", "context": "Yeah, you were so happy.", "gold": "Lindiwe helps me remember.", "abbreviation": "lhmr"}
+{"id": "aac-en-AU-95-4", "pool": "aac", "context": "Sure! Here you go.", "gold": "Can I have two pills?", "abbreviation": "cihtp"}
+{"id": "aac-en-GB-142-9", "pool": "aac", "context": "That sounds fun! What did you enjoy there?", "gold": "The food was amazing and the music was lively.", "abbreviation": "tfwaatmwl"}
+{"id": "aac-en-GB-172-10", "pool": "aac", "context": "Great! How about grilled lamb? It is very popular here and not spicy.", "gold": "Sounds good order lamb", "abbreviation": "sgol"}
+{"id": "aac-en-US-168-12", "pool": "aac", "context": "Definitely a warning", "gold": "Next breakfast drama", "abbreviation": "nbd"}
+{"id": "aac-en-US-106-2", "pool": "aac", "context": "Good morning, Susan! Ready to get up?", "gold": "Yes, please help me up", "abbreviation": "yphmu"}
+{"id": "aac-en-NZ-248-12", "pool": "aac", "context": "Of course! It’s my pleasure.", "gold": "Alright, let's get started!", "abbreviation": "algs"}
+{"id": "aac-en-AU-4-3", "pool": "aac", "context": "Did you sleep okay last night?", "gold": "I fell asleep early", "abbreviation": "ifae"}
+{"id": "aac-en-CA-86-8", "pool": "aac", "context": "Olivia has good ideas too. What does she think?", "gold": "She wants community events", "abbreviation": "swce"}
+{"id": "aac-en-NZ-83-1", "pool": "aac", "context": "Hey Harper, it's time for bed.", "gold": "I am not tired yet.", "abbreviation": "ianty"}
+{"id": "aac-en-ZA-108-9", "pool": "aac", "context": "Sounds like a lovely evening! Do you need any help setting up?", "gold": "Yes, please help me arrange the snacks and drinks.", "abbreviation": "yphmatsad"}
+{"id": "aac-en-ZA-187-10", "pool": "aac", "context": "Yeah, he really is. It’s nice to see someone with such passion.", "gold": "Art makes me happy.", "abbreviation": "ammh"}
+{"id": "aac-en-US-248-3", "pool": "aac", "context": "That sounds like a good idea. What do you need help with?", "gold": "I need assistance with organizing the community event this weekend.", "abbreviation": "inawotcetw"}
+{"id": "aac-en-CA-258-5", "pool": "aac", "context": "Got it. Just take your time.", "gold": "I will try to hurry.", "abbreviation": "iwtth"}
+{"id": "aac-en-NZ-153-4", "pool": "aac", "context": "Good choices! So colorful too.", "gold": "Healthy food from all cultures.", "abbreviation": "hffac"}
+{"id": "aac-en-GB-30-8", "pool": "aac", "context": "It's okay to feel that way.", "gold": "Jack will help", "abbreviation": "jwh"}
+{"id": "aac-en-US-59-4", "pool": "aac", "context": "You could say that again! How do you take it?", "gold": "With extra sarcasm, please.", "abbreviation": "wesp"}
+{"id": "aac-en-ZA-18-8", "pool": "aac", "context": "No problem! Just relax.", "gold": "I want to read today.", "abbreviation": "iwtrt"}
+{"id": "aac-en-ZA-78-2", "pool": "aac", "context": "Yeah, he’s really something. What do you like about him?", "gold": "Makes everyone laugh.", "abbreviation": "mel"}
+{"id": "aac-en-AU-141-8", "pool": "aac", "context": "Fruit sounds good! What kind?", "gold": "Bananas and berries.", "abbreviation": "bab"}
+{"id": "aac-en-NZ-208-8", "pool": "aac", "context": "Secret meetings about bedtime.", "gold": "Sneaky little rascals", "abbreviation": "slr"}
+{"id": "aac-en-CA-186-7", "pool": "aac", "context": "Details like what? Can you give me some examples?", "gold": "Facial features, color", "abbreviation": "ffc"}
+{"id": "aac-en-46-2", "pool": "aac", "context": "Absolutely, movies like 'The Message' or books like 'The Kite Runner' provide unique perspectives on faith and culture.", "gold": "Yes, and music from various traditions often conveys spiritual themes that resonate across different religions.", "abbreviation": "yamfvtocsttradr"}
+{"id": "aac-en-AU-118-4", "pool": "aac", "context": "I'll dim them for you.", "gold": "Cool, thanks a lot!", "abbreviation": "ctal"}
+{"id": "aac-en-GB-122-8", "pool": "aac", "context": "Alright, I will check the next train times and get us moving.", "gold": "Pain joke time", "abbreviation": "pjt"}
+{"id": "aac-en-US-207-15", "pool": "aac", "context": "Paella is delicious! So rich.", "gold": "Yes, flavors from many places.", "abbreviation": "yffmp"}
+{"id": "aac-en-ZA-277-10", "pool": "aac", "context": "I love that too", "gold": "Tsholofelo teaches me", "abbreviation": "ttm"}
+{"id": "aac-en-GB-290-4", "pool": "aac", "context": "Soft voices can be calming.", "gold": "Yes, it really works well.", "abbreviation": "yirww"}
+{"id": "aac-en-ZA-31-3", "pool": "aac", "context": "I know, right? It's not like we have it every week.", "gold": "Weekly pie feast", "abbreviation": "wpf"}
+{"id": "aac-en-US-154-5", "pool": "aac", "context": "Alright. Do you want me to call her?", "gold": "Yes, please call.", "abbreviation": "ypc"}
+{"id": "aac-en-CA-38-5", "pool": "aac", "context": "Oh wow! That sounds intense! What’s the story?", "gold": "Sophia really hungry today.", "abbreviation": "srht"}
+{"id": "aac-en-CA-270-10", "pool": "aac", "context": "Right, water will save the day", "gold": "Stop joking around", "abbreviation": "sja"}
+{"id": "aac-en-ZA-2-13", "pool": "aac", "context": "Need any help with setup?", "gold": "Maybe just some light lifting.", "abbreviation": "mjsll"}
+{"id": "aac-en-GB-34-8", "pool": "aac", "context": "Got it! I’ll make them crunchy. How about a dip?", "gold": "Yes, ranch dip.", "abbreviation": "yrd"}
+{"id": "aac-en-US-196-2", "pool": "aac", "context": "Oh no, not again!", "gold": "Thought sleep would come easy.", "abbreviation": "tswce"}
+{"id": "aac-en-GB-24-6", "pool": "aac", "context": "True! And maybe some naan bread as a souvenir!", "gold": "I’d be the happiest passenger if I got a dessert trolley with baklava or tiramisu!", "abbreviation": "ibthpiigadtwbot"}
+{"id": "aac-en-ZA-254-3", "pool": "aac", "context": "Yeah, I know. Pieter's not going to like this.", "gold": "Pieter gets upset easily.", "abbreviation": "pgue"}
+{"id": "aac-en-GB-299-1", "pool": "aac", "context": "Good morning! How did you sleep?", "gold": "Not bad, thanks.", "abbreviation": "nbt"}
+{"id": "aac-en-AU-149-4", "pool": "aac", "context": "What do you want help with?", "gold": "Talk about culture", "abbreviation": "tac"}
+{"id": "aac-en-ZA-297-5", "pool": "aac", "context": "That sounds delicious! Want some salad too?", "gold": "Yes, love salad with lunch!", "abbreviation": "ylswl"}
+{"id": "aac-en-AU-245-6", "pool": "aac", "context": "Good thinking! Does she seem more relaxed now?", "gold": "Yes, she’s already settling down on the couch.", "abbreviation": "ysasdotc"}
+{"id": "aac-en-AU-74-8", "pool": "aac", "context": "Shadows can be scary.", "gold": "Can you stay close?", "abbreviation": "cysc"}
+{"id": "aac-en-ZA-217-8", "pool": "aac", "context": "Exactly! Who needs that?", "gold": "Jabulani loves diversity.", "abbreviation": "jld"}
+{"id": "aac-en-US-244-17", "pool": "aac", "context": "Definitely! It’s like a mini-world at home. Makes life richer.", "gold": "Life is colorful", "abbreviation": "lic"}
+{"id": "aac-en-ZA-128-4", "pool": "aac", "context": "Do tell! What happened?", "gold": "At the party yesterday", "abbreviation": "atpy"}
+{"id": "aac-en-GB-32-4", "pool": "aac", "context": "Let me help you look for it.", "gold": "Thank you, I feel uncomfortable.", "abbreviation": "tyifu"}
+{"id": "aac-en-CA-36-10", "pool": "aac", "context": "Did Sophia mention anything else?", "gold": "Just catching up.", "abbreviation": "jcu"}
+{"id": "aac-en-US-162-12", "pool": "aac", "context": "We can visit the park soon", "gold": "Love that idea!", "abbreviation": "lti"}
+{"id": "aac-en-CA-140-7", "pool": "aac", "context": "Wow, that’s nice of her! What did she cook?", "gold": "Pasta and salad", "abbreviation": "pas"}
+{"id": "aac-en-US-37-8", "pool": "aac", "context": "Those bring everyone together", "gold": "Meet new friends", "abbreviation": "mnf"}
+{"id": "aac-en-US-263-8", "pool": "aac", "context": "You got it, lots.", "gold": "Add cheese too.", "abbreviation": "act"}
+{"id": "aac-en-US-249-12", "pool": "aac", "context": "Absolutely! Diversity is key.", "gold": "More fun with friends.", "abbreviation": "mfwf"}
+{"id": "aac-en-ZA-11-14", "pool": "aac", "context": "Absolutely! It’s good to laugh", "gold": "Makes everything better", "abbreviation": "meb"}
+{"id": "aac-en-GB-178-4", "pool": "aac", "context": "Diwali is festival of lights symbolizing victory of light over darkness, knowledge over ignorance.", "gold": "How people celebrate here?", "abbreviation": "hpch"}
+{"id": "aac-en-GB-99-6", "pool": "aac", "context": "Excellent. Remember to stay hydrated, especially in the afternoon when it's warmer. Drinking water is important for everyone, no matter their background.", "gold": "Drink water yes", "abbreviation": "dwy"}
+{"id": "aac-en-AU-282-1", "pool": "aac", "context": "Hey! How are you doing?", "gold": "Feeling okay, just tired.", "abbreviation": "fojt"}
+{"id": "aac-en-ZA-239-8", "pool": "aac", "context": "Always here for you, Thabo!", "gold": "Let’s pick one together", "abbreviation": "lpot"}
+{"id": "aac-en-AU-86-2", "pool": "aac", "context": "What do you want to eat?", "gold": "Burger and fries", "abbreviation": "baf"}
+{"id": "aac-en-CA-136-6", "pool": "aac", "context": "With a fan base, too?", "gold": "All my imaginary fans!", "abbreviation": "amif"}
+{"id": "aac-en-CA-129-11", "pool": "aac", "context": "I am glad to hear that. It makes things easier for all of us.", "gold": "Yes, I feel more relaxed knowing he is there.", "abbreviation": "yifmrkhit"}
+{"id": "aac-en-GB-58-2", "pool": "aac", "context": "Oh, really? A doctor? Seriously?", "gold": "Yes, help people heal.", "abbreviation": "yhph"}
+{"id": "aac-en-GB-129-10", "pool": "aac", "context": "That's very important. How do you practice mindfulness?", "gold": "I take time to breathe and focus on my thoughts.", "abbreviation": "itttbafomt"}
+{"id": "aac-en-ZA-156-2", "pool": "aac", "context": "Thanks for reminding me! What’s first?", "gold": "Got pain meds and vitamins.", "abbreviation": "gpmav"}
+{"id": "aac-en-GB-185-10", "pool": "aac", "context": "I bet he enjoys the afternoon sun in the lobby area.", "gold": "Yes he happy here", "abbreviation": "yhhh"}
+{"id": "aac-en-US-250-11", "pool": "aac", "context": "What should we share today?", "gold": "Stories and jokes!", "abbreviation": "saj"}
+{"id": "aac-en-US-29-4", "pool": "aac", "context": "That’s great to hear! What should we do today?", "gold": "Maybe go outside?", "abbreviation": "mgo"}
+{"id": "aac-en-AU-115-8", "pool": "aac", "context": "Diversity in food is great! What about savory dishes?", "gold": "Tacos, curry, sushi too!", "abbreviation": "tcst"}
+{"id": "aac-en-US-152-12", "pool": "aac", "context": "Wow, that is fun. Did you enjoy it?", "gold": "Very much, so lively", "abbreviation": "vmsl"}
+{"id": "aac-en-CA-125-8", "pool": "aac", "context": "I understand. Math can be tricky. Do you want to simplify it?", "gold": "Yes, simplifying would help me a lot.", "abbreviation": "yswhmal"}
+{"id": "aac-en-GB-113-2", "pool": "aac", "context": "What do you need him for?", "gold": "To help with breakfast.", "abbreviation": "thwb"}
+{"id": "aac-en-NZ-218-8", "pool": "aac", "context": "Me too! And the fresh seafood here is amazing.", "gold": "Seafood and hangi, yum!", "abbreviation": "sahy"}
+{"id": "aac-en-CA-3-4", "pool": "aac", "context": "Nice! Did you make it?", "gold": "No, ordered from cafe.", "abbreviation": "nofc"}
+{"id": "aac-en-ZA-24-8", "pool": "aac", "context": "Fair enough. It’s no gourmet meal, that’s for sure.", "gold": "Exactly, but it’s food, and I’m thankful.", "abbreviation": "ebifait"}
+{"id": "aac-en-AU-197-8", "pool": "aac", "context": "Sounds good! I’ll be right here if you need help.", "gold": "Okay, calling now.", "abbreviation": "ocn"}
+{"id": "aac-en-CA-278-4", "pool": "aac", "context": "Right? Just a little magic.", "gold": "Ava’s magic wand must be broken.", "abbreviation": "amwmbb"}
+{"id": "aac-en-GB-22-12", "pool": "aac", "context": "Oh good! At least he's not having a meltdown over being eaten.", "gold": "N o, h e i s h a p p y", "abbreviation": "noheishappy"}
+{"id": "aac-en-US-116-2", "pool": "aac", "context": "I'm glad you do! What do you like most?", "gold": "The big windows.", "abbreviation": "tbw"}
+{"id": "aac-en-US-219-5", "pool": "aac", "context": "Great choice! You remember last time?", "gold": "It was so good!", "abbreviation": "iwsg"}
+{"id": "aac-en-CA-111-15", "pool": "aac", "context": "Good idea! We can make a plan", "gold": "Plan is good", "abbreviation": "pig"}
+{"id": "aac-en-AU-179-1", "pool": "aac", "context": "Henry, can we talk about the project proposal?", "gold": "Yes, I think it’s crucial to clarify some points.", "abbreviation": "yitictcsp"}
+{"id": "aac-en-US-67-11", "pool": "aac", "context": "Me too! It’s amazing to learn about different cultures.", "gold": "I enjoy trying new foods from different countries.", "abbreviation": "ietnffdc"}
+{"id": "aac-en-GB-238-12", "pool": "aac", "context": "Sounds enriching! Any favorites?", "gold": "Loved the food and festivals", "abbreviation": "ltfaf"}
+{"id": "aac-en-CA-261-12", "pool": "aac", "context": "Rock? Or just roll?", "gold": "All kinds of fun", "abbreviation": "akof"}
+{"id": "aac-en-86-4", "pool": "aac", "context": "I see. Have you considered carpooling with other attendees?", "gold": "Yes, but coordinating schedules has been difficult.", "abbreviation": "ybcshbd"}
+{"id": "aac-en-111-2", "pool": "aac", "context": "What do you mean?", "gold": "Flights delayed again!", "abbreviation": "fda"}
+{"id": "aac-en-GB-27-6", "pool": "aac", "context": "It really does. It’s okay to feel that way.", "gold": "I miss my old self.", "abbreviation": "immos"}
+{"id": "aac-en-US-62-2", "pool": "aac", "context": "Really? You wanna wrestle a pig? That sounds wild!", "gold": "Pig is tough", "abbreviation": "pit"}
+{"id": "aac-en-AU-186-8", "pool": "aac", "context": "Alright, let's get this sorted out.", "gold": "Wait, are they open now?", "abbreviation": "waton"}
+{"id": "aac-en-US-138-10", "pool": "aac", "context": "Do they talk it out?", "gold": "Most times yes", "abbreviation": "mty"}
+{"id": "aac-en-GB-234-10", "pool": "aac", "context": "Alright, I’ll take it. What's next?", "gold": "Let’s plan tomorrow’s breakfast.", "abbreviation": "lptb"}
+{"id": "aac-en-AU-112-11", "pool": "aac", "context": "At least he got it done. Anything else happen?", "gold": "No, that was all.", "abbreviation": "ntwa"}
+{"id": "aac-en-GB-118-4", "pool": "aac", "context": "Me too. Remember when she used to wait for you by the door?", "gold": "Yes, always so loyal dog", "abbreviation": "yasld"}
+{"id": "aac-en-ZA-21-9", "pool": "aac", "context": "You really think she’s that good?", "gold": "Absolutely, best chef in town", "abbreviation": "abcit"}
+{"id": "aac-en-AU-268-4", "pool": "aac", "context": "I think so. I see him drinking during meals.", "gold": "Need to make sure he stays hydrated.", "abbreviation": "ntmshsh"}
+{"id": "aac-en-AU-152-3", "pool": "aac", "context": "Oh really? What did you share?", "gold": "Different cultures, foods, traditions", "abbreviation": "dcft"}
+{"id": "aac-en-ZA-48-7", "pool": "aac", "context": "You have many here.", "gold": "Yes, they are special.", "abbreviation": "ytas"}
+{"id": "aac-en-CA-89-12", "pool": "aac", "context": "Those are always fun!", "gold": "Music and dance", "abbreviation": "mad"}
+{"id": "aac-en-AU-278-5", "pool": "aac", "context": "What do you think about it?", "gold": "Looks uncomfortable for her.", "abbreviation": "lufh"}
+{"id": "aac-en-ZA-146-10", "pool": "aac", "context": "Okay, I can help. What kind?", "gold": "Different dishes needed", "abbreviation": "ddn"}
+{"id": "aac-en-AU-136-6", "pool": "aac", "context": "That’s not nice", "gold": "Ethan want candy", "abbreviation": "ewc"}
+{"id": "aac-en-GB-63-11", "pool": "aac", "context": "What makes you laugh?", "gold": "Funny movies or jokes.", "abbreviation": "fmoj"}
+{"id": "aac-en-AU-32-2", "pool": "aac", "context": "Wow, really? How did that happen?", "gold": "She fell in pool", "abbreviation": "sfip"}
+{"id": "aac-en-AU-63-2", "pool": "aac", "context": "It was good! Busy, though.", "gold": "What kept you busy?", "abbreviation": "wkyb"}
+{"id": "aac-en-AU-110-1", "pool": "aac", "context": "Hey Oliver, what’s on your mind?", "gold": "Chloe talked about cultures.", "abbreviation": "ctac"}
+{"id": "aac-en-GB-181-6", "pool": "aac", "context": "That’s nice. Do you feel comfortable in your new space?", "gold": "Yes, I like my new room very much.", "abbreviation": "yilmnrvm"}
+{"id": "aac-en-NZ-78-14", "pool": "aac", "context": "What should we do now?", "gold": "Find another way", "abbreviation": "faw"}
+{"id": "aac-en-NZ-155-7", "pool": "aac", "context": "Right? Everyone brings something different to the table.", "gold": "Food, stories, art.", "abbreviation": "fsa"}
+{"id": "aac-en-NZ-180-9", "pool": "aac", "context": "I can help you with lunch. Want something quick?", "gold": "Please, hurry up", "abbreviation": "phu"}
+{"id": "aac-en-ZA-224-3", "pool": "aac", "context": "Did you see Bongani help Mandla yesterday?", "gold": "Yes, I saw", "abbreviation": "yis"}
+{"id": "aac-en-NZ-152-2", "pool": "aac", "context": "What’s wrong with burgers? You like them.", "gold": "I like variety, not just burgers every time.", "abbreviation": "ilvnjbet"}
+{"id": "aac-en-29-2", "pool": "aac", "context": "That blue hat looks great on you!", "gold": "Want buy more colors", "abbreviation": "wbmc"}
+{"id": "aac-en-ZA-249-2", "pool": "aac", "context": "Sure, we can do that. Do you need help getting there?", "gold": "Yes, please assist me with the wheelchair.", "abbreviation": "ypamwtw"}
+{"id": "aac-en-GB-112-2", "pool": "aac", "context": "Sure, do you think we can meet the deadline next week?", "gold": "There are some delays with suppliers, but we can adjust the schedule.", "abbreviation": "tasdwsbwcats"}
+{"id": "aac-en-GB-36-5", "pool": "aac", "context": "Okay, I get it", "gold": "Need it fast", "abbreviation": "nif"}
+{"id": "aac-en-GB-80-8", "pool": "aac", "context": "Diversity makes stronger community.", "gold": "Doctors speak many languages", "abbreviation": "dsml"}
+{"id": "aac-en-CA-80-10", "pool": "aac", "context": "I can help with that", "gold": "Thanks, appreciate your help", "abbreviation": "tayh"}
+{"id": "aac-en-AU-125-4", "pool": "aac", "context": "No worries! Where to?", "gold": "Going to local restaurant.", "abbreviation": "gtlr"}
+{"id": "aac-en-NZ-6-8", "pool": "aac", "context": "She really does. Have you told her?", "gold": "I will tell her later.", "abbreviation": "iwthl"}
+{"id": "aac-en-100-4", "pool": "aac", "context": "Really? Like what songs?", "gold": "Songs about cats", "abbreviation": "sac"}
+{"id": "aac-en-CA-72-9", "pool": "aac", "context": "That is true", "gold": "Want water instead", "abbreviation": "wwi"}
+{"id": "aac-en-ZA-91-6", "pool": "aac", "context": "Nice choices! What else?", "gold": "Festivals show our cultures.", "abbreviation": "fsoc"}
+{"id": "aac-en-GB-73-3", "pool": "aac", "context": "Want me to dim the lights?", "gold": "Yes, please dim lights.", "abbreviation": "ypdl"}
+{"id": "aac-en-US-7-8", "pool": "aac", "context": "Totally! Plus, it lifts his spirits.", "gold": "We should get popcorn too!", "abbreviation": "wsgpt"}
+{"id": "aac-en-CA-242-2", "pool": "aac", "context": "Of course, Hannah. What's up?", "gold": "Need help with my meds.", "abbreviation": "nhwmm"}
+{"id": "aac-en-US-300-2", "pool": "aac", "context": "Yes, how do you feel?", "gold": "Excited, but nervous.", "abbreviation": "ebn"}
+{"id": "aac-en-US-114-13", "pool": "aac", "context": "That's great to hear.", "gold": "Community is important.", "abbreviation": "cii"}
+{"id": "aac-en-GB-247-2", "pool": "aac", "context": "That’s great to hear! What does he want to help with?", "gold": "He wants to assist with my grocery shopping.", "abbreviation": "hwtawmgs"}
+{"id": "aac-en-GB-128-8", "pool": "aac", "context": "Me too. They help us understand and respect nature and each other more.", "gold": "Community centre fun", "abbreviation": "ccf"}
+{"id": "aac-en-AU-164-5", "pool": "aac", "context": "Good to hear! What else did he have?", "gold": "Rice and veggies", "abbreviation": "rav"}
+{"id": "aac-en-ZA-137-6", "pool": "aac", "context": "Absolutely, she really does", "gold": "Makes me feel good", "abbreviation": "mmfg"}
+{"id": "aac-en-CA-61-8", "pool": "aac", "context": "What happened? Are you okay?", "gold": "Feeling really weak now.", "abbreviation": "frwn"}
+{"id": "aac-en-AU-119-4", "pool": "aac", "context": "That’s great to hear! What else?", "gold": "I appreciate her patience with me.", "abbreviation": "iahpwm"}
+{"id": "aac-en-CA-78-4", "pool": "aac", "context": "Got it. Do you want me to call her?", "gold": "Yes, please call now.", "abbreviation": "ypcn"}
+{"id": "aac-en-CA-40-6", "pool": "aac", "context": "That sounds tough. Have you seen the doctor?", "gold": "No, need appointment soon.", "abbreviation": "nnas"}
+{"id": "aac-en-GB-227-4", "pool": "aac", "context": "He has the best ones. Remember the last time we all laughed so hard?", "gold": "Yes, can't stop laughing", "abbreviation": "ycsl"}
+{"id": "aac-en-GB-151-11", "pool": "aac", "context": "Leaking pipes, some damage.", "gold": "Oh, that sounds serious!", "abbreviation": "otss"}
+{"id": "aac-en-AU-89-11", "pool": "aac", "context": "You do the same for me", "gold": "What’s next on our plans?", "abbreviation": "wnoop"}
+{"id": "aac-en-NZ-8-11", "pool": "aac", "context": "True, that's tough.", "gold": "But he will thrive.", "abbreviation": "bhwt"}
+{"id": "aac-en-CA-300-15", "pool": "aac", "context": "Fashion tips from an owl?", "gold": "Hey, I have style!", "abbreviation": "hihs"}
+{"id": "aac-en-AU-256-10", "pool": "aac", "context": "Alright, just let me know.", "gold": "Also, can you call girl?", "abbreviation": "acycg"}
+{"id": "aac-en-GB-89-2", "pool": "aac", "context": "Hi! Yes, it's lovely out here. Perfect for a break.", "gold": "Do you celebrate any religious holidays?", "abbreviation": "dycarh"}
+{"id": "aac-en-GB-40-9", "pool": "aac", "context": "Yeah, for sure. It’s tough to bring up, though.", "gold": "I know, but lying hurts more.", "abbreviation": "ikblhm"}
+{"id": "aac-en-GB-291-10", "pool": "aac", "context": "That sounds great! When?", "gold": "Next few months, maybe.", "abbreviation": "nfmm"}
+{"id": "aac-en-ZA-189-6", "pool": "aac", "context": "I know, right? He'll be far away.", "gold": "Visit him later?", "abbreviation": "vhl"}
+{"id": "aac-en-137-4", "pool": "aac", "context": "Sure, I love cultural films. Which ones caught your attention?", "gold": "The documentary on indigenous art was powerful.", "abbreviation": "tdoiawp"}
+{"id": "aac-en-GB-68-12", "pool": "aac", "context": "Oh no! What did she say?", "gold": "She laughed and said, 'Oops!'", "abbreviation": "slaso"}
+{"id": "aac-en-GB-268-10", "pool": "aac", "context": "Curry is delicious! Have you tried making it?", "gold": "I want to try cooking it.", "abbreviation": "iwttci"}
+{"id": "aac-en-5-2", "pool": "aac", "context": "I'm sorry to hear that. Have you been staying hydrated?", "gold": "Drink water, yes, but still weak", "abbreviation": "dwybsw"}
+{"id": "aac-en-GB-255-5", "pool": "aac", "context": "Are you okay with that", "gold": "Just tired of waiting", "abbreviation": "jtow"}
+{"id": "aac-en-140-2", "pool": "aac", "context": "Do you have a cat?", "gold": "No dogs only", "abbreviation": "ndo"}
+{"id": "aac-en-190-2", "pool": "aac", "context": "Good morning! Sure, I recommend starting your day with a healthy breakfast including fruits and whole grains. Also, staying hydrated and getting some exercise helps a lot.", "gold": "Drink water much", "abbreviation": "dwm"}
+{"id": "aac-en-NZ-36-1", "pool": "aac", "context": "Hey, can we talk about Oliver?", "gold": "Oliver talks out of turn", "abbreviation": "otoot"}
+{"id": "aac-en-CA-51-2", "pool": "aac", "context": "Yeah, it really is. Why do you think that?", "gold": "More ideas come.", "abbreviation": "mic"}
+{"id": "aac-en-GB-146-10", "pool": "aac", "context": "Yes, I know. Just relax.", "gold": "Tired of waiting", "abbreviation": "tow"}
+{"id": "aac-en-GB-5-13", "pool": "aac", "context": "That's good. She needs to be careful.", "gold": "Oliver needs help.", "abbreviation": "onh"}
+{"id": "aac-en-GB-279-4", "pool": "aac", "context": "Okay, got it. Moving Sarah.", "gold": "Make it quick.", "abbreviation": "miq"}
+{"id": "aac-en-ZA-234-13", "pool": "aac", "context": "Sure! What do you want?", "gold": "Ice cream sounds good.", "abbreviation": "icsg"}
+{"id": "aac-en-187-5", "pool": "aac", "context": "Shapes break view", "gold": "Word prediction slow", "abbreviation": "wps"}
+{"id": "aac-en-AU-229-5", "pool": "aac", "context": "Got it. I’ll get that for you.", "gold": "Thanks, I eat alone", "abbreviation": "tiea"}
+{"id": "aac-en-CA-176-4", "pool": "aac", "context": "Can you explain how?", "gold": "He makes fun of her.", "abbreviation": "hmfoh"}
+{"id": "aac-en-NZ-25-3", "pool": "aac", "context": "Is he having trouble getting to sleep?", "gold": "I think he is just restless at the moment.", "abbreviation": "ithijratm"}
+{"id": "aac-en-NZ-193-12", "pool": "aac", "context": "Are you joining them?", "gold": "No, just listening.", "abbreviation": "njl"}
+{"id": "aac-en-GB-289-2", "pool": "aac", "context": "Yeah, big deal. What a shocker.", "gold": "People love drama.", "abbreviation": "pld"}
+{"id": "aac-en-NZ-231-12", "pool": "aac", "context": "Got it. I’ll get it going.", "gold": "Can we talk too?", "abbreviation": "cwtt"}
+{"id": "aac-en-CA-239-3", "pool": "aac", "context": "That’s great! Got plans today?", "gold": "Call my friend", "abbreviation": "cmf"}
+{"id": "aac-en-ZA-129-12", "pool": "aac", "context": "That’s lovely. What do you do after meals?", "gold": "We play games or read stories.", "abbreviation": "wpgors"}
+{"id": "aac-en-NZ-121-2", "pool": "aac", "context": "What do you want to say?", "gold": "I want to discuss his project.", "abbreviation": "iwtdhp"}
+{"id": "aac-en-US-66-3", "pool": "aac", "context": "Did you drink enough water today?", "gold": "I drank more water.", "abbreviation": "idmw"}
+{"id": "aac-en-ZA-215-1", "pool": "aac", "context": "Morning! How you feeling today?", "gold": "Still a bit hungover today.", "abbreviation": "sabht"}
+{"id": "aac-en-165-12", "pool": "aac", "context": "Great. I'll coordinate with the care team. Anything else you want to arrange?", "gold": "[Navigates to page for scheduling]", "abbreviation": "ntpfs"}
+{"id": "aac-en-AU-249-8", "pool": "aac", "context": "How do you feel about moving?", "gold": "Excited and scared", "abbreviation": "eas"}
+{"id": "aac-en-CA-11-4", "pool": "aac", "context": "That's awesome! Any plans?", "gold": "Talk with friends later.", "abbreviation": "twfl"}
+{"id": "aac-en-US-266-2", "pool": "aac", "context": "Sure! What do you need?", "gold": "Check account balance first.", "abbreviation": "cabf"}
+{"id": "aac-en-NZ-196-3", "pool": "aac", "context": "That's great to hear! Ready for some painting?", "gold": "Yes, love painting walls", "abbreviation": "ylpw"}
+{"id": "aac-en-AU-172-6", "pool": "aac", "context": "That’s awesome! What’s your favorite food?", "gold": "Tacos are the best.", "abbreviation": "tatb"}
+{"id": "aac-en-US-267-6", "pool": "aac", "context": "Alright, I’ll make that for you. Are you feeling okay?", "gold": "Yeah, I just want to eat and relax.", "abbreviation": "yijwtear"}
+{"id": "aac-en-ZA-252-4", "pool": "aac", "context": "Oh no! That’s not nice.", "gold": "Need to stop him.", "abbreviation": "ntsh"}
+{"id": "aac-en-GB-10-12", "pool": "aac", "context": "I bet he is", "gold": "Tell him truth", "abbreviation": "tht"}
+{"id": "aac-en-US-287-6", "pool": "aac", "context": "I can help with that.", "gold": "Need phone number.", "abbreviation": "npn"}
+{"id": "aac-en-ZA-93-6", "pool": "aac", "context": "Cornflakes it is then.", "gold": "I remember eating this with family.", "abbreviation": "iretwf"}
+{"id": "aac-en-NZ-62-9", "pool": "aac", "context": "I can help with that. Any other interests?", "gold": "Need more time for hobbies.", "abbreviation": "nmtfh"}
+{"id": "aac-en-US-84-2", "pool": "aac", "context": "Oh really? What did you find?", "gold": "The cause of death!", "abbreviation": "tcod"}
+{"id": "aac-en-NZ-283-3", "pool": "aac", "context": "That's awesome! What did you do?", "gold": "Watched some shows, relaxed a bit.", "abbreviation": "wssrab"}
+{"id": "aac-en-AU-139-9", "pool": "aac", "context": "Okay, dialing now.", "gold": "Thank you, please wait.", "abbreviation": "typw"}
+{"id": "aac-en-AU-237-2", "pool": "aac", "context": "Where do you wanna go?", "gold": "New room please", "abbreviation": "nrp"}
+{"id": "aac-en-GB-55-2", "pool": "aac", "context": "Oh really? What names?", "gold": "Silly and stupid mostly.", "abbreviation": "sasm"}
+{"id": "aac-en-NZ-142-14", "pool": "aac", "context": "You need to breathe.", "gold": "It's too hard right now.", "abbreviation": "ithrn"}
+{"id": "aac-en-CA-225-9", "pool": "aac", "context": "That sounds awesome! What kind of things do you want to create?", "gold": "Games, stories, maybe videos.", "abbreviation": "gsmv"}
+{"id": "aac-en-AU-16-12", "pool": "aac", "context": "What’s his next project?", "gold": "Not sure, maybe landscapes?", "abbreviation": "nsml"}
+{"id": "aac-en-US-4-2", "pool": "aac", "context": "Sure! What do you want to watch?", "gold": "Something funny, please.", "abbreviation": "sfp"}
+{"id": "aac-en-ZA-245-9", "pool": "aac", "context": "She was shaking, but she thanked him a lot. Said he saved her life.", "gold": "He deserves a medal!", "abbreviation": "hdam"}
+{"id": "aac-en-US-195-8", "pool": "aac", "context": "I can see the cookbook now: 'How to Beat Your Friends.'", "gold": "With special tips on sarcasm.", "abbreviation": "wstos"}
+{"id": "aac-en-AU-242-5", "pool": "aac", "context": "Did he seem uncomfortable?", "gold": "Not really just restless", "abbreviation": "nrjr"}
+{"id": "aac-en-CA-211-4", "pool": "aac", "context": "Hey, someone’s gotta keep this place running.", "gold": "Yeah, and it’s not like I get a medal for it.", "abbreviation": "yainligamfi"}
+{"id": "aac-en-NZ-187-1", "pool": "aac", "context": "Hey Jack, it's time to talk about your doctor appointment.", "gold": "I know I need to go to the doctor.", "abbreviation": "ikintgttd"}
+{"id": "aac-en-CA-182-2", "pool": "aac", "context": "Thanks, Ava. Appreciate it.", "gold": "How are you feeling today?", "abbreviation": "hayft"}
+{"id": "aac-en-CA-246-7", "pool": "aac", "context": "What about different cultures?", "gold": "Learn from many backgrounds.", "abbreviation": "lfmb"}
+{"id": "aac-en-AU-199-15", "pool": "aac", "context": "I understand. Want me to stay here for a bit?", "gold": "Yes, please stay.", "abbreviation": "yps"}
+{"id": "aac-en-AU-181-2", "pool": "aac", "context": "What do you want?", "gold": "Pizza or sushi", "abbreviation": "pos"}
+{"id": "aac-en-CA-98-10", "pool": "aac", "context": "Only because I have the best assistant ever!", "gold": "Flattery will get you everywhere!", "abbreviation": "fwgye"}
+{"id": "aac-en-ZA-175-7", "pool": "aac", "context": "That’s nice! You’ll have company.", "gold": "Yeah, need some company.", "abbreviation": "ynsc"}
+{"id": "aac-en-GB-193-8", "pool": "aac", "context": "Okay I am frying them now. How much salt should I add?", "gold": "Little salt only", "abbreviation": "lso"}
+{"id": "aac-en-US-113-7", "pool": "aac", "context": "Yeah, she's been busy lately.", "gold": "Hope it’s good news, right?", "abbreviation": "hignr"}
+{"id": "aac-en-CA-276-11", "pool": "aac", "context": "Me too. She has such a positive energy.", "gold": "Her energy always lifts everyone up.", "abbreviation": "healeu"}
+{"id": "aac-en-AU-154-2", "pool": "aac", "context": "Sure! What do you want to say?", "gold": "Tell them about picnic.", "abbreviation": "ttap"}
+{"id": "aac-en-NZ-191-6", "pool": "aac", "context": "Berry jam it is! Got any plans for today?", "gold": "Visit park later.", "abbreviation": "vpl"}
+{"id": "aac-en-US-98-12", "pool": "aac", "context": "Okay, I can turn on the lights.", "gold": "Thank you, feel better", "abbreviation": "tyfb"}
+{"id": "aac-en-US-187-7", "pool": "aac", "context": "No problem. By the way, did you hear about the community event next week?", "gold": "Yes, I want to go", "abbreviation": "yiwtg"}
+{"id": "aac-en-CA-42-6", "pool": "aac", "context": "Got it. Hydration is key.", "gold": "Yes, helps me feel better.", "abbreviation": "yhmfb"}
+{"id": "aac-en-AU-182-3", "pool": "aac", "context": "Did you see Henry today?", "gold": "Yes, he walked home.", "abbreviation": "yhwh"}
+{"id": "aac-en-US-221-2", "pool": "aac", "context": "Oh yes, because you just love it so much", "gold": "Can't get enough", "abbreviation": "cge"}
+{"id": "aac-en-NZ-53-4", "pool": "aac", "context": "But he’s your partner, right?", "gold": "Yeah, but need space too.", "abbreviation": "ybnst"}
+{"id": "aac-en-US-243-4", "pool": "aac", "context": "I like this too.", "gold": "You feel nice.", "abbreviation": "yfn"}
+{"id": "aac-en-NZ-24-14", "pool": "aac", "context": "Me too, that would help", "gold": "Maybe he needs time", "abbreviation": "mhnt"}
+{"id": "aac-en-ZA-89-5", "pool": "aac", "context": "Apples sound great! Do you want a specific kind?", "gold": "Like green apples best", "abbreviation": "lgab"}
+{"id": "aac-en-GB-180-4", "pool": "aac", "context": "How do you chew", "gold": "I chew slowly", "abbreviation": "ics"}
+{"id": "aac-en-NZ-48-9", "pool": "aac", "context": "Good! Just chill for a bit.", "gold": "Thanks for helping me", "abbreviation": "tfhm"}
+{"id": "aac-en-GB-168-16", "pool": "aac", "context": "Maybe you can tell me about them later?", "gold": "Sure I will", "abbreviation": "siw"}
+{"id": "aac-en-CA-213-1", "pool": "aac", "context": "Hey William, time for bed?", "gold": "Yes, I am tired.", "abbreviation": "yiat"}
+{"id": "aac-en-GB-96-8", "pool": "aac", "context": "Me too, it broadens our understanding and appreciation of different backgrounds.", "gold": "Night market alive", "abbreviation": "nma"}
+{"id": "aac-en-US-111-4", "pool": "aac", "context": "Right? It's almost too much, huh?", "gold": "Exactly, like a soap opera.", "abbreviation": "elaso"}
+{"id": "aac-en-CA-283-6", "pool": "aac", "context": "Okay, I’ll get it. Just a sec.", "gold": "What if something bad happens?", "abbreviation": "wisbh"}
+{"id": "aac-en-NZ-98-8", "pool": "aac", "context": "Got it. I’ll make one. Anything else?", "gold": "Just need brushes and paint trays ready.", "abbreviation": "jnbaptr"}
+{"id": "aac-en-NZ-297-5", "pool": "aac", "context": "That's great to hear", "gold": "She made him smile", "abbreviation": "smhs"}
+{"id": "aac-en-GB-176-1", "pool": "aac", "context": "Hey, how's it going tonight?", "gold": "I am doing well, thank you.", "abbreviation": "iadwty"}
+{"id": "aac-en-CA-47-3", "pool": "aac", "context": "That's great! Ready for dinner?", "gold": "Yes, chicken wings", "abbreviation": "ycw"}
+{"id": "aac-en-NZ-97-3", "pool": "aac", "context": "Did you like it?", "gold": "It was good!", "abbreviation": "iwg"}
+{"id": "aac-en-102-4", "pool": "aac", "context": "So, what do you do for work?", "gold": "I use eye gaze keyboard.", "abbreviation": "iuegk"}
+{"id": "aac-en-NZ-80-2", "pool": "aac", "context": "Why is that, Jack?", "gold": "Drank coffee too late.", "abbreviation": "dctl"}
+{"id": "aac-en-51-4", "pool": "aac", "context": "That's fascinating! What do the colors symbolize for you?", "gold": "Red stands for life and energy, while blue represents wisdom and peace.", "abbreviation": "rsflaewbrwap"}
+{"id": "aac-en-US-5-17", "pool": "aac", "context": "What’s the first thing you’ll ask?", "gold": "Ask about pizza and pasta!", "abbreviation": "aapap"}
+{"id": "aac-en-GB-292-15", "pool": "aac", "context": "Absolutely! Ready to call them now?", "gold": "Yes, let’s do it!", "abbreviation": "yldi"}
+{"id": "aac-en-GB-149-12", "pool": "aac", "context": "Just don’t tell the baby!", "gold": "Our secret magic, yes!", "abbreviation": "osmy"}
+{"id": "aac-en-US-292-9", "pool": "aac", "context": "For sure! Practice makes perfect. What does he need for practice?", "gold": "More time on field!", "abbreviation": "mtof"}
+{"id": "aac-en-NZ-96-6", "pool": "aac", "context": "Alright, I’ll set it up. Anything else on your mind?", "gold": "More time with friends.", "abbreviation": "mtwf"}
+{"id": "aac-en-AU-252-2", "pool": "aac", "context": "Oh no, I'm sorry to hear that. What's bothering you?", "gold": "I have been experiencing some muscle cramps, and it is making it hard to relax.", "abbreviation": "ihbesmcaiimihtr"}
+{"id": "aac-en-US-48-13", "pool": "aac", "context": "Yes! It's nice to share food and experiences together.", "gold": "Food brings us together", "abbreviation": "fbut"}
+{"id": "aac-en-AU-61-4", "pool": "aac", "context": "Alright, ham and cheese it is. Want some chips with that?", "gold": "Yeah, a small bag.", "abbreviation": "yasb"}
+{"id": "aac-en-157-2", "pool": "aac", "context": "Yeah, it can be tough at first. What brought you here?", "gold": "Seek better life", "abbreviation": "sbl"}
+{"id": "aac-en-CA-219-8", "pool": "aac", "context": "Does that really work?", "gold": "Plants say thank you.", "abbreviation": "psty"}
+{"id": "aac-en-GB-245-2", "pool": "aac", "context": "Great! Did you enjoy it?", "gold": "Yes, yummy pizza.", "abbreviation": "yyp"}
+{"id": "aac-en-AU-92-8", "pool": "aac", "context": "Okay, sending that too. You want to call her now?", "gold": "Yes, call now.", "abbreviation": "ycn"}
+{"id": "aac-en-AU-19-4", "pool": "aac", "context": "Sounds good! What’s on menu?", "gold": "Pasta, salad, dessert", "abbreviation": "psd"}
+{"id": "aac-en-AU-222-7", "pool": "aac", "context": "Got it! Pizza and salad. Anything to drink?", "gold": "Mason wants water.", "abbreviation": "mww"}
+{"id": "aac-en-GB-66-6", "pool": "aac", "context": "Absolutely, and it's good that people like you are interested in politics.", "gold": "I try to stay informed, even when it's difficult.", "abbreviation": "ittsiewid"}
+{"id": "aac-en-NZ-43-4", "pool": "aac", "context": "I know, but what can we do?", "gold": "We should promote diversity more.", "abbreviation": "wspdm"}
+{"id": "aac-en-NZ-202-10", "pool": "aac", "context": "True, it’s a bit much", "gold": "They think I’m fragile", "abbreviation": "ttif"}
+{"id": "aac-en-CA-103-9", "pool": "aac", "context": "That sounds fun! What games do you play?", "gold": "We play cards and trivia.", "abbreviation": "wpcat"}
+{"id": "aac-en-US-14-6", "pool": "aac", "context": "I’ll get it ready.", "gold": "What about dessert?", "abbreviation": "wad"}
+{"id": "aac-en-US-40-10", "pool": "aac", "context": "Of course, the classic choice!", "gold": "Gotta have it!", "abbreviation": "ghi"}
+{"id": "aac-en-US-142-11", "pool": "aac", "context": "That’s a good reason. So, no more pizza?", "gold": "Maybe once in a while.", "abbreviation": "moiaw"}
+{"id": "aac-en-CA-79-6", "pool": "aac", "context": "Of course! Sharing is fun.", "gold": "I love our meals.", "abbreviation": "ilom"}
+{"id": "aac-en-NZ-201-4", "pool": "aac", "context": "Exactly! Like David's not good enough.", "gold": "It makes me so mad.", "abbreviation": "immsm"}
+{"id": "aac-en-ZA-17-2", "pool": "aac", "context": "What do you mean by that?", "gold": "Like the ox", "abbreviation": "lto"}
+{"id": "aac-en-AU-47-7", "pool": "aac", "context": "Do you need anything else? Water or snacks?", "gold": "Just some water, please.", "abbreviation": "jswp"}
+{"id": "aac-en-US-182-6", "pool": "aac", "context": "I’ll be fine, trust me.", "gold": "I just worry about you.", "abbreviation": "ijway"}
+{"id": "aac-en-AU-174-5", "pool": "aac", "context": "Good choice! Let's eat", "gold": "No more hungry", "abbreviation": "nmh"}
+{"id": "aac-en-NZ-65-6", "pool": "aac", "context": "A joke? What kind?", "gold": "One that never lands.", "abbreviation": "otnl"}
+{"id": "aac-en-US-158-5", "pool": "aac", "context": "Okay, let’s get you some. How about a glass of cold water?", "gold": "Yes, cold water", "abbreviation": "ycw"}
+{"id": "aac-en-GB-163-6", "pool": "aac", "context": "We have a little wait still", "gold": "I tired sit please", "abbreviation": "itsp"}
+{"id": "aac-en-CA-251-5", "pool": "aac", "context": "That makes sense. It can be hard being away from friends.", "gold": "Yes, he loves hearing their stories about traditions.", "abbreviation": "yhlhtsat"}
+{"id": "aac-en-GB-272-4", "pool": "aac", "context": "And that’s a problem?", "gold": "A big one, yes", "abbreviation": "aboy"}
+{"id": "aac-en-GB-109-10", "pool": "aac", "context": "Do you remember the company?", "gold": "No, forgot again.", "abbreviation": "nfa"}
+{"id": "aac-en-GB-281-8", "pool": "aac", "context": "I love puzzle games! They are so much fun.", "gold": "You should try it when done.", "abbreviation": "ystiwd"}
+{"id": "aac-en-AU-105-13", "pool": "aac", "context": "Have you mentioned it?", "gold": "Not yet, need courage.", "abbreviation": "nync"}
+{"id": "aac-en-CA-215-6", "pool": "aac", "context": "He should join a dance class.", "gold": "Dance with his elbows, perfect.", "abbreviation": "dwhep"}
+{"id": "aac-en-GB-48-4", "pool": "aac", "context": "Sure, what questions do you have?", "gold": "Is my medicine working?", "abbreviation": "immw"}
+{"id": "aac-en-CA-119-11", "pool": "aac", "context": "Sounds like Noah really cares.", "gold": "Yeah, friends help each other.", "abbreviation": "yfheo"}
+{"id": "aac-en-ZA-198-2", "pool": "aac", "context": "Oh, that's great! What did she need help with?", "gold": "She was struggling with math problems.", "abbreviation": "swswmp"}
+{"id": "aac-en-CA-69-3", "pool": "aac", "context": "I slept alright. I was thinking about the community event this weekend.", "gold": "Yes, I heard there will be lots of food from different cultures.", "abbreviation": "yihtwbloffdc"}
+{"id": "aac-en-US-11-15", "pool": "aac", "context": "Me too! He’s got a good chance.", "gold": "Let’s cheer for him!", "abbreviation": "lcfh"}
+{"id": "aac-en-AU-279-13", "pool": "aac", "context": "What’s next, more games?", "gold": "Maybe next week, practice more.", "abbreviation": "mnwpm"}
+{"id": "aac-en-GB-152-2", "pool": "aac", "context": "Tell me something funny!", "gold": "Why chicken cross road?", "abbreviation": "wccr"}
+{"id": "aac-en-US-271-12", "pool": "aac", "context": "When does he start?", "gold": "Next week, I think.", "abbreviation": "nwit"}
+{"id": "aac-en-US-214-2", "pool": "aac", "context": "Sure, what's on your mind?", "gold": "He is not prepared at all.", "abbreviation": "hinpaa"}
+{"id": "aac-en-ZA-87-6", "pool": "aac", "context": "I can help with that.", "gold": "Thanks, appreciate you.", "abbreviation": "tay"}
+{"id": "aac-en-GB-174-13", "pool": "aac", "context": "I know, he’s just being protective. Did they reconcile?", "gold": "Not yet, I think she is still nervous around him.", "abbreviation": "nyitsisnah"}
+{"id": "aac-en-AU-2-4", "pool": "aac", "context": "Is he just not into your choices?", "gold": "Yeah, he says they're boring.", "abbreviation": "yhstb"}
+{"id": "aac-en-GB-306-1", "pool": "aac", "context": "Good morning, Amelia! How are you feeling today?", "gold": "Need help now.", "abbreviation": "nhn"}
+{"id": "aac-en-78-2", "pool": "aac", "context": "Yes, I can imagine. Did you speak Polish and English at the same time?", "gold": "Mix languages daily", "abbreviation": "mld"}
+{"id": "aac-en-NZ-150-7", "pool": "aac", "context": "Typical doctor stuff, right?", "gold": "Yeah, but needed reminder", "abbreviation": "ybnr"}
+{"id": "aac-en-GB-240-8", "pool": "aac", "context": "I'm glad, let's keep going.", "gold": "Next, right leg too, okay?", "abbreviation": "nrlto"}
+{"id": "aac-en-GB-111-6", "pool": "aac", "context": "Wow that would be something! What did they say?", "gold": "Want tea peace", "abbreviation": "wtp"}
+{"id": "aac-en-US-283-5", "pool": "aac", "context": "Got it. You want me to dial for you?", "gold": "Yes, please dial", "abbreviation": "ypd"}
+{"id": "aac-en-AU-168-10", "pool": "aac", "context": "Any funny moments?", "gold": "Lots of laughs today!", "abbreviation": "lolt"}
+{"id": "aac-en-ZA-79-3", "pool": "aac", "context": "What did you do this morning?", "gold": "I read some articles about community diversity.", "abbreviation": "irsaacd"}
+{"id": "aac-en-GB-127-4", "pool": "aac", "context": "That's nice. What makes her special?", "gold": "Different culture foods", "abbreviation": "dcf"}
+{"id": "aac-en-ZA-109-12", "pool": "aac", "context": "For sure! Music and food!", "gold": "And laughter too!", "abbreviation": "alt"}
+{"id": "aac-en-21-8", "pool": "aac", "context": "It’s wonderful to see how art can evoke such powerful memories.", "gold": "Art and culture teach us about past and identity.", "abbreviation": "aactuapai"}
+{"id": "aac-en-NZ-40-8", "pool": "aac", "context": "Wow, that must've been awkward.", "gold": "Yeah, major tension now.", "abbreviation": "ymtn"}
+{"id": "aac-en-GB-186-6", "pool": "aac", "context": "Dressing on it?", "gold": "Yes, ranch dressing", "abbreviation": "yrd"}
+{"id": "aac-en-US-53-6", "pool": "aac", "context": "Wow, such a unique choice.", "gold": "You should have gone too.", "abbreviation": "yshgt"}
+{"id": "aac-en-ZA-157-4", "pool": "aac", "context": "Absolutely! It's great to see how they work together", "gold": "Jabulani lifts him", "abbreviation": "jlh"}
+{"id": "aac-en-GB-77-4", "pool": "aac", "context": "I get that. But it's not good for him.", "gold": "Maybe we should limit candy.", "abbreviation": "mwslc"}
+{"id": "aac-en-AU-163-11", "pool": "aac", "context": "Definitely! But he’s improving", "gold": "Proud of him, doing well", "abbreviation": "pohdw"}
+{"id": "aac-en-GB-106-2", "pool": "aac", "context": "Oh, really? What did she say?", "gold": "She wants to invite her over.", "abbreviation": "swtiho"}
+{"id": "aac-en-138-10", "pool": "aac", "context": "Do you want to rest for a bit?", "gold": "Yes rest please", "abbreviation": "yrp"}
+{"id": "aac-en-GB-241-6", "pool": "aac", "context": "That sounds rough. You should definitely get checked out.", "gold": "Yes need check-up", "abbreviation": "ync"}
+{"id": "aac-en-CA-162-11", "pool": "aac", "context": "Absolutely! Do you want to help them with anything?", "gold": "I can suggest ideas if needed.", "abbreviation": "icsiin"}
+{"id": "aac-en-US-49-10", "pool": "aac", "context": "A trendsetter, huh? Next thing you know, everyone will be painting their fences red!", "gold": "Just wait and see!", "abbreviation": "jwas"}
+{"id": "aac-en-NZ-190-6", "pool": "aac", "context": "I’m trying my best here.", "gold": "Best isn’t good enough now", "abbreviation": "bigen"}
+{"id": "aac-en-US-104-2", "pool": "aac", "context": "Oh, that's great! Was it on time?", "gold": "Yes, right on schedule today.", "abbreviation": "yrost"}
+{"id": "aac-en-US-140-5", "pool": "aac", "context": "Yup, right to the ER.", "gold": "Sounds like a drama!", "abbreviation": "slad"}
+{"id": "aac-en-GB-133-7", "pool": "aac", "context": "Yes, they do. What do you think?", "gold": "Different cultures mix", "abbreviation": "dcm"}
+{"id": "aac-en-ZA-176-3", "pool": "aac", "context": "Did Lindiwe come today?", "gold": "Yes, she helped a lot.", "abbreviation": "yshal"}
+{"id": "aac-en-NZ-269-6", "pool": "aac", "context": "Coming right up!", "gold": "You are slow", "abbreviation": "yas"}
+{"id": "aac-en-US-25-4", "pool": "aac", "context": "Steak sounds great! How do you want it cooked?", "gold": "I prefer it medium rare.", "abbreviation": "ipimr"}
+{"id": "aac-en-US-20-1", "pool": "aac", "context": "Hey, how's your lunch going?", "gold": "Good, tried new dish!", "abbreviation": "gtnd"}
+{"id": "aac-en-AU-10-8", "pool": "aac", "context": "I know! But we need to save some.", "gold": "Just a few?", "abbreviation": "jaf"}
+{"id": "aac-en-60-4", "pool": "aac", "context": "I see it now. It looks like it can't fly.", "gold": "Should we call someone to help?", "abbreviation": "swcsth"}
+{"id": "aac-en-ZA-251-2", "pool": "aac", "context": "What’s up? Why Dad?", "gold": "My phone battery died.", "abbreviation": "mpbd"}
+{"id": "aac-en-GB-83-2", "pool": "aac", "context": "That's wonderful! Which cultural films do you enjoy the most?", "gold": "Foreign films best.", "abbreviation": "ffb"}
+{"id": "aac-en-CA-293-9", "pool": "aac", "context": "No problem! Do you have a specific taxi service in mind?", "gold": "Yes, I prefer the local taxi service.", "abbreviation": "yiptlts"}
+{"id": "aac-en-AU-36-10", "pool": "aac", "context": "You got it. Anything else?", "gold": "Maybe some garlic bread?", "abbreviation": "msgb"}
+{"id": "aac-en-GB-101-6", "pool": "aac", "context": "Absolutely. After the supermarket, I need to pick up some ingredients for dinner.", "gold": "What are you cooking?", "abbreviation": "wayc"}
+{"id": "aac-en-56-6", "pool": "aac", "context": "Right! It’s amazing how art connects people across cultures. Have you tried making pottery yourself?", "gold": "I have not tried making pottery, but I enjoy watching videos about it online.", "abbreviation": "ihntmpbiewvaio"}
+{"id": "aac-en-GB-196-14", "pool": "aac", "context": "That sounds interesting. What did you learn?", "gold": "Food and traditions.", "abbreviation": "fat"}
+{"id": "aac-en-US-139-4", "pool": "aac", "context": "Okay, let me grab a blanket for you", "gold": "Thank you, that's sweet", "abbreviation": "tyts"}
+{"id": "aac-en-AU-73-10", "pool": "aac", "context": "Yeah, and bees too! It’s alive out there", "gold": "Bees make honey", "abbreviation": "bmh"}
+{"id": "aac-en-AU-129-8", "pool": "aac", "context": "Yeah, we can help with that. What do you need?", "gold": "More space for me", "abbreviation": "msfm"}
+{"id": "aac-en-US-295-7", "pool": "aac", "context": "Sounds? Like what?", "gold": "Music or voices", "abbreviation": "mov"}
+{"id": "aac-en-GB-237-10", "pool": "aac", "context": "Nice! Seems like a good time.", "gold": "Yeah, we just joke around.", "abbreviation": "ywjja"}
+{"id": "aac-en-ZA-220-6", "pool": "aac", "context": "What kind of help do you need?", "gold": "Help with breakfast", "abbreviation": "hwb"}
+{"id": "aac-en-CA-132-13", "pool": "aac", "context": "What do you think about it?", "gold": "I agree with him", "abbreviation": "iawh"}
+{"id": "aac-en-NZ-204-6", "pool": "aac", "context": "That’s a good sign. It makes a difference.", "gold": "Isla really connects with him emotionally.", "abbreviation": "ircwhe"}
+{"id": "aac-en-AU-33-5", "pool": "aac", "context": "Nice! Any big plans?", "gold": "Going hiking if weather good.", "abbreviation": "ghiwg"}
+{"id": "aac-en-NZ-82-5", "pool": "aac", "context": "Perfect! I will set everything up. Do you think Charlotte will enjoy it?", "gold": "I believe she will have a lot of fun.", "abbreviation": "ibswhalof"}
+{"id": "aac-en-GB-7-6", "pool": "aac", "context": "Great. Any preference for the curry type?", "gold": "Make it extra spicy", "abbreviation": "mies"}
+{"id": "aac-en-GB-97-8", "pool": "aac", "context": "Sounds like a good time. What time does it start?", "gold": "Starts at eight", "abbreviation": "sae"}
+{"id": "aac-en-ZA-280-9", "pool": "aac", "context": "What if I bring your favorite? How about soup?", "gold": "Okay, soup sounds good", "abbreviation": "ossg"}
+{"id": "aac-en-NZ-99-5", "pool": "aac", "context": "Okay, let’s grab your jacket first.", "gold": "I am ready to go.", "abbreviation": "iartg"}
+{"id": "aac-en-GB-84-15", "pool": "aac", "context": "That's wonderful to hear", "gold": "Sophie is kind", "abbreviation": "sik"}
+{"id": "aac-en-CA-235-12", "pool": "aac", "context": "I understand. Maybe we can help them together.", "gold": "That would be good.", "abbreviation": "twbg"}
+{"id": "aac-en-NZ-18-4", "pool": "aac", "context": "Wow, that could really help a lot of people. How do you want it to work?", "gold": "Users can post updates, share photos, and comment on each other’s stories.", "abbreviation": "ucpuspacoeos"}
+{"id": "aac-en-AU-173-5", "pool": "aac", "context": "That can be really annoying. What else?", "gold": "Worries about tomorrow.", "abbreviation": "wat"}
+{"id": "aac-en-GB-81-1", "pool": "aac", "context": "Good morning! Ready for the day?", "gold": "Jack calls man", "abbreviation": "jcm"}
+{"id": "aac-en-8-2", "pool": "aac", "context": "Hola! Sure, I’d love to hear a joke. Go ahead!", "gold": "Why don’t skeletons ever go to a quinceañera?", "abbreviation": "wdsegtaq"}
+{"id": "aac-en-US-52-9", "pool": "aac", "context": "What specifically worries you the most?", "gold": "Will I still be independent?", "abbreviation": "wisbi"}
+{"id": "aac-en-28-4", "pool": "aac", "context": "Sure! It’s brisket with a little coffee and orange zest. Sounds crazy but tastes amazing.", "gold": "Coffee in meat wow", "abbreviation": "cimw"}
+{"id": "aac-en-US-153-13", "pool": "aac", "context": "I’m sure it will! You always have good ideas.", "gold": "Just want everyone to be happy.", "abbreviation": "jwetbh"}
+{"id": "aac-en-AU-54-10", "pool": "aac", "context": "Correct! Nice job!", "gold": "More practice please", "abbreviation": "mpp"}
+{"id": "aac-en-NZ-156-9", "pool": "aac", "context": "That's great! What does she say?", "gold": "She says simple words, mostly.", "abbreviation": "ssswm"}
+{"id": "aac-en-ZA-163-2", "pool": "aac", "context": "Yup, that seems to be a habit.", "gold": "Why does he do that?", "abbreviation": "wdhdt"}
+{"id": "aac-en-NZ-112-10", "pool": "aac", "context": "Kids can be forgetful.", "gold": "I just want them to help.", "abbreviation": "ijwtth"}
+{"id": "aac-en-GB-164-4", "pool": "aac", "context": "Haha Maybe the chef is secretly a pirate", "gold": "Pirate cooking no thanks", "abbreviation": "pcnt"}
+{"id": "aac-en-ZA-148-6", "pool": "aac", "context": "That makes sense. More energy?", "gold": "Yes, she runs around more", "abbreviation": "ysram"}
+{"id": "aac-en-CA-260-6", "pool": "aac", "context": "Right? He’ll become the BBQ king!", "gold": "Hope he finds good friends.", "abbreviation": "hhfgf"}
+{"id": "aac-en-191-8", "pool": "aac", "context": "Chicken curry is delicious. You should try Thai green curry too.", "gold": "Will try soon", "abbreviation": "wts"}
+{"id": "aac-en-GB-125-10", "pool": "aac", "context": "Consider it done! Movie time then?", "gold": "Yes, time for fun start.", "abbreviation": "ytffs"}
+{"id": "aac-en-NZ-59-2", "pool": "aac", "context": "It's pretty cool, isn't it? So many different cultures around us!", "gold": "Yeah, I love the food festivals!", "abbreviation": "yiltff"}
+{"id": "aac-en-GB-23-12", "pool": "aac", "context": "Good strategy. Would you like to explore quieter parts of festivals next time?", "gold": "Yes, prefer quiet places.", "abbreviation": "ypqp"}
+{"id": "aac-en-GB-220-16", "pool": "aac", "context": "Totally get that. It’s a big change", "gold": "Yeah, a blast from the past", "abbreviation": "yabftp"}
+{"id": "aac-en-US-64-15", "pool": "aac", "context": "That's a great mindset!", "gold": "Diversity makes life colorful!", "abbreviation": "dmlc"}
+{"id": "aac-en-NZ-128-6", "pool": "aac", "context": "Not sure, he didn't say.", "gold": "I want to see him.", "abbreviation": "iwtsh"}
+{"id": "aac-en-CA-112-8", "pool": "aac", "context": "Should we check on her?", "gold": "Good idea, support her", "abbreviation": "gish"}
+{"id": "aac-en-US-265-3", "pool": "aac", "context": "That's great to hear! Ready for breakfast?", "gold": "Yes, I want to eat.", "abbreviation": "yiwte"}
+{"id": "aac-en-ZA-247-2", "pool": "aac", "context": "Oh, really? Where was he?", "gold": "In the kitchen!", "abbreviation": "itk"}
+{"id": "aac-en-GB-302-17", "pool": "aac", "context": "How about a classic romantic comedy", "gold": "Yes love that", "abbreviation": "ylt"}
+{"id": "aac-en-GB-280-11", "pool": "aac", "context": "What else did she do?", "gold": "Said I needed new ones", "abbreviation": "sinno"}
+{"id": "aac-en-ZA-274-5", "pool": "aac", "context": "I agree. Let's go see what's going on.", "gold": "Hope she is okay", "abbreviation": "hsio"}
+{"id": "aac-en-CA-109-9", "pool": "aac", "context": "Yeah, like a pro.", "gold": "He believes in everyone.", "abbreviation": "hbie"}
+{"id": "aac-en-NZ-255-7", "pool": "aac", "context": "Absolutely! It’s amazing how art can bring people together. Have you thought about where to hang it?", "gold": "I want to hang it in the living room so everyone can see it.", "abbreviation": "iwthiitlrsecsi"}
+{"id": "aac-en-80-2", "pool": "aac", "context": "Yes, we can definitely start planning a trip soon. Do you have a destination in mind?", "gold": "Beach warm place", "abbreviation": "bwp"}
+{"id": "aac-en-AU-296-2", "pool": "aac", "context": "Oh really? When's he leaving?", "gold": "End of this month", "abbreviation": "eotm"}
+{"id": "aac-en-ZA-182-8", "pool": "aac", "context": "Got it! I’ll make it tasty, don’t worry. What else do we need?", "gold": "Maybe some spices from the cupboard?", "abbreviation": "mssftc"}
+{"id": "aac-en-AU-57-8", "pool": "aac", "context": "You got it! Did you have breakfast from the new cafe?", "gold": "Yes, delicious bagels", "abbreviation": "ydb"}
+{"id": "aac-en-GB-134-10", "pool": "aac", "context": "Mango it is. Anything else you want to mention?", "gold": "No nuts please, allergy risk.", "abbreviation": "nnpar"}
+{"id": "aac-en-GB-116-5", "pool": "aac", "context": "What do you mean?", "gold": "He makes her happy.", "abbreviation": "hmhh"}
+{"id": "aac-en-AU-266-10", "pool": "aac", "context": "That sounds delicious! Community flavors!", "gold": "Yes, many cultures together", "abbreviation": "ymct"}
+{"id": "aac-en-GB-8-8", "pool": "aac", "context": "What food do you want?", "gold": "Pizza and cake", "abbreviation": "pac"}
+{"id": "aac-en-133-4", "pool": "aac", "context": "I don't know, why?", "gold": "Because it had a virus.", "abbreviation": "bihav"}
+{"id": "aac-en-US-51-4", "pool": "aac", "context": "Oh, that sounds exciting! What do you think?", "gold": "I feel happy about it.", "abbreviation": "ifhai"}
+{"id": "aac-en-US-170-4", "pool": "aac", "context": "Great! Need help dialling?", "gold": "No, I can do it.", "abbreviation": "nicdi"}
+{"id": "aac-en-110-4", "pool": "aac", "context": "It's called a 'sari'. Women wear it on special occasions like weddings.", "gold": "I want to learn more about your culture and clothes!", "abbreviation": "iwtlmaycac"}
+{"id": "aac-en-GB-209-4", "pool": "aac", "context": "Yeah, I heard the laundry's been planning a big reveal for quite some time. So dramatic!", "gold": "Well, if they can manage a party, they can certainly clean themselves up.", "abbreviation": "witcmaptccctu"}
+{"id": "aac-en-GB-65-2", "pool": "aac", "context": "Absolutely, Amelia! What aspects do you find most interesting?", "gold": "I appreciate how different cultures contribute to our local events and festivals.", "abbreviation": "iahdcctoleaf"}
+{"id": "aac-en-GB-169-1", "pool": "aac", "context": "How are you feeling tonight?", "gold": "My strength is weaker today.", "abbreviation": "msiwt"}
+{"id": "aac-en-ZA-120-4", "pool": "aac", "context": "Okay, I’ll get it now.", "gold": "What about the soda?", "abbreviation": "wats"}
+{"id": "aac-en-ZA-173-10", "pool": "aac", "context": "Me too! It’s like a little family reunion over the phone.", "gold": "I hope they both remember to laugh a lot.", "abbreviation": "ihtbrtlal"}
+{"id": "aac-en-AU-41-14", "pool": "aac", "context": "He must be great with them", "gold": "Very gentle and kind", "abbreviation": "vgak"}
+{"id": "aac-en-CA-87-11", "pool": "aac", "context": "That's cool! The food is amazing!", "gold": "Yes, sushi is best", "abbreviation": "ysib"}
+{"id": "aac-en-NZ-169-6", "pool": "aac", "context": "I can't just ignore everything!", "gold": "Just get my food now!", "abbreviation": "jgmfn"}
+{"id": "aac-en-NZ-161-11", "pool": "aac", "context": "It’s awesome how they mix everything. Aotearoa is so multicultural.", "gold": "So many flavors", "abbreviation": "smf"}
+{"id": "aac-en-AU-273-2", "pool": "aac", "context": "What? Why?", "gold": "Fighting at the pub.", "abbreviation": "fatp"}
+{"id": "aac-en-AU-299-10", "pool": "aac", "context": "Okay but be careful", "gold": "I will be careful", "abbreviation": "iwbc"}
+{"id": "aac-en-NZ-171-6", "pool": "aac", "context": "Did he believe her?", "gold": "Yes, very scared.", "abbreviation": "yvs"}
+{"id": "aac-en-GB-212-2", "pool": "aac", "context": "I know, right? It feels like we’ve been waiting forever for this moment.", "gold": "What do you think will happen next?", "abbreviation": "wdytwhn"}
+{"id": "aac-en-US-224-3", "pool": "aac", "context": "I’m great! Did you hear about Jennifer?", "gold": "Yes, I heard she fell asleep driving.", "abbreviation": "yihsfad"}
+{"id": "aac-en-AU-75-14", "pool": "aac", "context": "Absolutely! We can chat about your day.", "gold": "I want to hear about your garden.", "abbreviation": "iwthayg"}
+{"id": "aac-en-CA-116-11", "pool": "aac", "context": "Yes, every family is unique.", "gold": "Like our neighbors, so diverse.", "abbreviation": "lonsd"}
+{"id": "aac-en-43-12", "pool": "aac", "context": "I see. I will bring some classical music next time we meet.", "gold": "Thank you much", "abbreviation": "tym"}
+{"id": "aac-en-AU-142-2", "pool": "aac", "context": "Yeah, she really is! What do you like about her?", "gold": "She makes me laugh!", "abbreviation": "smml"}
+{"id": "aac-en-GB-160-2", "pool": "aac", "context": "Oh really? How?", "gold": "She lifts boxes", "abbreviation": "slb"}
+{"id": "aac-en-US-246-5", "pool": "aac", "context": "A party? That sounds fun! Do you think John will be surprised?", "gold": "Yes, very surprised", "abbreviation": "yvs"}
+{"id": "aac-en-US-217-5", "pool": "aac", "context": "Oh, what about?", "gold": "Need to share ideas with him", "abbreviation": "ntsiwh"}
+{"id": "aac-en-AU-300-1", "pool": "aac", "context": "Hey there! How's it going this afternoon?", "gold": "I am feeling okay, thanks for asking.", "abbreviation": "iafotfa"}
+{"id": "aac-en-AU-116-6", "pool": "aac", "context": "Sounds fun! You like her?", "gold": "Yes, she's great.", "abbreviation": "ysg"}
+{"id": "aac-en-173-4", "pool": "aac", "context": "That sounds wonderful! Did you get any interesting mail while you were there?", "gold": "Yes, but the funny part is the mailman got lost because the streets were crowded with dancers and music.", "abbreviation": "ybtfpitmglbtswcwdam"}
+{"id": "aac-en-AU-84-2", "pool": "aac", "context": "Oh no, Henry. How bad is it?", "gold": "Very bad pain", "abbreviation": "vbp"}
+{"id": "aac-en-GB-132-3", "pool": "aac", "context": "Glad to hear that! Did you talk to Jacob today?", "gold": "Yes, he supports me", "abbreviation": "yhsm"}
+{"id": "aac-en-CA-288-6", "pool": "aac", "context": "That’s normal. Any questions?", "gold": "What will happen?", "abbreviation": "wwh"}
+{"id": "aac-en-CA-49-5", "pool": "aac", "context": "Yeah, perfect for stargazing", "gold": "Remember last week?", "abbreviation": "rlw"}
+{"id": "aac-en-AU-231-10", "pool": "aac", "context": "Do you want ice?", "gold": "Yes, please ice", "abbreviation": "ypi"}
+{"id": "aac-en-GB-43-4", "pool": "aac", "context": "Yes, politics can be so frustrating sometimes.", "gold": "People suffer wait help long", "abbreviation": "pswhl"}
+{"id": "aac-en-GB-126-2", "pool": "aac", "context": "Sorry, traffic was bad. I apologise for the delay.", "gold": "I don't like waiting.", "abbreviation": "idlw"}
+{"id": "aac-en-US-74-5", "pool": "aac", "context": "So, what do you want to do tonight? Maybe watch a movie or play a game?", "gold": "Movie sounds good!", "abbreviation": "msg"}
+{"id": "aac-en-NZ-127-12", "pool": "aac", "context": "Languages can be tricky, yes.", "gold": "I like my community safe.", "abbreviation": "ilmcs"}
+{"id": "aac-en-NZ-234-6", "pool": "aac", "context": "Well, we need to keep an eye on him.", "gold": "Yeah, he needs to stop stealing.", "abbreviation": "yhntss"}
+{"id": "aac-en-US-278-10", "pool": "aac", "context": "Good idea. I can get her some water and snacks.", "gold": "Also, where to buy more drinks?", "abbreviation": "awtbmd"}
+{"id": "aac-en-GB-286-1", "pool": "aac", "context": "Hey there! Ready for breakfast?", "gold": "Yes, I am hungry.", "abbreviation": "yiah"}
+{"id": "aac-en-ZA-196-1", "pool": "aac", "context": "Good morning! How did you sleep?", "gold": "Not bad, you?", "abbreviation": "nby"}
+{"id": "aac-en-ZA-85-12", "pool": "aac", "context": "I remember, so frustrating", "gold": "Yes, very frustrating", "abbreviation": "yvf"}
+{"id": "aac-en-US-235-2", "pool": "aac", "context": "Good morning, Michael! What’s on your mind?", "gold": "I realized that I often eat my own bread during breakfast, and it’s quite delicious.", "abbreviation": "irtioemobdbaiqd"}
+{"id": "aac-en-GB-162-9", "pool": "aac", "context": "Got it! Should I cook the pasta now?", "gold": "Yes, boil water, add pasta soon.", "abbreviation": "ybwaps"}
+{"id": "aac-en-ZA-47-2", "pool": "aac", "context": "You want to call him now?", "gold": "Yes, need to talk now.", "abbreviation": "ynttn"}
+{"id": "aac-en-CA-102-2", "pool": "aac", "context": "Really? I thought he liked someone else.", "gold": "He said no attraction.", "abbreviation": "hsna"}
+{"id": "aac-en-NZ-213-4", "pool": "aac", "context": "Right, like he’s some kind of superhero?", "gold": "More like sidekick", "abbreviation": "mls"}
+{"id": "aac-en-ZA-227-9", "pool": "aac", "context": "I'm glad to hear that! Do you want to do anything now?", "gold": "Maybe we can relax and watch a movie together.", "abbreviation": "mwcrawamt"}
+{"id": "aac-en-NZ-105-4", "pool": "aac", "context": "He loves those toys! What does he like playing with the most?", "gold": "Loves building blocks, very fun", "abbreviation": "lbbvf"}
+{"id": "aac-en-NZ-73-4", "pool": "aac", "context": "I said I’m coming! Just a sec.", "gold": "A sec feels like forever.", "abbreviation": "asflf"}
+{"id": "aac-en-NZ-103-8", "pool": "aac", "context": "For sure! Ready to call?", "gold": "Yes, dial her number", "abbreviation": "ydhn"}
+{"id": "aac-en-ZA-119-1", "pool": "aac", "context": "Hey, how are you doing?", "gold": "I feel okay.", "abbreviation": "ifo"}
+{"id": "aac-en-GB-9-10", "pool": "aac", "context": "Good idea, I’ll grab some.", "gold": "Hurry, he’s getting close", "abbreviation": "hhgc"}
+{"id": "aac-en-CA-159-12", "pool": "aac", "context": "And then what? Finger jail?", "gold": "Only if she’s lucky!", "abbreviation": "oisl"}
+{"id": "aac-en-GB-52-2", "pool": "aac", "context": "No, what happened?", "gold": "He totally made that fake arrest!", "abbreviation": "htmtfa"}
+{"id": "aac-en-CA-114-7", "pool": "aac", "context": "Right, because who needs all ten?", "gold": "Less is more", "abbreviation": "lim"}
+{"id": "aac-en-CA-139-8", "pool": "aac", "context": "That’s so important! We need more people like Ethan.", "gold": "Ethan is a good friend.", "abbreviation": "eiagf"}
+{"id": "aac-en-NZ-195-4", "pool": "aac", "context": "What did you talk about?", "gold": "Colors, decor ideas.", "abbreviation": "cdi"}
+{"id": "aac-en-185-6", "pool": "aac", "context": "Exactly, hand movements tell stories in the dance.", "gold": "Dance teach culture", "abbreviation": "dtc"}
+{"id": "aac-en-AU-277-8", "pool": "aac", "context": "Of course! Just let me know what you need.", "gold": "Okay, dialing now.", "abbreviation": "odn"}
+{"id": "aac-en-NZ-58-8", "pool": "aac", "context": "Nice! Do you think we should try a new restaurant soon?", "gold": "Yes, let’s explore together", "abbreviation": "ylet"}
+{"id": "aac-en-GB-140-8", "pool": "aac", "context": "Exactly! Different cultures bring different flavors, just like your juice.", "gold": "We need more flavors.", "abbreviation": "wnmf"}
+{"id": "aac-en-ZA-9-2", "pool": "aac", "context": "Oh really? What did she say?", "gold": "Said he makes her laugh", "abbreviation": "shmhl"}
+{"id": "aac-en-24-7", "pool": "aac", "context": "Great! Let's buy some baklava now for the event.", "gold": "Two baklava buy", "abbreviation": "tbb"}
+{"id": "aac-en-ZA-122-10", "pool": "aac", "context": "That happens. Do you want to talk about it?", "gold": "No, just tired", "abbreviation": "njt"}
+{"id": "aac-en-NZ-146-10", "pool": "aac", "context": "Those are always amazing. And the atmosphere!", "gold": "So vibrant and full of life.", "abbreviation": "svafol"}
+{"id": "aac-en-CA-196-6", "pool": "aac", "context": "What did she say?", "gold": "She said, \"Wake up, sleeping beauty!\"", "abbreviation": "sswusb"}
+{"id": "aac-en-GB-85-2", "pool": "aac", "context": "That's wonderful to hear. It’s always enriching to experience multicultural environments.", "gold": "Yes, it feels like a small world gathering here with people from so many backgrounds.", "abbreviation": "yiflaswghwpfsmb"}
+{"id": "aac-en-NZ-85-4", "pool": "aac", "context": "We can fix that", "gold": "Lease is long", "abbreviation": "lil"}
+{"id": "aac-en-ZA-1-6", "pool": "aac", "context": "Perfect! Sounds promising. What skills does he have?", "gold": "Coding and design", "abbreviation": "cad"}
+{"id": "aac-en-CA-254-2", "pool": "aac", "context": "Oh yeah, just perfect for a day in bed!", "gold": "Team wins today, I hope.", "abbreviation": "twtih"}
+{"id": "aac-en-CA-154-6", "pool": "aac", "context": "Yum! How does that make you feel?", "gold": "Happy, connected, included", "abbreviation": "hci"}
+{"id": "aac-en-CA-44-2", "pool": "aac", "context": "You want to go trick or treating?", "gold": "Yes, fun night.", "abbreviation": "yfn"}
+{"id": "aac-en-62-4", "pool": "aac", "context": "Great! I heard a funny joke about chefs. Want to hear it?", "gold": "Yes please tell", "abbreviation": "ypt"}
+{"id": "aac-en-GB-296-2", "pool": "aac", "context": "What do you want to drink?", "gold": "Water or juice, please", "abbreviation": "wojp"}
+{"id": "aac-en-CA-289-3", "pool": "aac", "context": "That sounds awesome! Did you sleep well last night?", "gold": "Yes, slept like a baby!", "abbreviation": "yslab"}
+{"id": "aac-en-ZA-15-4", "pool": "aac", "context": "Right? Like she doesn't even notice. It's kinda funny though.", "gold": "Pieter just stands there confused.", "abbreviation": "pjstc"}
+{"id": "aac-en-ZA-218-12", "pool": "aac", "context": "That makes sense. He is big.", "gold": "Yes, very strong.", "abbreviation": "yvs"}
+{"id": "aac-en-NZ-258-4", "pool": "aac", "context": "I can get some tomorrow.", "gold": "Tomorrow is too late!", "abbreviation": "titl"}
+{"id": "aac-en-CA-82-8", "pool": "aac", "context": "It’s okay to feel that.", "gold": "Wish I could do more.", "abbreviation": "wicdm"}
+{"id": "aac-en-GB-41-2", "pool": "aac", "context": "Morning, James! How did you sleep?", "gold": "Okay, I guess", "abbreviation": "oig"}
+{"id": "aac-en-GB-45-2", "pool": "aac", "context": "Yeah, I heard that. What do you think they need?", "gold": "Maybe help with dinner.", "abbreviation": "mhwd"}
+{"id": "aac-en-34-9", "pool": "aac", "context": "Absolutely. Each piece tells a story beyond what we see. Do you enjoy reading books as much as you enjoy viewing the art?", "gold": "Reading gives deeper understanding.", "abbreviation": "rgdu"}
+{"id": "aac-en-AU-27-10", "pool": "aac", "context": "Yeah, me too. She should be! It's morning for her too.", "gold": "Here we go!", "abbreviation": "hwg"}
+{"id": "aac-en-AU-21-2", "pool": "aac", "context": "Yeah? What’s it about?", "gold": "It shows diverse people.", "abbreviation": "isdp"}
+{"id": "aac-en-ZA-150-9", "pool": "aac", "context": "Absolutely! And you can always plan visits too.", "gold": "Yes, I want to come back for the holidays.", "abbreviation": "yiwtcbfth"}
+{"id": "aac-en-ZA-42-8", "pool": "aac", "context": "I’m not hiding anything, Thabo. I promise.", "gold": "It just feels like you are not being honest with me.", "abbreviation": "ijflyanbhwm"}
+{"id": "aac-en-CA-27-10", "pool": "aac", "context": "I should get a glass then! Where’s mine?", "gold": "You need a secret passcode.", "abbreviation": "ynasp"}
+{"id": "aac-en-GB-50-7", "pool": "aac", "context": "Do you think it's unfair?", "gold": "Yes, very unfair", "abbreviation": "yvu"}
+{"id": "aac-en-AU-167-3", "pool": "aac", "context": "Exciting! Are you nervous?", "gold": "A little nervous.", "abbreviation": "aln"}
+{"id": "aac-en-CA-170-4", "pool": "aac", "context": "You know, it's like a multicultural feast. Water is universal!", "gold": "Yes, water from every corner of the globe.", "abbreviation": "ywfecotg"}
+{"id": "aac-en-AU-90-16", "pool": "aac", "context": "A lot! Kids love it.", "gold": "Let's buy some tomorrow.", "abbreviation": "lbst"}
+{"id": "aac-en-NZ-227-12", "pool": "aac", "context": "Okay but it’s gonna be tough", "gold": "I can do it", "abbreviation": "icdi"}
+{"id": "aac-en-CA-28-1", "pool": "aac", "context": "How was your day, Sophia?", "gold": "Good, helped at library.", "abbreviation": "ghal"}
+{"id": "aac-en-NZ-160-6", "pool": "aac", "context": "Maybe they do, just not in the way we think.", "gold": "Alright, just water and sunlight, please.", "abbreviation": "ajwasp"}
+{"id": "aac-en-GB-177-3", "pool": "aac", "context": "Yeah, she really stepped up. Mary needed it.", "gold": "Always there for her", "abbreviation": "atfh"}
+{"id": "aac-en-AU-62-5", "pool": "aac", "context": "Okay, where does he need to move it to?", "gold": "To the driveway, please.", "abbreviation": "ttdp"}
+{"id": "aac-en-AU-235-6", "pool": "aac", "context": "Books! Awesome! Which one do you want to start with?", "gold": "I recently read a fascinating mystery novel that kept me guessing until the end.", "abbreviation": "irrafmntkmgute"}
+{"id": "aac-en-ZA-56-6", "pool": "aac", "context": "Alright, how about pizza?", "gold": "Yes, pizza good", "abbreviation": "ypg"}
+{"id": "aac-en-GB-92-2", "pool": "aac", "context": "Yeah, she is. Henry stopped talking to her.", "gold": "Why stop talk?", "abbreviation": "wst"}
+{"id": "aac-en-CA-259-14", "pool": "aac", "context": "Alright, we’ll have a nice little outing then. Anything else you want to do?", "gold": "Maybe read a book later?", "abbreviation": "mrabl"}
+{"id": "aac-en-US-220-5", "pool": "aac", "context": "Oh, that sounds fun! What colors?", "gold": "Bright colors, happy vibes.", "abbreviation": "bchv"}
+{"id": "aac-en-GB-100-2", "pool": "aac", "context": "Oh great, another chat", "gold": "Yes, very important", "abbreviation": "yvi"}
+{"id": "aac-en-NZ-136-12", "pool": "aac", "context": "That’s great to hear!", "gold": "Wish she talked.", "abbreviation": "wst"}
+{"id": "aac-en-ZA-22-7", "pool": "aac", "context": "I just want to make sure he's safe. There are so many distractions.", "gold": "I will talk to him about being careful and staying aware.", "abbreviation": "iwtthabcasa"}
+{"id": "aac-en-NZ-257-4", "pool": "aac", "context": "Exactly! And how they all come together for festivals. It’s beautiful to see.", "gold": "We should paint a mural that shows this, all the colors together.", "abbreviation": "wspamtstatct"}
+{"id": "aac-en-GB-161-4", "pool": "aac", "context": "I see, that sounds difficult. Have you informed your doctor?", "gold": "Yes, doctor aware condition", "abbreviation": "ydac"}
+{"id": "aac-en-AU-230-9", "pool": "aac", "context": "Yeah, like that taco night", "gold": "Best night ever", "abbreviation": "bne"}
+{"id": "aac-en-NZ-206-12", "pool": "aac", "context": "That sounds adorable! I love it!", "gold": "Can’t wait for more fun!", "abbreviation": "cwfmf"}
+{"id": "aac-en-116-4", "pool": "aac", "context": "Great, I see you have a lovely family gathering here.", "gold": "Baking today yes", "abbreviation": "bty"}
+{"id": "aac-en-NZ-232-8", "pool": "aac", "context": "Got it. How do you want to start?", "gold": "Ask them about their experiences.", "abbreviation": "atate"}
+{"id": "aac-en-180-6", "pool": "aac", "context": "I understand it is frustrating.", "gold": "Need better solution", "abbreviation": "nbs"}
+{"id": "aac-en-CA-226-2", "pool": "aac", "context": "Okay, do you want butter on it?", "gold": "Yes, he likes it with butter.", "abbreviation": "yhliwb"}
+{"id": "aac-en-CA-63-2", "pool": "aac", "context": "Really? Is that a good idea?", "gold": "Yes, very helpful.", "abbreviation": "yvh"}
+{"id": "aac-en-GB-171-2", "pool": "aac", "context": "Thank you so much! It's one of my favourites.", "gold": "Bright colours nice", "abbreviation": "bcn"}
+{"id": "aac-en-CA-161-10", "pool": "aac", "context": "Yes, it affects our community too", "gold": "We share space, we share experiences", "abbreviation": "wsswse"}
+{"id": "aac-en-US-81-8", "pool": "aac", "context": "Of course! We can enjoy the evening together.", "gold": "I appreciate your support so much.", "abbreviation": "iayssm"}
+{"id": "aac-en-US-166-16", "pool": "aac", "context": "How did they turn out?", "gold": "Some good, some bad", "abbreviation": "sgsb"}
+{"id": "aac-en-US-73-4", "pool": "aac", "context": "Can't wait for the gossip.", "gold": "I live for gossip.", "abbreviation": "ilfg"}
+{"id": "aac-en-ZA-178-4", "pool": "aac", "context": "Okay, what time?", "gold": "Around two o'clock.", "abbreviation": "ato"}
+{"id": "aac-en-US-242-5", "pool": "aac", "context": "Oh right! When will they be back?", "gold": "They return next month.", "abbreviation": "trnm"}
+{"id": "aac-en-GB-298-8", "pool": "aac", "context": "For sure! We all learn so much from each other.", "gold": "Charlie needs to listen and learn.", "abbreviation": "cntlal"}
+{"id": "aac-en-US-155-3", "pool": "aac", "context": "That’s awesome! What made you feel happy?", "gold": "Friends come over.", "abbreviation": "fco"}
+{"id": "aac-en-CA-117-7", "pool": "aac", "context": "I see. Is Sophia okay? Does she need anything?", "gold": "No money, no food.", "abbreviation": "nmnf"}
+{"id": "aac-en-CA-220-10", "pool": "aac", "context": "Wow, that's diverse! Great choice.", "gold": "Helps connect with everyone.", "abbreviation": "hcwe"}
+{"id": "aac-en-NZ-149-2", "pool": "aac", "context": "Yeah, he does. Why do you ask?", "gold": "I can’t believe you let him sleep all night.", "abbreviation": "icbylhsan"}
+{"id": "aac-en-NZ-210-9", "pool": "aac", "context": "You can set the table", "gold": "Okay, I do that", "abbreviation": "oidt"}
+{"id": "aac-en-ZA-10-6", "pool": "aac", "context": "Worry is normal. Let’s keep an eye on it.", "gold": "Maybe check doctor?", "abbreviation": "mcd"}
+{"id": "aac-en-CA-214-1", "pool": "aac", "context": "Hey Olivia, how are you feeling this afternoon?", "gold": "I am feeling a bit overwhelmed today, to be honest.", "abbreviation": "iafabottbh"}
+{"id": "aac-en-ZA-296-6", "pool": "aac", "context": "Got it! And don’t forget your hat, it’s still sunny out there.", "gold": "I’ll grab it", "abbreviation": "igi"}
+{"id": "aac-en-112-10", "pool": "aac", "context": "Those are wonderful choices. Have you tried making them yourself?", "gold": "[Navigates to 'Cooking' category]", "abbreviation": "ntcc"}
+{"id": "aac-en-AU-3-7", "pool": "aac", "context": "Yikes! That happens. What will you do next time?", "gold": "Be more careful", "abbreviation": "bmc"}
+{"id": "aac-en-AU-291-8", "pool": "aac", "context": "Alright. One at a time.", "gold": "Tasty or not?", "abbreviation": "ton"}
+{"id": "aac-en-AU-138-8", "pool": "aac", "context": "What flavor were they?", "gold": "Chocolate chip, my favorite", "abbreviation": "ccmf"}
+{"id": "aac-en-AU-233-4", "pool": "aac", "context": "Alright, I’ll grab some.", "gold": "Can we eat together?", "abbreviation": "cwet"}
+{"id": "aac-en-ZA-113-16", "pool": "aac", "context": "Exactly! Everyone's human.", "gold": "Diversity is beautiful, right?", "abbreviation": "dibr"}
+{"id": "aac-en-172-10", "pool": "aac", "context": "I can help find programs", "gold": "Thank you help", "abbreviation": "tyh"}
+{"id": "aac-en-NZ-84-8", "pool": "aac", "context": "That’s a good sign. How do you think we should approach it with her?", "gold": "We should have a conversation with her, maybe reassure her that we are nearby.", "abbreviation": "wshacwhmrhtwan"}
+{"id": "aac-en-GB-107-6", "pool": "aac", "context": "Yeah, it really is. Do you think we need more colors?", "gold": "Maybe green, add nature feel.", "abbreviation": "mganf"}
+{"id": "aac-en-144-4", "pool": "aac", "context": "I prefer dogs. Cats are nice too, but dogs are more loyal.", "gold": "Have dog now?", "abbreviation": "hdn"}
+{"id": "aac-en-GB-218-3", "pool": "aac", "context": "Got it! What kind you like?", "gold": "Coke, favorite drink.", "abbreviation": "cfd"}
+{"id": "aac-en-CA-168-4", "pool": "aac", "context": "Great! Let's find it together.", "gold": "Can you help me?", "abbreviation": "cyhm"}
+{"id": "aac-en-CA-157-9", "pool": "aac", "context": "Sure! Let's get everything organized.", "gold": "Mia will put the leftovers in a bag.", "abbreviation": "mwptliab"}
+{"id": "aac-en-CA-180-5", "pool": "aac", "context": "That sounds amazing! I'd love to hear some of those stories myself. What does he need to make those adventures happen?", "gold": "He needs a good plan, money for trips, and a sense of adventure to do lots of things.", "abbreviation": "hnagpmftaasoatdlot"}
+{"id": "aac-en-CA-68-6", "pool": "aac", "context": "Right? She has some serious skills", "gold": "I wish I could play", "abbreviation": "iwicp"}
+{"id": "aac-en-167-2", "pool": "aac", "context": "Yes, it's been chaotic with so many people ignoring the traditions.", "gold": "The music is too loud, and it's disturbing the prayers.", "abbreviation": "tmitlaidtp"}
+{"id": "aac-en-CA-141-1", "pool": "aac", "context": "Hey there, how’s your day going?", "gold": "Pretty good, just been thinking.", "abbreviation": "pgjbt"}
+{"id": "aac-en-AU-271-8", "pool": "aac", "context": "Yep! Tiny but cozy. Just how NYC is.", "gold": "Hope he makes new friends.", "abbreviation": "hhmnf"}
+{"id": "aac-en-72-2", "pool": "aac", "context": "Oh, that sounds interesting. What kind of books are those?", "gold": "They explore different cultural experiences and promote empathy and understanding.", "abbreviation": "tedceapeau"}
+{"id": "aac-en-NZ-89-3", "pool": "aac", "context": "Nice! What did she say?", "gold": "Busy with work", "abbreviation": "bww"}
+{"id": "aac-en-AU-64-8", "pool": "aac", "context": "I know it does! It’s a perfect night for pizza.", "gold": "Can we watch a movie later?", "abbreviation": "cwwaml"}

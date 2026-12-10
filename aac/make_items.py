@@ -1,4 +1,5 @@
-"""Build AAC expansion items from SODA: train prompts, a dev pool and the held-out eval pools.
+"""Build AAC expansion items: SODA train prompts and dev pool, and held-out eval pools from SODA's test split
+and AACConversations' English test split (simulated AAC-user turns).
 
 Splits follow SODA's own dialogue-level splits (train / validation / test), at most one item per dialogue,
 and every eval or dev sentence whose normalized text occurs in the train items is dropped.
@@ -7,6 +8,7 @@ and every eval or dev sentence whose normalized text occurs in the train items i
 """
 
 import argparse
+import ast
 import json
 import random
 import re
@@ -17,6 +19,7 @@ from datasets import load_dataset
 from task import abbreviate, normalize, words
 
 SODA = "allenai/soda"
+AAC_CONVERSATIONS = "willwade/AACConversations"
 _INNER_SENTENCE_END = re.compile(r"[.!?]\s+\S")
 _FIRST_PERSON = {"I", "I'm", "I'll", "I've", "I'd", "I’m", "I’ll", "I’ve", "I’d"}
 
@@ -65,6 +68,31 @@ def _items(split: str, n: int, min_words: int, max_words: int, seed: int, pool: 
     raise ValueError(f"{SODA}:{split} yielded {len(items)} of {n} items")
 
 
+def _aac_items(n: int, seed: int) -> list[dict]:
+    """One AAC-user turn per English conversation of AACConversations' test split, with the turn before it."""
+    rows = load_dataset(AAC_CONVERSATIONS, split="test").filter(lambda r: r["language_code"].startswith("en"))
+    items, seen = [], set()
+    for row in rows.shuffle(seed=seed):
+        key = (row["language_code"], row["conversation_id"])
+        context = ast.literal_eval(row["context_utterances"])
+        gold = row["utterance"].strip()
+        if key in seen or not context or not _is_usable_reply(gold) or not 3 <= len(words(gold)) <= 25:
+            continue
+        seen.add(key)
+        items.append(
+            {
+                "id": f"aac-{row['language_code']}-{row['conversation_id']}-{row['turn_number']}",
+                "pool": "aac",
+                "context": context[-1].strip(),
+                "gold": gold,
+                "abbreviation": abbreviate(gold),
+            }
+        )
+        if len(items) == n:
+            return items
+    return items
+
+
 def _write(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as f:
@@ -80,6 +108,7 @@ def main() -> None:
     parser.add_argument("--n_dev", type=int, default=800)
     parser.add_argument("--n_eval", type=int, default=2_000)
     parser.add_argument("--n_eval_long", type=int, default=1_000)
+    parser.add_argument("--n_eval_aac", type=int, default=1_000)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -87,7 +116,7 @@ def main() -> None:
     dev = _items("validation", args.n_dev, 3, 12, args.seed, "soda")
     evaluation = _items("test", args.n_eval, 3, 12, args.seed, "soda") + _items(
         "test", args.n_eval_long, 13, 25, args.seed + 1, "soda-long"
-    )
+    ) + _aac_items(args.n_eval_aac, args.seed)
 
     seen = {normalize(item["gold"]) for item in train}
     for name, rows in (("dev", dev), ("eval", evaluation)):
