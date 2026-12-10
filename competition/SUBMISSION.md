@@ -27,16 +27,16 @@ malformed reply. Each group includes the greedy reply, the one users see.
 ## Result
 
 Share of held-out sentences found (in the top 5 from the initials, or from the initials plus the longest word):
-**7.8% for the base model, 20.2% after training.** Mean of seeds 0, 1 and 2, 1,000 of 3,067 held-out items per seed,
+**7.8% for the base model, 21.1% after training.** Mean of seeds 0, 1 and 2, 1,000 of 3,067 held-out items per seed,
 greedy, thinking off, vLLM 0.32.0 on 1x H100.
 
-- Found, AAC-user turns (AACConversations test): 16.7% -> 30.9%
-- Found, SODA test, 3-12 words: 8.3% -> 28.6%
-- Found, SODA test, 13-25 words: 0.0% -> 1.3%
-- Top-1 from initials: 2.1% -> 7.9%; top-5 from initials: 3.4% -> 9.9%; top-5 with keyword: 7.0% -> 18.8%
-- Replies in the five-line format: 100.0% -> 99.9%; guesses that fit the initials: 22.0% -> 83.0%
-- Keystroke savings: -29.7% -> -16.5% (still negative)
-- GSM8K test, 300 problems: 92.0% -> 93.7%
+- Found, AAC-user turns (AACConversations test): 16.7% -> 31.6%
+- Found, SODA test, 3-12 words: 8.3% -> 30.1%
+- Found, SODA test, 13-25 words: 0.0% -> 1.6%
+- Top-1 from initials: 2.1% -> 7.3%; top-5 from initials: 3.4% -> 9.6%; top-5 with keyword: 7.0% -> 19.8%
+- Replies in the five-line format: 100.0% -> 100.0%; guesses that fit the initials: 22.0% -> 91.9%
+- Keystroke savings: -29.7% -> -15.6% (still negative)
+- GSM8K test, 300 problems: 92.0% -> 93.3%
 
 ## How to reproduce
 
@@ -45,7 +45,7 @@ greedy, thinking off, vLLM 0.32.0 on 1x H100.
 python aac/eval.py --seed 0      # then --seed 1 and --seed 2
 ```
 
-One H100, about 5 minutes per model including the model load. Training: `bash aac/rounds.sh <n>` for rounds 1 to 15
+One H100, about 5 minutes per model including the model load. Training: `bash aac/rounds.sh <n>` for rounds 1 to 18
 on Modal, each round about an hour on one H100.
 
 ## What it builds on
@@ -56,7 +56,7 @@ on Modal, each round about an hour on one H100.
 
 ## Limits
 
-Sentences of 13 to 25 words are almost never found. Keystroke savings stay negative, because a miss means typing
+Sentences of 13 to 25 words are almost never found, even after three rounds with half long prompts. Keystroke savings stay negative, because a miss means typing
 the whole sentence after the initials and keyword. A much larger model (DeepSeek V4.1 Flash) still does better.
 English only, and the AAC turns are simulated; no AAC user has tried the model.
 

@@ -42,7 +42,7 @@ description: >-
   run in rounds: the current policy samples 8 replies per prompt on SODA dialogue turns, aac/task.py scores them
   (hit, best word match, share of guesses that fit the initials, duplicates, -0.5 for a malformed reply), and Halo
   trains on the scored groups. Held out by dialogue and scored on SODA test turns and real AAC-user turns from
-  AACConversations, the share of sentences recovered rises from 7.8% to 20.2% (30.9% on the AAC turns), with
+  AACConversations, the share of sentences recovered rises from 7.8% to 21.1% (31.6% on the AAC turns), with
   GSM8K unchanged.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
@@ -81,7 +81,7 @@ result:
   metric: "found: intended sentence in the top 5 from initials, or from initials plus the longest word"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "% of held-out sentences"
   baseline: 7.8    # headline number WITHOUT your change (base commit, or the base model)
-  value: 20.2       # the same WITH it
+  value: 21.1       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
   conditions: "aac/eval.py, seeds 0, 1, 2, 1,000 of 3,067 held-out items per seed, greedy, thinking off, vLLM 0.32.0 (Halo 1.3.1 image), 1x H100; value is the mean over seeds"    # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -90,17 +90,17 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-  - {label: "found, all pools", baseline: 7.8, value: 20.2}
-  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 30.9}
-  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 28.6}
-  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 1.3}
-  - {label: "top-1 from initials", baseline: 2.1, value: 7.9}
-  - {label: "top-5 from initials", baseline: 3.4, value: 9.9}
-  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 18.8}
-  - {label: "replies in the five-line format", baseline: 100.0, value: 99.9}
-  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 83.0}
-  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: -16.5}
-  - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 93.7}
+  - {label: "found, all pools", baseline: 7.8, value: 21.1}
+  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 31.6}
+  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 30.1}
+  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 1.6}
+  - {label: "top-1 from initials", baseline: 2.1, value: 7.3}
+  - {label: "top-5 from initials", baseline: 3.4, value: 9.6}
+  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 19.8}
+  - {label: "replies in the five-line format", baseline: 100.0, value: 100.0}
+  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 91.9}
+  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: -15.6}
+  - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 93.3}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -127,7 +127,7 @@ finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "aac/offline-grpo-bolt-e4b-aac-lora.yaml"            # path of the Halo config you trained with
-  command: "for i in $(seq 1 15); do bash aac/rounds.sh $i; done  # wait for each round's dev line before the next"           # the training command you ran. Its seed goes in result.seed.
+  command: "for i in $(seq 1 18); do bash aac/rounds.sh $i; done  # wait for each round's dev line before the next"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "aac/make_items.py"      # path of the code that generated it
   generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (the policy samples its own replies, aac/sample.py)"]    # models that generated the data, each as "<service>: <model>"
@@ -181,12 +181,15 @@ artifacts: ["aac/data/dev.jsonl", "aac/data/eval.jsonl"]       # paths with logs
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: >-
   run.command and eval_command expect the model served with vLLM at VLLM_SERVER_URL (default http://localhost:8000),
-  e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. Checkpoint chosen on the dev
-  split only; the eval split was scored once per model at the end. aac/contamination.py: no eval or dev sentence
+  e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. Round 18 of 18 was chosen on
+  the dev splits only (dev found 28.2%, best of all rounds); the eval split was scored only at the end, for round 15
+  and round 18. aac/contamination.py: no eval or dev sentence
   equals a train sentence; 278 of 3,067 eval items share an 8-word run with train text (stock SODA phrases), and
   those items score lower than the rest (SODA 3-12 words: 16.2% vs 29.4%), so they show no memorization.           # free form: anything else the judges should know
 limitations: >-
-  Sentences of 13 to 25 words are almost never recovered (1.3%); training used 3-12 word sentences. Keystroke
+  Sentences of 13 to 25 words are almost never recovered (1.6%). Rounds 16-18 trained on a 50/50 mix of 13-25 and
+  3-12 word prompts: long-sentence guesses fit the initials more often (dev 67.8% -> 82.1% of guesses) and score a
+  higher reward, but whole long sentences are still not recovered. Keystroke
   savings stay negative: when all guesses miss, the user types the whole sentence after the initials and keyword,
   so on average the expander still costs keystrokes. Still behind a much larger model: DeepSeek V4.1 Flash, scored
   on 300 eval items through Nebius Token Factory, found 33.0% (51.1% on AAC turns). Only English. The AAC turns
