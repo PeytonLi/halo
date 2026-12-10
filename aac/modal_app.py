@@ -5,6 +5,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import time
 import urllib.request
@@ -154,6 +155,7 @@ def train(model: str, tag: str, overrides: list[str]) -> str:
     }
     config_path = run_dir / "config.yaml"
     config_path.write_text(yaml.safe_dump(config, sort_keys=False))
+    shutil.rmtree(run_dir / "adapter", ignore_errors=True)  # a retry after preemption restarts the round's training
     try:
         _run(["python", "scripts/training/grpo/offline.py", str(config_path), *overrides], cwd="/workspace")
         checkpoint = max((run_dir / "adapter").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
@@ -175,15 +177,20 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
         print(json.dumps(summary))
 
 
-@app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), timeout=12 * 3600)
+@app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), volumes={"/mnt/halo": volume}, timeout=12 * 3600)
 def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str) -> None:
     """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev.
-    `n_prompts=0` reuses the rows already in runs/<tag>/rows.jsonl. Results land on the Volume and in this log."""
-    if n_prompts:
+    Rows already in runs/<tag>/rows.jsonl are reused. Results land on the Volume and in this log."""
+    # Modal retries this function after a preemption, so each finished stage on the Volume is kept, not redone.
+    run_dir = Path("/mnt/halo/aac/runs") / tag
+    volume.reload()
+    if n_prompts and not (run_dir / "rows.jsonl").exists():
         print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed)))
-    merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
+    merged = run_dir / "merged"
+    if not (merged / "model.safetensors.index.json").exists():
+        merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
     print("merged:", merged)
-    for summary in evaluate.remote(merged, [0], 0, f"{tag}-dev", "dev"):
+    for summary in evaluate.remote(str(merged), [0], 0, f"{tag}-dev", "dev"):
         print("dev:", json.dumps(summary))
 
 
