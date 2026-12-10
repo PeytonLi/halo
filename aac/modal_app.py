@@ -170,8 +170,8 @@ def train(model: str, tag: str, overrides: list[str]) -> str:
 
 
 @app.local_entrypoint()
-def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base") -> None:
-    summaries = evaluate.remote(model, [int(s) for s in seeds.split(",")], n, tag)
+def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", items: str = "eval") -> None:
+    summaries = evaluate.remote(model, [int(s) for s in seeds.split(",")], n, tag, items)
     for summary in summaries:
         print(json.dumps(summary))
 
