@@ -50,9 +50,16 @@ def typed_items(sentence: str, keyword: bool = False) -> list[str]:
     return typed
 
 
+def _is_word(word: str) -> bool:
+    """Rejects a bare letter other than 'a' or 'i', so echoing the typed initials earns no credit."""
+    return len(word.strip("'")) > 1 or word in ("a", "i") or word.isdigit()
+
+
 def fits(candidate: str, typed: list[str]) -> bool:
     ws = words(candidate)
-    return len(ws) == len(typed) and all(w == t if len(t) > 1 else _initial(w) == t for w, t in zip(ws, typed))
+    return len(ws) == len(typed) and all(
+        w == t if len(t) > 1 else _initial(w) == t and _is_word(w) for w, t in zip(ws, typed)
+    )
 
 
 def build_messages(context: list[list[str]], typed: list[str]) -> list[dict]:
@@ -126,6 +133,7 @@ if __name__ == "__main__":
     assert typed_items("We go to the shop", keyword=True) == ["w", "g", "t", "t", "shop"]
     assert fits("I want to get help", ["i", "want", "t", "g", "h"])
     assert not fits("I wish to go home", ["i", "want", "t", "g", "h"])
+    assert not fits("you i w d a", ["y", "i", "w", "d", "a"]) and fits("you i was done at 5", list("yiwda5"))
     initials = typed_items("I want to go home")
     reply = "1. I want to go home.\n2. I want to get help\n3. I want to go home\n4. It was the greatest hit\n5. I wish to go home"
     s = score(reply, "I want to go home", initials)

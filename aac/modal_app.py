@@ -178,9 +178,10 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
 
 @app.local_entrypoint()
 def round_(model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "") -> None:
-    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev."""
-    stats = sample.remote(model, tag, n_prompts, offset, seed)
-    print("sampling:", json.dumps(stats))
+    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev.
+    `--n-prompts 0` reuses the rows already in runs/<tag>/rows.jsonl."""
+    if n_prompts:
+        print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed)))
     merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
     print("merged:", merged)
     for summary in evaluate.remote(merged, [0], 0, f"{tag}-dev", "dev"):
