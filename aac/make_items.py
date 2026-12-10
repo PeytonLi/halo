@@ -116,6 +116,8 @@ def main() -> None:
     parser.add_argument("--n_eval", type=int, default=2_000)
     parser.add_argument("--n_eval_long", type=int, default=1_000)
     parser.add_argument("--n_eval_aac", type=int, default=1_000)
+    parser.add_argument("--n_train_long", type=int, default=6_000)
+    parser.add_argument("--n_dev_long", type=int, default=300)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -136,9 +138,21 @@ def main() -> None:
         print(f"{name}: dropped {len(rows) - len(kept)} items that repeat a train or earlier item")
         rows[:] = kept
 
+    # Long (13-25 word) train prompts and dev items, added after the first rounds trained on short ones only. They are
+    # deduplicated against everything above instead of the other way round, so dev and eval stay as they were.
+    train_long = _items("train", args.n_train_long, 13, 25, args.seed + 2, "soda-long")
+    dev_long = _items("validation", args.n_dev_long, 13, 25, args.seed + 1, "soda-long")
+    for name, rows in (("train_long", train_long), ("dev_long", dev_long)):
+        kept = [item for item in rows if normalize(item["gold"]) not in seen]
+        seen |= {normalize(item["gold"]) for item in kept}
+        print(f"{name}: dropped {len(rows) - len(kept)} items that repeat an earlier item")
+        rows[:] = kept
+
     _write(args.out_dir / "train_prompts.jsonl", train)
     _write(args.out_dir / "dev.jsonl", dev)
     _write(args.out_dir / "eval.jsonl", evaluation)
+    _write(args.out_dir / "train_prompts_long.jsonl", train_long)
+    _write(args.out_dir / "dev_long.jsonl", dev_long)
 
 
 if __name__ == "__main__":

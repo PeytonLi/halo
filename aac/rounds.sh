@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# The RL rounds behind the submitted model, one Modal round each (sample 4,000 prompts x 8, offline GRPO + LoRA,
+# merge, score on dev). Each round starts from the previous round's merge; round_ returns at once, so wait for a
+# round's "dev:" lines (modal app logs) before starting the next. Prompts come from make_items.py on the Volume.
+#
+# History, for the record: r1 trained before bare letters stopped counting as fitting words, r1-r3 had no greedy
+# sample in their groups, and r3's rows were rescored with the -0.5 malformed-reply penalty into r3b, which r4
+# started from. Rerunning this script uses today's reward and sampling throughout.
+set -euo pipefail
+export MSYS_NO_PATHCONV=1
+round() { modal run --detach aac/modal_app.py::round_ --model "$1" --tag "$2" --n-prompts 4000 --offset "$3" --seed "$4" "${@:5}"; }
+base=nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+runs=/mnt/halo/aac/runs
+step=${1:?usage: bash aac/rounds.sh <round number>}
+
+case $step in
+  1) round "$base" r1 0 1 ;;
+  [2-9]|10) round "$runs/r$((step - 1))/merged" "r$step" $(( (step - 1) % 5 * 4000 )) "$step" ;;
+  1[1-5]) round "$runs/r$((step - 1))/merged" "r$step" $(( (step - 11) * 4000 )) "$step" --overrides "--learning_rate=4e-5" ;;
+  *) echo "no round $step" >&2; exit 1 ;;
+esac

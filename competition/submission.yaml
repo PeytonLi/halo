@@ -28,13 +28,22 @@ track: "ft-nemotron"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "On-device AAC sentence expander: Nemotron Bolt E4B turns typed initials into the intended sentence"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: >-
+  People who type with switches, eye gaze or one finger (AAC users) spell out every letter, often at a few words a
+  minute. This post-trains the 4B Nemotron 3.5 Bolt E4B, small enough to run on a tablet, to expand the initials of
+  a sentence ("hwyd" -> "how was your day") into five ranked guesses given the conversation so far, and to retry
+  when the user adds the sentence's longest word. Training is Halo's offline GRPO with LoRA (scripts/training/grpo/offline.py),
+  run in rounds: the current policy samples 8 replies per prompt on SODA dialogue turns, aac/task.py scores them
+  (hit, best word match, share of guesses that fit the initials, duplicates, -0.5 for a malformed reply), and Halo
+  trains on the scored groups. Held out by dialogue and scored on SODA test turns and real AAC-user turns from
+  AACConversations, the share of sentences recovered rises from 7.8% to 20.2% (30.9% on the AAC turns), with
+  GSM8K unchanged.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +64,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "python aac/eval.py --seed 0"       # ONE command that reproduces your result
+  config: "aac/offline-grpo-bolt-e4b-aac-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 5     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +78,30 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "found: intended sentence in the top 5 from initials, or from initials plus the longest word"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "% of held-out sentences"
+  baseline: 7.8    # headline number WITHOUT your change (base commit, or the base model)
+  value: 20.2       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 0
+  conditions: "aac/eval.py, seeds 0, 1, 2, 1,000 of 3,067 held-out items per seed, greedy, thinking off, vLLM 0.32.0 (Halo 1.3.1 image), 1x H100; value is the mean over seeds"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+  - {label: "found, all pools", baseline: 7.8, value: 20.2}
+  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 30.9}
+  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 28.6}
+  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 1.3}
+  - {label: "top-1 from initials", baseline: 2.1, value: 7.9}
+  - {label: "top-5 from initials", baseline: 3.4, value: 9.9}
+  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 18.8}
+  - {label: "replies in the five-line format", baseline: 100.0, value: 99.9}
+  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 83.0}
+  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: -16.5}
+  - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 93.7}
+  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -105,12 +126,12 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "aac/offline-grpo-bolt-e4b-aac-lora.yaml"            # path of the Halo config you trained with
+  command: "for i in $(seq 1 15); do bash aac/rounds.sh $i; done  # wait for each round's dev line before the next"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  dataset_code: "aac/make_items.py"      # path of the code that generated it
+  generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (the policy samples its own replies, aac/sample.py)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python aac/eval.py --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -121,7 +142,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: every GPU job. Sampling and eval on 1x H100 with Halo's vLLM image, offline GRPO + LoRA training and merges on 1x H100 with Halo's hopper image, a Volume for runs, rounds driven inside Modal so they survive a closed laptop (aac/modal_app.py)"          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -150,16 +171,26 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["allenai/soda (train, dev and SODA eval sentences)", "willwade/AACConversations (AAC-user eval turns)", "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (base model)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["aac/data/dev.jsonl", "aac/data/eval.jsonl"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: >-
+  run.command and eval_command expect the model served with vLLM at VLLM_SERVER_URL (default http://localhost:8000),
+  e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. Checkpoint chosen on the dev
+  split only; the eval split was scored once per model at the end. aac/contamination.py: no eval or dev sentence
+  equals a train sentence; 278 of 3,067 eval items share an 8-word run with train text (stock SODA phrases), and
+  those items score lower than the rest (SODA 3-12 words: 16.2% vs 29.4%), so they show no memorization.           # free form: anything else the judges should know
+limitations: >-
+  Sentences of 13 to 25 words are almost never recovered (1.3%); training used 3-12 word sentences. Keystroke
+  savings stay negative: when all guesses miss, the user types the whole sentence after the initials and keyword,
+  so on average the expander still costs keystrokes. Still behind a much larger model: DeepSeek V4.1 Flash, scored
+  on 300 eval items through Nebius Token Factory, found 33.0% (51.1% on AAC turns). Only English. The AAC turns
+  are simulated AAC-user utterances, and no AAC user has tried the model.     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

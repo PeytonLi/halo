@@ -147,14 +147,15 @@ def general_(models: str, n: int = 300) -> None:
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=3 * 3600,
 )
-def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int) -> dict:
-    """Serve `model`, sample 8 scored replies for each of `n_prompts` train prompts into runs/<tag>/rows.jsonl."""
+def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int, prompts: str = "train_prompts") -> dict:
+    """Serve `model`, sample 8 scored replies for each of `n_prompts` prompts of data/<prompts>.jsonl on the Volume
+    into runs/<tag>/rows.jsonl."""
     out_dir = Path("/mnt/halo/aac/runs") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     server = _start_vllm(model, out_dir / "sample-vllm.log")
     try:
         stdout = _run(
-            ["python", "/root/aac/sample.py", "--items", "/mnt/halo/aac/data/train_prompts.jsonl",
+            ["python", "/root/aac/sample.py", "--items", f"/mnt/halo/aac/data/{prompts}.jsonl",
              "--out", str(out_dir / "rows.jsonl"), "--n_prompts", str(n_prompts), "--offset", str(offset),
              "--seed", str(seed)],
             env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
@@ -207,24 +208,28 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
 
 
 @app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), volumes={"/mnt/halo": volume}, timeout=12 * 3600)
-def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str) -> None:
-    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev.
+def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str, prompts: str) -> None:
+    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on both dev pools.
     Rows already in runs/<tag>/rows.jsonl are reused. Results land on the Volume and in this log."""
     # Modal retries this function after a preemption, so each finished stage on the Volume is kept, not redone.
     run_dir = Path("/mnt/halo/aac/runs") / tag
     volume.reload()
     if n_prompts and not (run_dir / "rows.jsonl").exists():
-        print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed)))
+        print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed, prompts)))
     merged = run_dir / "merged"
     if not (merged / "model.safetensors.index.json").exists():
         merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
     print("merged:", merged)
-    for summary in evaluate.remote(str(merged), [0], 0, f"{tag}-dev", "dev"):
-        print("dev:", json.dumps(summary))
+    for items in ("dev", "dev_long"):
+        for summary in evaluate.remote(str(merged), [0], 0, f"{tag}-{items}", items):
+            print(f"{items}:", json.dumps(summary))
 
 
 @app.local_entrypoint()
-def round_(model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "") -> None:
+def round_(
+    model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "",
+    prompts: str = "train_prompts",
+) -> None:
     """Spawn a round inside Modal and return; run with `modal run --detach` so the local client can exit."""
-    call = run_round.spawn(model, tag, n_prompts, offset, seed, overrides)
+    call = run_round.spawn(model, tag, n_prompts, offset, seed, overrides, prompts)
     print("spawned:", call.object_id)
