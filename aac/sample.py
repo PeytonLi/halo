@@ -2,7 +2,8 @@
 
     VLLM_SERVER_URL=http://localhost:8000 python aac/sample.py --items train_prompts.jsonl --out rows.jsonl
 
-Each output row is one group: `prompt` (messages), `completions` (one assistant message list each) and
+Prompts alternate between initials alone and initials with the longest word spelled out. Each output row is
+one group: `prompt` (messages), `completions` (one assistant message list each) and
 `rewards` from task.score, plus the item's `id` and `gold` for reading the data.
 """
 
@@ -15,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from eval import post_json
-from task import build_messages, score
+from task import build_messages, score, typed_items
 
 
 def main() -> None:
@@ -41,7 +42,8 @@ def main() -> None:
 
     def run(indexed: tuple[int, dict]) -> dict:
         index, item = indexed
-        messages = build_messages(item["context"], item["abbreviation"])
+        typed = typed_items(item["gold"], keyword=index % 2 == 1)
+        messages = build_messages(item["context"], typed)
         response = post_json(
             f"{base}/v1/chat/completions",
             {
@@ -56,7 +58,7 @@ def main() -> None:
             os.environ.get("VLLM_API_KEY", "EMPTY"),
         )
         completions = [choice["message"].get("content") or "" for choice in response["choices"]]
-        scores = [score(c, item["gold"]) for c in completions]
+        scores = [score(c, item["gold"], typed) for c in completions]
         return {
             "id": item["id"],
             "gold": item["gold"],

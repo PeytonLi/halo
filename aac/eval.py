@@ -1,11 +1,13 @@
-"""Score a served model on AAC initials expansion. Standard library only.
+"""Score a served model on AAC abbreviation expansion. Standard library only.
 
     VLLM_SERVER_URL=http://localhost:8000 python aac/eval.py --seed 0
     python aac/eval.py --seed 0 --typed my_sentences.txt     # one sentence per line, or "partner turn<TAB>sentence"
 
-The seed picks which held-out items are scored; decoding is greedy with thinking off. The last line printed is
-a JSON summary: top-1 / top-5 exact match, format validity, share of candidates with the right initials,
-keystroke savings and mean output tokens, overall and per pool.
+Each item is asked twice, as a user would: from the initials alone, then from the initials with the longest word
+spelled out. The seed picks which held-out items are scored; decoding is greedy with thinking off. The last line
+printed is a JSON summary, overall and per pool: top-1 / top-5 exact match from initials, top-5 with the keyword,
+`found` (either step), format validity, the share of candidates that fit what was typed, keystroke savings and
+mean output tokens.
 """
 
 import argparse
@@ -18,10 +20,13 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from task import abbreviate, build_messages, score
+from task import build_messages, keystroke_savings, score, typed_items
 
 DEFAULT_ITEMS = Path(__file__).parent / "data" / "eval.jsonl"
-METRICS = ("top1", "top5", "format_ok", "valid_initials", "keystroke_savings", "reward", "output_tokens")
+METRICS = (
+    "top1", "top5", "top5_keyword", "found", "format_ok", "valid_initials", "valid_keyword",
+    "keystroke_savings", "reward", "output_tokens",
+)  # fmt: skip
 
 
 def post_json(url: str, payload: dict, api_key: str, retries: int = 4) -> dict:
@@ -54,7 +59,8 @@ def _load_items(args: argparse.Namespace) -> list[dict]:
             if not line.strip():
                 continue
             context, _, gold = line.rpartition("\t")
-            items.append({"id": f"typed-{number}", "pool": "typed", "context": context or "(no context)", "gold": gold})
+            context = [["Them", context]] if context else []
+            items.append({"id": f"typed-{number}", "pool": "typed", "context": context, "gold": gold})
         return items
     items = [json.loads(line) for line in Path(args.items).read_text(encoding="utf-8").splitlines() if line.strip()]
     if args.n and args.n < len(items):
@@ -84,13 +90,12 @@ def main() -> None:
     model = args.model or _served_model(base, api_key)
     items = _load_items(args)
 
-    def run(item: dict) -> dict:
-        abbreviation = abbreviate(item["gold"])
+    def expand(context: list, typed: list[str]) -> tuple[str, int]:
         response = post_json(
             f"{base}/v1/chat/completions",
             {
                 "model": model,
-                "messages": build_messages(item["context"], abbreviation),
+                "messages": build_messages(context, typed),
                 "temperature": 0.0,
                 "max_tokens": args.max_tokens,
                 "seed": args.seed,
@@ -98,11 +103,24 @@ def main() -> None:
             },
             api_key,
         )
-        message = response["choices"][0]["message"]
-        completion = message.get("content") or ""
-        return item | {"completion": completion, "output_tokens": response["usage"]["completion_tokens"]} | score(
-            completion, item["gold"]
-        )
+        return response["choices"][0]["message"].get("content") or "", response["usage"]["completion_tokens"]
+
+    def run(item: dict) -> dict:
+        gold = item["gold"]
+        initials, keyword = typed_items(gold), typed_items(gold, keyword=True)
+        completion, tokens = expand(item["context"], initials)
+        completion_keyword, _ = expand(item["context"], keyword)
+        first, second = score(completion, gold, initials), score(completion_keyword, gold, keyword)
+        return item | first | {
+            "completion": completion,
+            "completion_keyword": completion_keyword,
+            "output_tokens": tokens,
+            "top5_keyword": second["top5"],
+            "found": first["top5"] or second["top5"],
+            "format_ok": first["format_ok"] and second["format_ok"],
+            "valid_keyword": second["valid_initials"],
+            "keystroke_savings": keystroke_savings(gold, first["rank"], second["rank"]),
+        }
 
     started = time.time()
     with ThreadPoolExecutor(args.concurrency) as pool:
@@ -121,7 +139,8 @@ def main() -> None:
     }
     for name, stats in [("overall", summary["overall"]), *summary["pools"].items()]:
         print(f"{name:>10}  n={stats['n']:<5} top1={stats['top1']:.3f}  top5={stats['top5']:.3f}  "
-              f"format={stats['format_ok']:.3f}  initials={stats['valid_initials']:.3f}  "
+              f"top5+kw={stats['top5_keyword']:.3f}  found={stats['found']:.3f}  format={stats['format_ok']:.3f}  "
+              f"fit={stats['valid_initials']:.3f}/{stats['valid_keyword']:.3f}  "
               f"savings={stats['keystroke_savings']:.3f}", file=sys.stderr)
     print(json.dumps(summary))
 

@@ -21,6 +21,7 @@ from task import abbreviate, normalize, words
 SODA = "allenai/soda"
 AAC_CONVERSATIONS = "willwade/AACConversations"
 _INNER_SENTENCE_END = re.compile(r"[.!?]\s+\S")
+CONTEXT_TURNS = 3
 _FIRST_PERSON = {"I", "I'm", "I'll", "I've", "I'd", "I’m", "I’ll", "I’ve", "I’d"}
 
 
@@ -38,29 +39,31 @@ def _is_usable_reply(text: str) -> bool:
 
 
 def _items(split: str, n: int, min_words: int, max_words: int, seed: int, pool: str) -> list[dict]:
-    """At most one (partner turn, reply) pair per dialogue whose reply is one sentence of the given length."""
+    """At most one reply per dialogue, one sentence of the given length, with up to 3 turns before it."""
     rng = random.Random(seed)
     stream = load_dataset(SODA, split=split, streaming=True).shuffle(seed=seed, buffer_size=20_000)
     items = []
     for row in stream:
         turns = row["dialogue"]
-        pairs = [
-            (turns[i - 1], turns[i])
+        replies = [
+            i
             for i in range(1, len(turns))
             if _is_usable_reply(turns[i])
             and min_words <= len(words(turns[i])) <= max_words
             and len(words(turns[i - 1])) <= 60
         ]
-        if not pairs:
+        if not replies:
             continue
-        context, gold = rng.choice(pairs)
+        i = rng.choice(replies)
+        # SODA's two speakers alternate, so the turn just before the reply is the partner's.
+        context = [["Them" if (i - j) % 2 else "You", turns[j].strip()] for j in range(max(0, i - CONTEXT_TURNS), i)]
         items.append(
             {
                 "id": f"soda-{split}-{row['original_index']}",
                 "pool": pool,
-                "context": context.strip(),
-                "gold": gold.strip(),
-                "abbreviation": abbreviate(gold),
+                "context": context,
+                "gold": turns[i].strip(),
+                "abbreviation": abbreviate(turns[i]),
             }
         )
         if len(items) == n:
@@ -69,21 +72,25 @@ def _items(split: str, n: int, min_words: int, max_words: int, seed: int, pool: 
 
 
 def _aac_items(n: int, seed: int) -> list[dict]:
-    """One AAC-user turn per English conversation of AACConversations' test split, with the turn before it."""
+    """One AAC-user turn per English conversation of AACConversations' test split, with up to 3 turns before it."""
     rows = load_dataset(AAC_CONVERSATIONS, split="test").filter(lambda r: r["language_code"].startswith("en"))
     items, seen = [], set()
     for row in rows.shuffle(seed=seed):
         key = (row["language_code"], row["conversation_id"])
-        context = ast.literal_eval(row["context_utterances"])
+        speakers = ast.literal_eval(row["context_speakers"])
+        utterances = ast.literal_eval(row["context_utterances"])
         gold = row["utterance"].strip()
-        if key in seen or not context or not _is_usable_reply(gold) or not 3 <= len(words(gold)) <= 25:
+        if key in seen or not utterances or not _is_usable_reply(gold) or not 3 <= len(words(gold)) <= 25:
             continue
         seen.add(key)
         items.append(
             {
                 "id": f"aac-{row['language_code']}-{row['conversation_id']}-{row['turn_number']}",
                 "pool": "aac",
-                "context": context[-1].strip(),
+                "context": [
+                    ["You" if who == row["speaker"] else "Them", text.strip()]
+                    for who, text in zip(speakers[-CONTEXT_TURNS:], utterances[-CONTEXT_TURNS:])
+                ],
                 "gold": gold,
                 "abbreviation": abbreviate(gold),
             }
