@@ -42,7 +42,10 @@ train_image = (
     )
     .add_local_dir(AAC_DIR, "/root/aac", ignore=["__pycache__"])
 )
-RECIPE = "/root/aac/offline-grpo-bolt-e4b-aac-lora.yaml"
+RECIPES = {  # method -> (Halo script, recipe); both train runs/<tag>/rows.jsonl
+    "grpo": ("scripts/training/grpo/offline.py", "/root/aac/offline-grpo-bolt-e4b-aac-lora.yaml"),
+    "sft": ("scripts/training/sft.py", "/root/aac/sft-bolt-e4b-aac-lora.yaml"),
+}
 
 
 def _run(command: list[str], **kwargs) -> str:
@@ -173,11 +176,12 @@ def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int, prompts
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=6 * 3600,
 )
-def train(model: str, tag: str, overrides: list[str]) -> str:
-    """Offline GRPO with LoRA on runs/<tag>/rows.jsonl, then merge; returns the merged model's Volume path."""
+def train(model: str, tag: str, overrides: list[str], method: str = "grpo") -> str:
+    """Offline GRPO (or SFT) with LoRA on runs/<tag>/rows.jsonl, then merge; returns the merged model's Volume path."""
+    script, recipe = RECIPES[method]
     run_dir = Path("/mnt/halo/aac/runs") / tag
     Path("/mnt/halo/tmp").mkdir(parents=True, exist_ok=True)
-    config = yaml.safe_load(Path(RECIPE).read_text())
+    config = yaml.safe_load(Path(recipe).read_text())
     config |= {
         "model_name_or_path": model,
         "dataset": [str(run_dir / "rows.jsonl")],
@@ -187,7 +191,7 @@ def train(model: str, tag: str, overrides: list[str]) -> str:
     config_path.write_text(yaml.safe_dump(config, sort_keys=False))
     shutil.rmtree(run_dir / "adapter", ignore_errors=True)  # a retry after preemption restarts the round's training
     try:
-        _run(["python", "scripts/training/grpo/offline.py", str(config_path), *overrides], cwd="/workspace")
+        _run(["python", script, str(config_path), *overrides], cwd="/workspace")
         checkpoint = max((run_dir / "adapter").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
         merged = run_dir / "merged"
         _run(
@@ -208,7 +212,9 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
 
 
 @app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), volumes={"/mnt/halo": volume}, timeout=12 * 3600)
-def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str, prompts: str) -> None:
+def run_round(
+    model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str, prompts: str, method: str = "grpo"
+) -> None:
     """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on both dev pools.
     Rows already in runs/<tag>/rows.jsonl are reused. Results land on the Volume and in this log."""
     # Modal retries this function after a preemption, so each finished stage on the Volume is kept, not redone.
@@ -218,7 +224,7 @@ def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, over
         print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed, prompts)))
     merged = run_dir / "merged"
     if not (merged / "model.safetensors.index.json").exists():
-        merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
+        merged = train.remote(model, tag, [o for o in overrides.split(" ") if o], method)
     print("merged:", merged)
     for items in ("dev", "dev_long"):
         for summary in evaluate.remote(str(merged), [0], 0, f"{tag}-{items}", items):
@@ -228,8 +234,8 @@ def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, over
 @app.local_entrypoint()
 def round_(
     model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "",
-    prompts: str = "train_prompts",
+    prompts: str = "train_prompts", method: str = "grpo",
 ) -> None:
     """Spawn a round inside Modal and return; run with `modal run --detach` so the local client can exit."""
-    call = run_round.spawn(model, tag, n_prompts, offset, seed, overrides, prompts)
+    call = run_round.spawn(model, tag, n_prompts, offset, seed, overrides, prompts, method)
     print("spawned:", call.object_id)

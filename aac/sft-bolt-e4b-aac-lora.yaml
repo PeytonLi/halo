@@ -1,0 +1,58 @@
+# SFT with LoRA — Nemotron 3.5 Bolt E4B on AAC initials expansion: the true sentence first, then four fitting
+# alternatives a teacher wrote (aac/make_sft.py). aac/modal_app.py writes `dataset`, `model_name_or_path` and
+# `output_dir`. Launch: python scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+attn_implementation: sdpa  # Gemma 4's global_head_dim=512 rules out every FlashAttention kernel
+
+# --- Dataset ---
+dataset:
+- sft.jsonl
+conversation_field: messages
+test_size: 0.02
+train_on_completions_only: true
+assistant_message_template: "<|turn>model\n"
+max_length: 1024
+
+# --- LoRA (language model only) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 2
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Output ---
+output_dir: checkpoints/sft-bolt-e4b-aac-lora
+save_strategy: steps
+save_steps: 100000          # no mid-run saves; the steps strategy still saves the adapter at the last step
+save_only_model: true
+eval_strategy: "no"
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
