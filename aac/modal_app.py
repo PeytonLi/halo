@@ -176,13 +176,20 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
         print(json.dumps(summary))
 
 
-@app.local_entrypoint()
-def round_(model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "") -> None:
+@app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), timeout=12 * 3600)
+def run_round(model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str) -> None:
     """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev.
-    `--n-prompts 0` reuses the rows already in runs/<tag>/rows.jsonl."""
+    `n_prompts=0` reuses the rows already in runs/<tag>/rows.jsonl. Results land on the Volume and in this log."""
     if n_prompts:
         print("sampling:", json.dumps(sample.remote(model, tag, n_prompts, offset, seed)))
     merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
     print("merged:", merged)
     for summary in evaluate.remote(merged, [0], 0, f"{tag}-dev", "dev"):
         print("dev:", json.dumps(summary))
+
+
+@app.local_entrypoint()
+def round_(model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "") -> None:
+    """Spawn a round inside Modal and return; run with `modal run --detach` so the local client can exit."""
+    call = run_round.spawn(model, tag, n_prompts, offset, seed, overrides)
+    print("spawned:", call.object_id)
