@@ -17,5 +17,7 @@ case $step in
   1) round "$base" r1 0 1 ;;
   [2-9]|10) round "$runs/r$((step - 1))/merged" "r$step" $(( (step - 1) % 5 * 4000 )) "$step" ;;
   1[1-5]) round "$runs/r$((step - 1))/merged" "r$step" $(( (step - 11) * 4000 )) "$step" --overrides "--learning_rate=4e-5" ;;
+  # Rounds 16-18: half 13-25 word prompts (make_items.py's train_prompts_mix.jsonl, uploaded to the Volume's aac/data).
+  1[6-8]) round "$runs/r$((step - 1))/merged" "r$step" $(( (step - 16) * 4000 )) "$step" --overrides "--learning_rate=4e-5"     --prompts train_prompts_mix ;;
   *) echo "no round $step" >&2; exit 1 ;;
 esac
