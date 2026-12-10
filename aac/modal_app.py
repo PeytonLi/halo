@@ -116,6 +116,35 @@ def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval"
     gpu="H100",
     volumes={"/mnt/halo": volume},
     secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=3600,
+)
+def general(model: str, tag: str, n: int = 300) -> dict:
+    """Serve `model` and run aac/general_check.py (GSM8K accuracy) against it."""
+    server = _start_vllm(model, Path("/mnt/halo/evals") / tag / "vllm.log")
+    try:
+        stdout = _run(
+            ["python", "/root/aac/general_check.py", "--n", str(n)],
+            env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
+        )
+    finally:
+        server.terminate()
+        volume.commit()
+    return json.loads(stdout.strip().splitlines()[-1])
+
+
+@app.local_entrypoint()
+def general_(models: str, n: int = 300) -> None:
+    """Compare GSM8K accuracy across comma-separated models, all served in parallel."""
+    names = models.split(",")
+    for name, result in zip(names, general.starmap([(m, f"general-{i}", n) for i, m in enumerate(names)])):
+        print(name, json.dumps(result))
+
+
+@app.function(
+    image=vllm_image,
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=3 * 3600,
 )
 def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int) -> dict:
