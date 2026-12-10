@@ -96,7 +96,7 @@ def score(completion: str, gold: str, typed: list[str]) -> dict:
     valid_share = len(valid) / N_CANDIDATES
     duplicates = len(normalized) - len(set(normalized))
     hit = 1.0 if rank == 1 else 0.6 if rank else 0.0
-    reward = (0.6 * hit + 0.25 * best_word + 0.15 * valid_share) if format_ok else 0.0
+    reward = (0.6 * hit + 0.25 * best_word + 0.15 * valid_share) if format_ok else -0.5  # below any well-formed reply
     return {
         "format_ok": format_ok,
         "rank": rank,
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     assert s["format_ok"] and s["rank"] == 1 and s["duplicates"] == 1 and s["valid_initials"] == 1.0, s
     assert abs(s["reward"] - (0.6 + 0.25 + 0.15 - 0.05)) < 1e-9
     miss = score("1. I want to go home", "I want to go home", initials)
-    assert not miss["format_ok"] and miss["reward"] == 0.0 and miss["top1"]
+    assert not miss["format_ok"] and miss["reward"] == -0.5 and miss["top1"]
     assert score("1) a\n2) b\n3) c\n4) d\n5) I wish to go home", "I want to go home", initials)["best_word_match"] == 0.8
     full = len("i want to go home")
     assert keystroke_savings("I want to go home", 2, 0) == (full - 6) / full
