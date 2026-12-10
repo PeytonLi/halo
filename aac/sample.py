@@ -4,7 +4,8 @@
 
 Prompts alternate between initials alone and initials with the longest word spelled out. Each output row is
 one group: `prompt` (messages), `completions` (one assistant message list each) and
-`rewards` from task.score, plus the item's `id` and `gold` for reading the data.
+`rewards` from task.score, plus the item's `id` and `gold` for reading the data. The last completion of each
+group is the greedy one.
 """
 
 import argparse
@@ -44,20 +45,25 @@ def main() -> None:
         index, item = indexed
         typed = typed_items(item["gold"], keyword=index % 2 == 1)
         messages = build_messages(item["context"], typed)
-        response = post_json(
-            f"{base}/v1/chat/completions",
-            {
-                "model": args.model,
-                "messages": messages,
-                "n": args.samples,
-                "temperature": args.temperature,
-                "max_tokens": args.max_tokens,
-                "seed": args.seed * 1_000_003 + index,
-                "chat_template_kwargs": {"enable_thinking": False},
-            },
-            os.environ.get("VLLM_API_KEY", "EMPTY"),
-        )
-        completions = [choice["message"].get("content") or "" for choice in response["choices"]]
+
+        def complete(n: int, temperature: float) -> list[str]:
+            response = post_json(
+                f"{base}/v1/chat/completions",
+                {
+                    "model": args.model,
+                    "messages": messages,
+                    "n": n,
+                    "temperature": temperature,
+                    "max_tokens": args.max_tokens,
+                    "seed": args.seed * 1_000_003 + index,
+                    "chat_template_kwargs": {"enable_thinking": False},
+                },
+                os.environ.get("VLLM_API_KEY", "EMPTY"),
+            )
+            return [choice["message"].get("content") or "" for choice in response["choices"]]
+
+        # The greedy reply is what eval.py scores, so its failure modes must reach the gradient too.
+        completions = complete(args.samples - 1, args.temperature) + complete(1, 0.0)
         scores = [score(c, item["gold"], typed) for c in completions]
         return {
             "id": item["id"],
