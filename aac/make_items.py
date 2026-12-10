@@ -100,6 +100,13 @@ def _aac_items(n: int, seed: int) -> list[dict]:
     return items
 
 
+def mix(long: list[dict], short: list[dict], seed: int) -> list[dict]:
+    """Long prompts shuffled with as many short ones, so later rounds keep practicing the short sentences."""
+    rows = long + short[: len(long)]
+    random.Random(seed).shuffle(rows)
+    return rows
+
+
 def _write(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as f:
@@ -153,6 +160,7 @@ def main() -> None:
     _write(args.out_dir / "eval.jsonl", evaluation)
     _write(args.out_dir / "train_prompts_long.jsonl", train_long)
     _write(args.out_dir / "dev_long.jsonl", dev_long)
+    _write(args.out_dir / "train_prompts_mix.jsonl", mix(train_long, train, args.seed))
 
 
 if __name__ == "__main__":
