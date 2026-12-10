@@ -1,0 +1,70 @@
+# Offline GRPO — Nemotron 3.5 Bolt E4B (Gemma 4 E4B post-train) on AAC initials expansion, LoRA, one GPU.
+# Rows come from aac/sample.py: 8 sampled replies per prompt, each scored by aac/task.py's reward.
+# aac/modal_app.py writes `dataset`, `model_name_or_path` and `output_dir` per round.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/grpo/offline.py <this config>
+
+# --- Model ---
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+attn_implementation: sdpa  # Gemma 4's global_head_dim=512 rules out every FlashAttention kernel
+# Stock template: the E2B/E4B hub templates already open replies the way their generation prompt does.
+
+# --- Dataset ---
+dataset:
+- rows.jsonl
+test_size: 0.02
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+drop_degenerate_groups: true  # tied groups carry no advantage
+kl_beta: 0.02                 # k3 KL to the adapter-free base, scored live under PEFT
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true  # 262k vocabulary: no [B, T, vocab] logits
+
+# --- LoRA (language model only; the vision/audio towers' wrapped linears are excluded by PEFT) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence Lengths ---
+max_prompt_length: 512
+max_completion_length: 256
+
+# --- Output ---
+output_dir: checkpoints/offline-grpo-bolt-e4b-aac-lora
+save_strategy: steps
+save_steps: 100000          # no mid-run saves; the steps strategy still saves the adapter at the last step
+save_only_model: true
+eval_strategy: "no"
+generate_eval_examples: false
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

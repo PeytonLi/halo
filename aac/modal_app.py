@@ -1,0 +1,187 @@
+"""Modal jobs for the AAC expander: serve a model on Halo's vLLM image and run aac/eval.py against it.
+
+    modal run aac/modal_app.py --model nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 --seeds 0,1,2 --tag base
+"""
+
+import json
+import os
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+
+import modal
+import yaml
+
+HALO_RELEASE = "1.3.1"
+AAC_DIR = Path(__file__).parent
+
+app = modal.App("aac-expander")
+volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
+vllm_image = (
+    modal.Image.from_registry(f"public.ecr.aws/whitecircle/halo:vllm-0.32.0-{HALO_RELEASE}")
+    .entrypoint([])
+    .env({"VLLM_SERVER_DEV_MODE": "0", "HF_HOME": "/mnt/halo/hf"})
+    .add_local_dir(AAC_DIR, "/root/aac", ignore=["__pycache__"])
+)
+
+
+train_image = (
+    modal.Image.from_registry(f"public.ecr.aws/whitecircle/halo:hopper-{HALO_RELEASE}")
+    .entrypoint([])
+    .env(
+        {
+            "PYTHONPATH": "/workspace",
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            "HF_HOME": "/mnt/halo/hf",
+            "HF_DATASETS_CACHE": "/mnt/halo/hf/datasets",
+            "TMPDIR": "/mnt/halo/tmp",
+            "HALO_DATA_ROOT": "/mnt/halo",
+        }
+    )
+    .add_local_dir(AAC_DIR, "/root/aac", ignore=["__pycache__"])
+)
+RECIPE = "/root/aac/offline-grpo-bolt-e4b-aac-lora.yaml"
+
+
+def _run(command: list[str], **kwargs) -> str:
+    """Run a command, echo its output tail, and raise with that tail if it fails."""
+    result = subprocess.run(command, capture_output=True, text=True, **kwargs)
+    tail = (result.stdout + result.stderr)[-6000:]
+    print(tail)
+    if result.returncode:
+        raise RuntimeError(f"{command[:3]} exited with {result.returncode}:\n{tail}")
+    return result.stdout
+
+
+def _start_vllm(model: str, log_path: Path) -> subprocess.Popen:
+    command = [
+        "vllm", "serve", model,
+        "--served-model-name", "policy",
+        "--port", "8000",
+        "--dtype", "bfloat16",
+        "--max-model-len", "4096",
+        "--gpu-memory-utilization", "0.9",
+        "--max-num-seqs", "128",
+        "--limit-mm-per-prompt", '{"image":0,"video":0,"audio":0}',
+    ]  # fmt: skip
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    server = subprocess.Popen(command, stdout=log_path.open("w"), stderr=subprocess.STDOUT)
+    deadline = time.time() + 45 * 60
+    while time.time() < deadline:
+        if server.poll() is not None:
+            raise RuntimeError(f"vllm exited with {server.returncode}:\n{log_path.read_text()[-4000:]}")
+        try:
+            if urllib.request.urlopen("http://localhost:8000/health", timeout=5).status == 200:
+                return server
+        except OSError:
+            time.sleep(5)
+    server.kill()
+    raise TimeoutError(f"vllm not healthy after 45 min:\n{log_path.read_text()[-4000:]}")
+
+
+@app.function(
+    image=vllm_image,
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=3 * 3600,
+)
+def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval") -> list[dict]:
+    """Serve `model` and score it once per seed on aac/data/<items>.jsonl; per-item outputs land under evals/<tag>/."""
+    out_dir = Path("/mnt/halo/evals") / tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+    server = _start_vllm(model, out_dir / "vllm.log")
+    summaries = []
+    try:
+        for seed in seeds:
+            result = subprocess.run(
+                ["python", "/root/aac/eval.py", "--seed", str(seed), "--n", str(n), "--items", f"/root/aac/data/{items}.jsonl",
+                 "--out", str(out_dir / f"seed{seed}.jsonl")],
+                capture_output=True, text=True, env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
+            )  # fmt: skip
+            print(result.stderr[-3000:])
+            if result.returncode:
+                raise RuntimeError(f"eval seed {seed} failed:\n{result.stderr[-4000:]}")
+            summaries.append(json.loads(result.stdout.strip().splitlines()[-1]))
+    finally:
+        server.terminate()
+        volume.commit()
+    return summaries
+
+
+@app.function(
+    image=vllm_image,
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=3 * 3600,
+)
+def sample(model: str, tag: str, n_prompts: int, offset: int, seed: int) -> dict:
+    """Serve `model`, sample 8 scored replies for each of `n_prompts` train prompts into runs/<tag>/rows.jsonl."""
+    out_dir = Path("/mnt/halo/aac/runs") / tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+    server = _start_vllm(model, out_dir / "sample-vllm.log")
+    try:
+        stdout = _run(
+            ["python", "/root/aac/sample.py", "--items", "/mnt/halo/aac/data/train_prompts.jsonl",
+             "--out", str(out_dir / "rows.jsonl"), "--n_prompts", str(n_prompts), "--offset", str(offset),
+             "--seed", str(seed)],
+            env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
+        )  # fmt: skip
+    finally:
+        server.terminate()
+        volume.commit()
+    return json.loads(stdout.strip().splitlines()[-1])
+
+
+@app.function(
+    image=train_image,
+    gpu="H100",
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
+    timeout=6 * 3600,
+)
+def train(model: str, tag: str, overrides: list[str]) -> str:
+    """Offline GRPO with LoRA on runs/<tag>/rows.jsonl, then merge; returns the merged model's Volume path."""
+    run_dir = Path("/mnt/halo/aac/runs") / tag
+    for sub in ("hf/datasets", "tmp"):
+        (Path("/mnt/halo") / sub).mkdir(parents=True, exist_ok=True)
+    config = yaml.safe_load(Path(RECIPE).read_text())
+    config |= {
+        "model_name_or_path": model,
+        "dataset": [str(run_dir / "rows.jsonl")],
+        "output_dir": str(run_dir / "adapter"),
+    }
+    config_path = run_dir / "config.yaml"
+    config_path.write_text(yaml.safe_dump(config, sort_keys=False))
+    try:
+        _run(["python", "scripts/training/grpo/offline.py", str(config_path), *overrides], cwd="/workspace")
+        checkpoint = max((run_dir / "adapter").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+        merged = run_dir / "merged"
+        _run(
+            ["python", "scripts/after_training/merge_peft_adapters.py", "--adapter_dir", str(checkpoint),
+             "--output_dir", str(merged)],
+            cwd="/workspace",
+        )  # fmt: skip
+    finally:
+        volume.commit()
+    return str(merged)
+
+
+@app.local_entrypoint()
+def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base") -> None:
+    summaries = evaluate.remote(model, [int(s) for s in seeds.split(",")], n, tag)
+    for summary in summaries:
+        print(json.dumps(summary))
+
+
+@app.local_entrypoint()
+def round_(model: str, tag: str, n_prompts: int = 2000, offset: int = 0, seed: int = 0, overrides: str = "") -> None:
+    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on dev."""
+    stats = sample.remote(model, tag, n_prompts, offset, seed)
+    print("sampling:", json.dumps(stats))
+    merged = train.remote(model, tag, [o for o in overrides.split(" ") if o])
+    print("merged:", merged)
+    for summary in evaluate.remote(merged, [0], 0, f"{tag}-dev", "dev"):
+        print("dev:", json.dumps(summary))
