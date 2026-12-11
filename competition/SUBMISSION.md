@@ -48,6 +48,10 @@ Against frontier models (Nebius, one reply each), paired on the same items: Kimi
 against 68.0% for this model (+9.6 points, 95% CI +3.4 to +15.8), gets the top-1 guess right 25.1% against 37.8%,
 and writes 1,464 output tokens per step against 1,172. GLM-5.4 finds 36.4% and DeepSeek V4.1 Flash 32.6%.
 
+On device: as a 4-bit Q4_K_M GGUF (4.9 GiB) on llama.cpp it finds 64.5% on the seed-0 items against 68.0% in
+bf16. On a laptop's integrated GPU (Core Ultra 7 155H, Vulkan) one step takes about 24 s with all 17 replies,
+11.5 s with 5 replies (62.2% found on held-out) and 5.2 s with one (54.0%).
+
 ## How to reproduce
 
 ```bash
@@ -69,8 +73,8 @@ rounds 1 to 18, then `bash aac/rounds.sh sft`, which builds the teacher data and
 
 ## Limits
 
-Part of the long-sentence score is learned SODA phrasing. On AAC-user turns alone it only ties Kimi K3.1 Pro. Each
-step writes 17 replies in one batch, and latency on a phone was not measured. The SFT data comes from one teacher. English only, the AAC turns are model-written, and no AAC user has tried the
+Part of the long-sentence score is learned SODA phrasing. On AAC-user turns alone it only ties Kimi K3.1 Pro. The
+full 17-reply setting is slow on a laptop, 4-bit weights cost 3.5 points, and no phone was tested. The SFT data comes from one teacher. English only, the AAC turns are model-written, and no AAC user has tried the
 model.
 
 ## Acknowledgment

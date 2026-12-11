@@ -202,12 +202,19 @@ notes: >-
   items: 32.6%. With greedy decoding alone this model finds 54.2%. aac/contamination.py: no eval or dev sentence
   equals a train sentence; AACConversations conversations split by turn are kept wholly out of training. 336 of 3,067
   eval items share an 8-word run with train text, nearly all SODA stock phrasing; on the other items this model finds
-  68.7% (54.6% greedy) against 35.1% for DeepSeek V4.1 Flash.
+  68.7% (54.6% greedy) against 35.1% for DeepSeek V4.1 Flash. Held-out found by number of samples merged (from the
+  same 3x1,000 runs): 0 54.0%, 2 58.6%, 4 62.2%, 8 65.8%, 16 69.3%. On-device check (aac/modal_app.py quantize and
+  evaluate_gguf): a 4-bit llama.cpp Q4_K_M GGUF (4.9 GiB) served by llama-server finds 64.5% on the seed-0 items
+  against 68.0% for bf16 on vLLM (-3.5, CI -5.6 to -1.4; quantization and sampler differ together), and against Kimi
+  K3.1 Pro on its 291 items +5.8 (CI -0.3 to +12.4). On a laptop (Intel Core Ultra 7 155H, llama.cpp b13171,
+  llama-batched-bench, 256-token shared prompt, 70 tokens per reply), one step takes about 5.2 s for 1 reply, 9.3 s
+  for 3, 11.5 s for 5 and 24 s for 17 on the integrated Arc GPU (Vulkan), and 10 s, 16 s, 18.5 s and 39 s on the CPU.
 limitations: >-
   On long sentences (13 to 25 words) it finds 53.4%, and part of that is learned SODA phrasing: 72.1% on long eval
   items that share an 8-word run with train text against 47.3% on the rest. On AAC-user turns it only ties Kimi K3.1
-  Pro. Each step writes 17 replies, about 1,200 tokens; they decode as one batch over a shared prompt, but latency on
-  a phone was not measured, and the frontier models got one reply each, not 17. The SFT data comes
+  Pro. Each step writes 17 replies, about 1,200 tokens, and the frontier models got one reply each, not 17. On a
+  laptop the full setting is slow: 24 s per step on the integrated GPU in 4 bits; 5 replies (62.2% found) take 11.5 s
+  and one reply about 5 s. 4-bit weights cost 3.5 points of found. No phone was tested. The SFT data comes
   from one teacher, DeepSeek V4.1 Flash, so its alternatives carry that model's habits. Only English. The AAC turns,
   in training and eval, are model-written AAC-user utterances from AACConversations or this project's generator, and
   no AAC user has tried the model. Offline GRPO after SFT (round 19) broke the reply format, so the submitted model
