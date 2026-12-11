@@ -25,32 +25,37 @@ first, then four fitting alternatives from a teacher (DeepSeek V4.1 Flash on Neb
 turns, AACConversations train-split turns and fresh AAC conversations the teacher wrote, because RL alone only
 learns from the prompts where its own samples happen to hit.
 
+At inference the greedy reply is merged with 16 sampled ones (`combine` in `aac/task.py`): guesses that fit what
+was typed come first, ranked by how often and how high they recur. The decoding was chosen on dev only.
+
 ## Result
 
 Share of held-out sentences found (in the top 5 from the initials, or from the initials plus the longest word):
-**7.8% for the base model, 54.2% after training.** Mean of seeds 0, 1 and 2, 1,000 of 3,067 held-out items per seed,
-greedy, thinking off, vLLM 0.32.0 on 1x H100.
+**12.4% for the base model, 69.3% after training**, both with the same decoding (`--samples 16 --temperature 1.0`).
+Mean of seeds 0, 1 and 2, 1,000 of 3,067 held-out items per seed, thinking off, vLLM 0.32.0 on 1x H100.
 
-- Found, AAC-user turns (AACConversations test): 16.7% -> 66.6%
-- Found, SODA test, 3-12 words: 8.3% -> 63.6%; 13-25 words: 0.0% -> 32.7%
-- Top-1 from initials: 2.1% -> 30.3%; top-5 from initials: 3.4% -> 34.9%; top-5 with keyword: 7.0% -> 51.0%
-- Replies in the five-line format: 100.0% -> 99.9%; guesses that fit the initials: 22.0% -> 92.2%
-- Keystroke savings: -29.7% -> 21.0%
+- Found, AAC-user turns (AACConversations test): 24.7% -> 74.7%
+- Found, SODA test, 3-12 words: 14.2% -> 78.8%; 13-25 words: 0.2% -> 53.4%
+- Top-1 from initials: 3.2% -> 37.2%; top-5 from initials: 5.7% -> 50.9%; top-5 with keyword: 11.4% -> 66.1%
+- Replies in the five-line format: 100.0% -> 100.0%; guesses that fit the initials: 42.2% -> 100.0%
+- Keystroke savings: -24.8% -> 38.4%
+- Output tokens per step, all 17 replies: 787 -> 1195
+- Eval items sharing no 8-word run with any train text: 13.7% -> 68.7%
+- Greedy, one reply: found 7.8% -> 54.2%, AAC-user turns 16.7% -> 66.6%, keystroke savings -29.7% -> 21.0%
 - GSM8K test, 300 problems: 92.0% -> 94.3%
-- Eval items sharing no 8-word run with any train text: 8.7% -> 54.6%
 
-Against frontier models on the same items (Nebius): DeepSeek V4.1 Flash finds 33.2%. On the same 300 items, Kimi
-K3.1 Pro with thinking finds 59.0% against 55.3% (a tie within the 95% interval) and gets the top-1 guess right
-25.0% of the time against 32.7%, with 1,454 output tokens per answer against 69.
+Against frontier models (Nebius, one reply each), paired on the same items: Kimi K3.1 Pro with thinking finds 58.4%
+against 68.0% for this model (+9.6 points, 95% CI +3.4 to +15.8), gets the top-1 guess right 25.1% against 37.8%,
+and writes 1,464 output tokens per step against 1,172. GLM-5.4 finds 36.4% and DeepSeek V4.1 Flash 32.6%.
 
 ## How to reproduce
 
 ```bash
 # serve the model first: vllm serve <model> --max-model-len 4096   (VLLM_SERVER_URL defaults to http://localhost:8000)
-python aac/eval.py --seed 0      # then --seed 1 and --seed 2
+python aac/eval.py --seed 0 --samples 16 --temperature 1.0      # then --seed 1 and --seed 2
 ```
 
-One H100, about 5 minutes per model including the model load. Training on Modal: `bash aac/rounds.sh <n>` for RL
+One H100, about 6 minutes per model including the model load. Training on Modal: `bash aac/rounds.sh <n>` for RL
 rounds 1 to 18, then `bash aac/rounds.sh sft`, which builds the teacher data and runs the SFT stage.
 
 ## What it builds on
@@ -64,8 +69,8 @@ rounds 1 to 18, then `bash aac/rounds.sh sft`, which builds the teacher data and
 
 ## Limits
 
-Part of the long-sentence score is learned SODA phrasing. Kimi K3.1 Pro still finds more AAC-user sentences. The
-SFT data comes from one teacher. English only, the AAC turns are model-written, and no AAC user has tried the
+Part of the long-sentence score is learned SODA phrasing. On AAC-user turns alone it only ties Kimi K3.1 Pro. Each
+step writes 17 replies in one batch, and latency on a phone was not measured. The SFT data comes from one teacher. English only, the AAC turns are model-written, and no AAC user has tried the
 model.
 
 ## Acknowledgment

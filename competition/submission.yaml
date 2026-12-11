@@ -42,9 +42,11 @@ description: >-
   (scripts/training/grpo/offline.py) where the model samples 8 replies per SODA dialogue turn and aac/task.py scores
   them, then SFT (scripts/training/sft.py) on gold-first answers: the true sentence first and four fitting
   alternatives a teacher wrote, over SODA turns, AACConversations train-split turns and fresh teacher-written AAC
-  conversations. On held-out SODA test turns and AACConversations test turns, the share of sentences recovered rises
-  from 7.8% to 54.2% (66.6% on AAC turns), keystroke savings turn positive (+21.0%), GSM8K holds, and on the same 300
-  items it ties Kimi K3.1 Pro (a thinking model using 21x the tokens) and beats it on the top-1 guess.
+  conversations. At inference the greedy reply is merged with 16 sampled ones: guesses that fit what was typed come
+  first, ranked by how often they recur (aac/task.py combine). On held-out SODA test turns and AACConversations test
+  turns, with that same decoding for both, the share of sentences recovered rises from 12.4% for the base model to
+  69.3% (74.7% on AAC turns), keystroke savings go from -24.8% to +38.4%, GSM8K holds, and on the same items it beats
+  Kimi K3.1 Pro, a thinking frontier model, by 9.6 points (68.0% vs 58.4%) while writing fewer tokens.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -65,11 +67,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python aac/eval.py --seed 0"       # ONE command that reproduces your result
+  command: "python aac/eval.py --seed 0 --samples 16 --temperature 1.0"       # ONE command that reproduces your result
   config: "aac/sft-bolt-e4b-aac-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 5     # how long the command takes on that hardware
+  minutes: 6     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -81,28 +83,32 @@ run:
 result:
   metric: "found: intended sentence in the top 5 from initials, or from initials plus the longest word"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "% of held-out sentences"
-  baseline: 7.8    # headline number WITHOUT your change (base commit, or the base model)
-  value: 54.2       # the same WITH it
+  baseline: 12.4    # headline number WITHOUT your change (base commit, or the base model)
+  value: 69.3       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "aac/eval.py, seeds 0, 1, 2, 1,000 of 3,067 held-out items per seed, greedy, thinking off, vLLM 0.32.0 (Halo 1.3.1 image), 1x H100; value is the mean over seeds"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "aac/eval.py --samples 16 --temperature 1.0 for both models: per step the greedy reply plus 16 sampled replies, merged by aac/task.py combine; seeds 0, 1, 2, 1,000 of 3,067 held-out items per seed, thinking off, vLLM 0.32.0 (Halo 1.3.1 image), 1x H100; value is the mean over seeds. Points marked greedy use one greedy reply (aac/eval.py with no --samples)"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-  - {label: "found, all pools", baseline: 7.8, value: 54.2}
-  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 66.6}
-  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 63.6}
-  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 32.7}
-  - {label: "top-1 from initials", baseline: 2.1, value: 30.3}
-  - {label: "top-5 from initials", baseline: 3.4, value: 34.9}
-  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 51.0}
-  - {label: "replies in the five-line format", baseline: 100.0, value: 99.9}
-  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 92.2}
-  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: 21.0}
+  - {label: "found, all pools", baseline: 12.4, value: 69.3}
+  - {label: "found, AAC-user turns (AACConversations test)", baseline: 24.7, value: 74.7}
+  - {label: "found, SODA test, 3-12 words", baseline: 14.2, value: 78.8}
+  - {label: "found, SODA test, 13-25 words", baseline: 0.2, value: 53.4}
+  - {label: "top-1 from initials", baseline: 3.2, value: 37.2}
+  - {label: "top-5 from initials", baseline: 5.7, value: 50.9}
+  - {label: "top-5 from initials plus keyword", baseline: 11.4, value: 66.1}
+  - {label: "replies in the five-line format", baseline: 100.0, value: 100.0}
+  - {label: "guesses that fit the typed initials", baseline: 42.2, value: 100.0}
+  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -24.8, value: 38.4}
+  - {label: "output tokens per step, all 17 replies", baseline: 787, value: 1195}
+  - {label: "found, eval items sharing no 8-word run with any train text (2,678 over 3 seeds)", baseline: 13.7, value: 68.7}
+  - {label: "found, all pools, greedy", baseline: 7.8, value: 54.2}
+  - {label: "found, AAC-user turns, greedy", baseline: 16.7, value: 66.6}
+  - {label: "keystroke savings, greedy", baseline: -29.7, value: 21.0}
   - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 94.3}
-  - {label: "found, eval items sharing no 8-word run with any train text (2,678 over 3 seeds)", baseline: 8.7, value: 54.6}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -133,7 +139,7 @@ finetune:
   dataset: ""           # where your FULL training dataset is, on HuggingFace
   dataset_code: "aac/make_items.py, aac/sample.py, aac/make_sft.py, aac/make_aac_synth.py, aac/mix_sft.py"      # path of the code that generated it
   generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (RL samples, aac/sample.py)", "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017 (SFT alternatives, aac/make_sft.py; AAC conversations, aac/make_aac_synth.py)"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python aac/eval.py --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python aac/eval.py --seed 0 --samples 16 --temperature 1.0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -186,17 +192,22 @@ notes: >-
   e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. The model was chosen on three dev
   pools only (SODA validation 3-12 and 13-25 words, AACConversations train-split turns from conversations not in
   eval): sft6 had the best AAC dev score (63.8%) and tied sft4 on the mean of the three. The eval split was scored at
-  the end, for round 15, round 18, sft3 and sft6. Frontier baselines on the same items through Nebius: DeepSeek V4.1
-  Flash found 33.2% (3x1,000); on the same 300 items Kimi K3.1 Pro with thinking found 59.0% against 55.3% for this
-  model (paired difference -3.7 points, 95% CI -10.0 to +2.7), top-1 25.0% against 32.7% (+7.7, CI +2.0 to +13.3),
-  with 1,454 output tokens per answer against 69; GLM-5.4 found 37.3%. aac/contamination.py: no eval or dev sentence
+  the end, for round 15, round 18, sft3 and sft6. The decoding (16 samples at temperature 1.0, votes of 1/rank per
+  reply, no extra weight on the greedy reply) was also chosen on dev only, from K in 2, 4, 8, 16, temperature in 0.7,
+  1.0, 1.2, 1.4 and three vote weightings; on dev it took found from 65.6/25.8/63.8 to 80.8/49.3/75.9. Frontier
+  baselines through Nebius, one reply each, paired on the same seed-0 items (95% bootstrap CIs): Kimi K3.1 Pro with
+  thinking, 291 items: found 68.0% against 58.4% (+9.6, CI +3.4 to +15.8), top-1 37.8% against 25.1% (+12.7, CI +6.9
+  to +18.6), keystroke savings +37.3% against +25.1% (+12.2, CI +5.5 to +18.9), 1,172 output tokens per step against
+  1,464; on AAC turns alone a tie (+1.2, CI -8.6 to +11.1). GLM-5.4, 291 items: 36.4%. DeepSeek V4.1 Flash, 1,000
+  items: 32.6%. With greedy decoding alone this model finds 54.2%. aac/contamination.py: no eval or dev sentence
   equals a train sentence; AACConversations conversations split by turn are kept wholly out of training. 336 of 3,067
   eval items share an 8-word run with train text, nearly all SODA stock phrasing; on the other items this model finds
-  54.6% against 35.1% for DeepSeek V4.1 Flash.
+  68.7% (54.6% greedy) against 35.1% for DeepSeek V4.1 Flash.
 limitations: >-
-  On long sentences (13 to 25 words) it finds 32.7%, and part of that is learned SODA phrasing: 48.4% on long eval
-  items that share an 8-word run with train text against 27.6% on the rest. Kimi K3.1 Pro, a much larger model that
-  reasons first, still finds more AAC-user sentences (67.8% against 61.1% on the same 300 items). The SFT data comes
+  On long sentences (13 to 25 words) it finds 53.4%, and part of that is learned SODA phrasing: 72.1% on long eval
+  items that share an 8-word run with train text against 47.3% on the rest. On AAC-user turns it only ties Kimi K3.1
+  Pro. Each step writes 17 replies, about 1,200 tokens; they decode as one batch over a shared prompt, but latency on
+  a phone was not measured, and the frontier models got one reply each, not 17. The SFT data comes
   from one teacher, DeepSeek V4.1 Flash, so its alternatives carry that model's habits. Only English. The AAC turns,
   in training and eval, are model-written AAC-user utterances from AACConversations or this project's generator, and
   no AAC user has tried the model. Offline GRPO after SFT (round 19) broke the reply format, so the submitted model
