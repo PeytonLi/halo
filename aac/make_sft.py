@@ -11,6 +11,7 @@ Items whose teacher samples hold fewer than four distinct fitting candidates bes
 import argparse
 import json
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -37,11 +38,18 @@ def main() -> None:
         index, item = indexed
         typed = typed_items(item["gold"], keyword=index % 2 == 1)
         messages = build_messages(item["context"], typed)
-        response = post_json(
-            f"{base}/v1/chat/completions",
-            {"model": args.model, "messages": messages, "n": 3, "temperature": 0.9, "max_tokens": 1024, "seed": index},
-            os.environ["OPENAI_API_KEY"],
-        )
+        try:
+            response = post_json(
+                f"{base}/v1/chat/completions",
+                {
+                    "model": args.model, "messages": messages, "n": 3, "temperature": 0.9, "max_tokens": 400,
+                    "seed": index, "chat_template_kwargs": {"enable_thinking": False},
+                },
+                os.environ["OPENAI_API_KEY"],
+            )
+        except RuntimeError as error:  # a prompt the API keeps failing is skipped, not the whole run
+            print(error, file=sys.stderr)
+            return None
         candidates = [
             c for choice in response["choices"] for c in parse_candidates(choice["message"].get("content") or "")[0]
         ]
@@ -55,11 +63,14 @@ def main() -> None:
         answer = "\n".join(f"{n}. {text}" for n, text in enumerate([gold, *others[: N_CANDIDATES - 1]], 1))
         return {"id": item["id"], "messages": [*messages, {"role": "assistant", "content": answer}]}
 
-    with ThreadPoolExecutor(args.concurrency) as pool:
-        rows = [row for row in pool.map(run, enumerate(items)) if row]
-    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
-        f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-    print(json.dumps({"prompts": len(items), "kept": len(rows), "teacher": args.model}))
+    kept = 0
+    with ThreadPoolExecutor(args.concurrency) as pool, open(args.out, "w", encoding="utf-8", newline="\n") as f:
+        for row in pool.map(run, enumerate(items, args.offset)):  # written as they finish, so a cut run keeps its rows
+            if row:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                f.flush()
+                kept += 1
+    print(json.dumps({"prompts": len(items), "kept": kept, "teacher": args.model}))
 
 
 if __name__ == "__main__":
