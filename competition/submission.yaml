@@ -132,15 +132,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/peytonali/nemotron-bolt-e4b-aac-expander"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "aac/sft-bolt-e4b-aac-lora.yaml"            # path of the Halo config you trained with
   command: "for i in $(seq 1 18) sft; do bash aac/rounds.sh $i; done  # one stage at a time: wait for its dev lines before the next"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/peytonali/aac-expander-train"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "aac/make_items.py, aac/sample.py, aac/make_sft.py, aac/make_aac_synth.py, aac/mix_sft.py"      # path of the code that generated it
   generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (RL samples, aac/sample.py)", "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017 (SFT alternatives, aac/make_sft.py; AAC conversations, aac/make_aac_synth.py)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python aac/eval.py --seed 0 --samples 16 --temperature 1.0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_data: "https://huggingface.co/datasets/peytonali/aac-expander-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -204,7 +204,7 @@ notes: >-
   eval items share an 8-word run with train text, nearly all SODA stock phrasing; on the other items this model finds
   68.7% (54.6% greedy) against 35.1% for DeepSeek V4.1 Flash. Held-out found by number of samples merged (from the
   same 3x1,000 runs): 0 54.0%, 2 58.6%, 4 62.2%, 8 65.8%, 16 69.3%. On-device check (aac/modal_app.py quantize and
-  evaluate_gguf): a 4-bit llama.cpp Q4_K_M GGUF (4.9 GiB) served by llama-server finds 64.5% on the seed-0 items
+  evaluate_gguf): a 4-bit llama.cpp Q4_K_M GGUF (4.9 GiB, https://huggingface.co/peytonali/nemotron-bolt-e4b-aac-expander-GGUF) served by llama-server finds 64.5% on the seed-0 items
   against 68.0% for bf16 on vLLM (-3.5, CI -5.6 to -1.4; quantization and sampler differ together), and against Kimi
   K3.1 Pro on its 291 items +5.8 (CI -0.3 to +12.4). On a laptop (Intel Core Ultra 7 155H, llama.cpp b13171,
   llama-batched-bench, 256-token shared prompt, 70 tokens per reply), one step takes about 5.2 s for 1 reply, 9.3 s
