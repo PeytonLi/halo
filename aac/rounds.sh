@@ -25,8 +25,10 @@ case $step in
     teacher=(--server https://api.tokenfactory.nebius.com --model deepseek-ai/DeepSeek-V4.1-Flash-1017 --concurrency 16)
     python aac/make_sft.py --items items/train_prompts_mix.jsonl --out sft-soda.jsonl --n_prompts 11982 "${teacher[@]}"
     python aac/make_sft.py --items items/train_prompts_aac.jsonl --out sft-aac.jsonl --n_prompts 1050 "${teacher[@]}"
-    python aac/mix_sft.py --out sft3.jsonl --rows sft-soda.jsonl --aac sft-aac.jsonl --aac_repeat 3
-    modal volume put --force halo-runs sft3.jsonl /aac/runs/sft3/rows.jsonl
-    modal run --detach aac/modal_app.py::round_ --model "$runs/r18/merged" --tag sft3 --n-prompts 0 --method sft ;;
+    python aac/make_aac_synth.py --examples items/train_prompts_aac.jsonl --out items/train_prompts_aac_synth.jsonl       --exclude aac/data/eval.jsonl aac/data/dev.jsonl aac/data/dev_long.jsonl aac/data/dev_aac.jsonl       --n_conversations 1000 "${teacher[@]}"
+    python aac/make_sft.py --items items/train_prompts_aac_synth.jsonl --out sft-aac-synth.jsonl --n_prompts 5009       "${teacher[@]}"
+    python aac/mix_sft.py --out sft6.jsonl --rows sft-soda.jsonl sft-aac-synth.jsonl --aac sft-aac.jsonl --aac_repeat 3
+    modal volume put --force halo-runs sft6.jsonl /aac/runs/sft6/rows.jsonl
+    modal run --detach aac/modal_app.py::round_ --model "$runs/r18/merged" --tag sft6 --n-prompts 0 --method sft       --overrides "--num_train_epochs=2" ;;
   *) echo "no round $step" >&2; exit 1 ;;
 esac

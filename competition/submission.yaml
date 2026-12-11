@@ -28,7 +28,7 @@ track: "ft-nemotron"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal"]
+partner_tracks: ["modal", "nebius"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "On-device AAC sentence expander: Nemotron Bolt E4B turns typed initials into the intended sentence"
@@ -38,12 +38,13 @@ description: >-
   People who type with switches, eye gaze or one finger (AAC users) spell out every letter, often at a few words a
   minute. This post-trains the 4B Nemotron 3.5 Bolt E4B, small enough to run on a tablet, to expand the initials of
   a sentence ("hwyd" -> "how was your day") into five ranked guesses given the conversation so far, and to retry
-  when the user adds the sentence's longest word. Training is Halo's offline GRPO with LoRA (scripts/training/grpo/offline.py),
-  run in rounds: the current policy samples 8 replies per prompt on SODA dialogue turns, aac/task.py scores them
-  (hit, best word match, share of guesses that fit the initials, duplicates, -0.5 for a malformed reply), and Halo
-  trains on the scored groups. Held out by dialogue and scored on SODA test turns and real AAC-user turns from
-  AACConversations, the share of sentences recovered rises from 7.8% to 21.1% (31.6% on the AAC turns), with
-  GSM8K unchanged.
+  when the user adds the sentence's longest word. Two Halo stages, both LoRA on one H100: 18 rounds of offline GRPO
+  (scripts/training/grpo/offline.py) where the model samples 8 replies per SODA dialogue turn and aac/task.py scores
+  them, then SFT (scripts/training/sft.py) on gold-first answers: the true sentence first and four fitting
+  alternatives a teacher wrote, over SODA turns, AACConversations train-split turns and fresh teacher-written AAC
+  conversations. On held-out SODA test turns and AACConversations test turns, the share of sentences recovered rises
+  from 7.8% to 54.2% (66.6% on AAC turns), keystroke savings turn positive (+21.0%), GSM8K holds, and on the same 300
+  items it ties Kimi K3.1 Pro (a thinking model using 21x the tokens) and beats it on the top-1 guess.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -65,7 +66,7 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "python aac/eval.py --seed 0"       # ONE command that reproduces your result
-  config: "aac/offline-grpo-bolt-e4b-aac-lora.yaml"        # path of the configuration it uses, if any
+  config: "aac/sft-bolt-e4b-aac-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 5     # how long the command takes on that hardware
@@ -81,7 +82,7 @@ result:
   metric: "found: intended sentence in the top 5 from initials, or from initials plus the longest word"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "% of held-out sentences"
   baseline: 7.8    # headline number WITHOUT your change (base commit, or the base model)
-  value: 21.1       # the same WITH it
+  value: 54.2       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
   conditions: "aac/eval.py, seeds 0, 1, 2, 1,000 of 3,067 held-out items per seed, greedy, thinking off, vLLM 0.32.0 (Halo 1.3.1 image), 1x H100; value is the mean over seeds"    # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -90,17 +91,18 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-  - {label: "found, all pools", baseline: 7.8, value: 21.1}
-  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 31.6}
-  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 30.1}
-  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 1.6}
-  - {label: "top-1 from initials", baseline: 2.1, value: 7.3}
-  - {label: "top-5 from initials", baseline: 3.4, value: 9.6}
-  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 19.8}
-  - {label: "replies in the five-line format", baseline: 100.0, value: 100.0}
-  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 91.9}
-  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: -15.6}
-  - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 93.3}
+  - {label: "found, all pools", baseline: 7.8, value: 54.2}
+  - {label: "found, AAC-user turns (AACConversations test)", baseline: 16.7, value: 66.6}
+  - {label: "found, SODA test, 3-12 words", baseline: 8.3, value: 63.6}
+  - {label: "found, SODA test, 13-25 words", baseline: 0.0, value: 32.7}
+  - {label: "top-1 from initials", baseline: 2.1, value: 30.3}
+  - {label: "top-5 from initials", baseline: 3.4, value: 34.9}
+  - {label: "top-5 from initials plus keyword", baseline: 7.0, value: 51.0}
+  - {label: "replies in the five-line format", baseline: 100.0, value: 99.9}
+  - {label: "guesses that fit the typed initials", baseline: 22.0, value: 92.2}
+  - {label: "keystroke savings (negative: costs keystrokes)", baseline: -29.7, value: 21.0}
+  - {label: "GSM8K test, 300 problems, accuracy", baseline: 92.0, value: 94.3}
+  - {label: "found, eval items sharing no 8-word run with any train text (2,678 over 3 seeds)", baseline: 8.7, value: 54.6}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -126,11 +128,11 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "aac/offline-grpo-bolt-e4b-aac-lora.yaml"            # path of the Halo config you trained with
-  command: "for i in $(seq 1 18); do bash aac/rounds.sh $i; done  # wait for each round's dev line before the next"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "aac/sft-bolt-e4b-aac-lora.yaml"            # path of the Halo config you trained with
+  command: "for i in $(seq 1 18) sft; do bash aac/rounds.sh $i; done  # one stage at a time: wait for its dev lines before the next"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "aac/make_items.py"      # path of the code that generated it
-  generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (the policy samples its own replies, aac/sample.py)"]    # models that generated the data, each as "<service>: <model>"
+  dataset_code: "aac/make_items.py, aac/sample.py, aac/make_sft.py, aac/make_aac_synth.py, aac/mix_sft.py"      # path of the code that generated it
+  generated_with: ["modal: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (RL samples, aac/sample.py)", "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017 (SFT alternatives, aac/make_sft.py; AAC conversations, aac/make_aac_synth.py)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python aac/eval.py --seed 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -142,7 +144,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every GPU job. Sampling and eval on 1x H100 with Halo's vLLM image, offline GRPO + LoRA training and merges on 1x H100 with Halo's hopper image, a Volume for runs, rounds driven inside Modal so they survive a closed laptop (aac/modal_app.py)"          # which partner platforms you used, and for what
+  used: "Modal: every GPU job, on 1x H100 each: sampling and eval on Halo's vLLM image, offline GRPO and SFT with LoRA and the merges on Halo's hopper image, a Volume for runs, stages driven inside Modal so they survive a closed laptop (aac/modal_app.py). Nebius Token Factory: DeepSeek V4.1 Flash as the teacher for the SFT data (about 18k requests) and the fresh AAC conversations, and the frontier baselines (DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM-5.4) on the same eval items"          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -171,29 +173,34 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["allenai/soda (train, dev and SODA eval sentences)", "willwade/AACConversations (AAC-user eval turns)", "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (base model)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["allenai/soda (train, dev and SODA eval sentences)", "willwade/AACConversations (AAC train and dev turns from its train split, eval turns from its test split)", "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (base model)", "deepseek-ai/DeepSeek-V4.1-Flash-1017 via Nebius (teacher for SFT alternatives and synthetic AAC conversations)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["aac/data/dev.jsonl", "aac/data/eval.jsonl"]       # paths with logs, traces or profiles
+artifacts: ["aac/data/dev.jsonl", "aac/data/dev_long.jsonl", "aac/data/dev_aac.jsonl", "aac/data/eval.jsonl"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: >-
   run.command and eval_command expect the model served with vLLM at VLLM_SERVER_URL (default http://localhost:8000),
-  e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. Round 18 of 18 was chosen on
-  the dev splits only (dev found 28.2%, best of all rounds); the eval split was scored only at the end, for round 15
-  and round 18. aac/contamination.py: no eval or dev sentence
-  equals a train sentence; 278 of 3,067 eval items share an 8-word run with train text (stock SODA phrases), and
-  those items score lower than the rest (SODA 3-12 words: 16.2% vs 29.4%), so they show no memorization.           # free form: anything else the judges should know
+  e.g. `vllm serve <model> --max-model-len 4096`; repeat with --seed 1 and --seed 2. The model was chosen on three dev
+  pools only (SODA validation 3-12 and 13-25 words, AACConversations train-split turns from conversations not in
+  eval): sft6 had the best AAC dev score (63.8%) and tied sft4 on the mean of the three. The eval split was scored at
+  the end, for round 15, round 18, sft3 and sft6. Frontier baselines on the same items through Nebius: DeepSeek V4.1
+  Flash found 33.2% (3x1,000); on the same 300 items Kimi K3.1 Pro with thinking found 59.0% against 55.3% for this
+  model (paired difference -3.7 points, 95% CI -10.0 to +2.7), top-1 25.0% against 32.7% (+7.7, CI +2.0 to +13.3),
+  with 1,454 output tokens per answer against 69; GLM-5.4 found 37.3%. aac/contamination.py: no eval or dev sentence
+  equals a train sentence; AACConversations conversations split by turn are kept wholly out of training. 336 of 3,067
+  eval items share an 8-word run with train text, nearly all SODA stock phrasing; on the other items this model finds
+  54.6% against 35.1% for DeepSeek V4.1 Flash.
 limitations: >-
-  Sentences of 13 to 25 words are almost never recovered (1.6%). Rounds 16-18 trained on a 50/50 mix of 13-25 and
-  3-12 word prompts: long-sentence guesses fit the initials more often (dev 67.8% -> 82.1% of guesses) and score a
-  higher reward, but whole long sentences are still not recovered. Keystroke
-  savings stay negative: when all guesses miss, the user types the whole sentence after the initials and keyword,
-  so on average the expander still costs keystrokes. Still behind a much larger model: DeepSeek V4.1 Flash, scored
-  on 300 eval items through Nebius Token Factory, found 33.0% (51.1% on AAC turns). Only English. The AAC turns
-  are simulated AAC-user utterances, and no AAC user has tried the model.     # free form: where it does not help, what it costs, what you did not test
+  On long sentences (13 to 25 words) it finds 32.7%, and part of that is learned SODA phrasing: 48.4% on long eval
+  items that share an 8-word run with train text against 27.6% on the rest. Kimi K3.1 Pro, a much larger model that
+  reasons first, still finds more AAC-user sentences (67.8% against 61.1% on the same 300 items). The SFT data comes
+  from one teacher, DeepSeek V4.1 Flash, so its alternatives carry that model's habits. Only English. The AAC turns,
+  in training and eval, are model-written AAC-user utterances from AACConversations or this project's generator, and
+  no AAC user has tried the model. Offline GRPO after SFT (round 19) broke the reply format, so the submitted model
+  ends with SFT.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
