@@ -215,7 +215,7 @@ def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", ite
 def run_round(
     model: str, tag: str, n_prompts: int, offset: int, seed: int, overrides: str, prompts: str, method: str = "grpo"
 ) -> None:
-    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on both dev pools.
+    """One RL round: sample from `model`, train a LoRA on the scored rows, merge, and score the merge on each dev pool.
     Rows already in runs/<tag>/rows.jsonl are reused. Results land on the Volume and in this log."""
     # Modal retries this function after a preemption, so each finished stage on the Volume is kept, not redone.
     run_dir = Path("/mnt/halo/aac/runs") / tag
@@ -226,7 +226,7 @@ def run_round(
     if not (merged / "model.safetensors.index.json").exists():
         merged = train.remote(model, tag, [o for o in overrides.split(" ") if o], method)
     print("merged:", merged)
-    for items in ("dev", "dev_long"):
+    for items in ("dev", "dev_long", "dev_aac"):
         for summary in evaluate.remote(str(merged), [0], 0, f"{tag}-{items}", items):
             print(f"{items}:", json.dumps(summary))
 
