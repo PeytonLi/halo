@@ -71,9 +71,9 @@ def _items(split: str, n: int, min_words: int, max_words: int, seed: int, pool: 
     raise ValueError(f"{SODA}:{split} yielded {len(items)} of {n} items")
 
 
-def _aac_items(n: int, seed: int) -> list[dict]:
-    """One AAC-user turn per English conversation of AACConversations' test split, with up to 3 turns before it."""
-    rows = load_dataset(AAC_CONVERSATIONS, split="test").filter(lambda r: r["language_code"].startswith("en"))
+def _aac_items(n: int, seed: int, split: str = "test") -> list[dict]:
+    """One AAC-user turn per English conversation of an AACConversations split, with up to 3 turns before it."""
+    rows = load_dataset(AAC_CONVERSATIONS, split=split).filter(lambda r: r["language_code"].startswith("en"))
     items, seen = [], set()
     for row in rows.shuffle(seed=seed):
         key = (row["language_code"], row["conversation_id"])
@@ -125,6 +125,7 @@ def main() -> None:
     parser.add_argument("--n_eval_aac", type=int, default=1_000)
     parser.add_argument("--n_train_long", type=int, default=6_000)
     parser.add_argument("--n_dev_long", type=int, default=300)
+    parser.add_argument("--n_dev_aac", type=int, default=300)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
@@ -149,7 +150,14 @@ def main() -> None:
     # deduplicated against everything above instead of the other way round, so dev and eval stay as they were.
     train_long = _items("train", args.n_train_long, 13, 25, args.seed + 2, "soda-long")
     dev_long = _items("validation", args.n_dev_long, 13, 25, args.seed + 1, "soda-long")
-    for name, rows in (("train_long", train_long), ("dev_long", dev_long)):
+    # AAC-user turns from the train split (the eval's come from test), to choose checkpoints off SODA's style.
+    # AACConversations reuses conversation ids across its splits, so turns of an eval conversation are left out.
+    eval_conversations = {item["id"].rsplit("-", 1)[0] for item in evaluation if item["pool"] == "aac"}
+    dev_aac = [
+        item for item in _aac_items(3 * args.n_dev_aac, args.seed, split="train")
+        if item["id"].rsplit("-", 1)[0] not in eval_conversations
+    ][: args.n_dev_aac]
+    for name, rows in (("train_long", train_long), ("dev_long", dev_long), ("dev_aac", dev_aac)):
         kept = [item for item in rows if normalize(item["gold"]) not in seen]
         seen |= {normalize(item["gold"]) for item in kept}
         print(f"{name}: dropped {len(rows) - len(kept)} items that repeat an earlier item")
@@ -160,6 +168,7 @@ def main() -> None:
     _write(args.out_dir / "eval.jsonl", evaluation)
     _write(args.out_dir / "train_prompts_long.jsonl", train_long)
     _write(args.out_dir / "dev_long.jsonl", dev_long)
+    _write(args.out_dir / "dev_aac.jsonl", dev_aac)
     _write(args.out_dir / "train_prompts_mix.jsonl", mix(train_long, train, args.seed))
 
 
