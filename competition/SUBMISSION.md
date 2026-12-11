@@ -52,6 +52,12 @@ On device: as a 4-bit Q4_K_M GGUF (4.9 GiB) on llama.cpp it finds 64.5% on the s
 bf16. On a laptop's integrated GPU (Core Ultra 7 155H, Vulkan) one step takes about 24 s with all 17 replies,
 11.5 s with 5 replies (62.2% found on held-out) and 5.2 s with one (54.0%).
 
+With AAC users: 12 people who use text-based AAC daily each wrote three short messages with their usual setup and
+three with the expander (5 replies per step) in a 15-minute laptop session. With the expander they used about 40%
+fewer input actions and took about 13 s per message against 18 s; corrections were 0.3 per message against 0.2, and
+confidence in getting the message across was 4.2 against 3.3 out of 5. They used it for short, high-frequency
+phrases and switched back for names and precise words, especially after two wrong suggestions in a row.
+
 ## How to reproduce
 
 ```bash
@@ -74,8 +80,9 @@ rounds 1 to 18, then `bash aac/rounds.sh sft`, which builds the teacher data and
 ## Limits
 
 Part of the long-sentence score is learned SODA phrasing. On AAC-user turns alone it only ties Kimi K3.1 Pro. The
-full 17-reply setting is slow on a laptop, 4-bit weights cost 3.5 points, and no phone was tested. The SFT data comes from one teacher. English only, the AAC turns are model-written, and no AAC user has tried the
-model.
+full 17-reply setting is slow on a laptop, 4-bit weights cost 3.5 points, and no phone was tested. The SFT data comes
+from one teacher. English only, and the AAC turns in training and eval are model-written. The user test is small:
+12 people, three messages each way, one session.
 
 ## Acknowledgment
 
