@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -42,6 +43,14 @@ train_image = (
     )
     .add_local_dir(AAC_DIR, "/root/aac", ignore=["__pycache__"])
 )
+gguf_image = (  # llama.cpp's own image: the GGUF converter, llama-quantize and a CUDA llama-server
+    modal.Image.from_registry("ghcr.io/ggml-org/llama.cpp:full-cuda", add_python="3.12")
+    .entrypoint([])
+    .pip_install("pyyaml")  # modal_app imports it at the top
+    # the converter's interpreter; the checkpoint's tokenizer config is in transformers 5's format
+    .run_commands("/usr/bin/python3 -m pip install --break-system-packages 'transformers>=5.26,<6'")
+    .add_local_dir(AAC_DIR, "/root/aac", ignore=["__pycache__"])
+)
 RECIPES = {  # method -> (Halo script, recipe); both train runs/<tag>/rows.jsonl
     "grpo": ("scripts/training/grpo/offline.py", "/root/aac/offline-grpo-bolt-e4b-aac-lora.yaml"),
     "sft": ("scripts/training/sft.py", "/root/aac/sft-bolt-e4b-aac-lora.yaml"),
@@ -69,19 +78,24 @@ def _start_vllm(model: str, log_path: Path) -> subprocess.Popen:
         "--max-num-seqs", "128",
         "--limit-mm-per-prompt", '{"image":0,"video":0,"audio":0}',
     ]  # fmt: skip
+    return _start_server(command, log_path)
+
+
+def _start_server(command: list[str], log_path: Path) -> subprocess.Popen:
+    """Start an OpenAI-compatible server on port 8000 and wait until /health answers."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
     server = subprocess.Popen(command, stdout=log_path.open("w"), stderr=subprocess.STDOUT)
     deadline = time.time() + 45 * 60
     while time.time() < deadline:
         if server.poll() is not None:
-            raise RuntimeError(f"vllm exited with {server.returncode}:\n{log_path.read_text()[-4000:]}")
+            raise RuntimeError(f"{command[0]} exited with {server.returncode}:\n{log_path.read_text()[-4000:]}")
         try:
             if urllib.request.urlopen("http://localhost:8000/health", timeout=5).status == 200:
                 return server
         except OSError:
             time.sleep(5)
     server.kill()
-    raise TimeoutError(f"vllm not healthy after 45 min:\n{log_path.read_text()[-4000:]}")
+    raise TimeoutError(f"{command[0]} not healthy after 45 min:\n{log_path.read_text()[-4000:]}")
 
 
 @app.function(
@@ -94,24 +108,66 @@ def _start_vllm(model: str, log_path: Path) -> subprocess.Popen:
 def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval", eval_args: str = "") -> list[dict]:
     """Serve `model` and score it once per seed on aac/data/<items>.jsonl; per-item outputs land under evals/<tag>/."""
     out_dir = Path("/mnt/halo/evals") / tag
-    out_dir.mkdir(parents=True, exist_ok=True)
     server = _start_vllm(model, out_dir / "vllm.log")
-    summaries = []
     try:
-        for seed in seeds:
-            result = subprocess.run(
-                ["python", "/root/aac/eval.py", "--seed", str(seed), "--n", str(n), "--items", f"/root/aac/data/{items}.jsonl",
-                 "--out", str(out_dir / f"seed{seed}.jsonl"), *eval_args.split()],
-                capture_output=True, text=True, env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
-            )  # fmt: skip
-            print(result.stderr[-3000:])
-            if result.returncode:
-                raise RuntimeError(f"eval seed {seed} failed:\n{result.stderr[-4000:]}")
-            summaries.append(json.loads(result.stdout.strip().splitlines()[-1]))
+        return _score(out_dir, seeds, n, items, eval_args)
     finally:
         server.terminate()
         volume.commit()
+
+
+def _score(out_dir: Path, seeds: list[int], n: int, items: str, eval_args: str) -> list[dict]:
+    """Run aac/eval.py once per seed against the server on port 8000; per-item outputs land in out_dir."""
+    summaries = []
+    for seed in seeds:
+        result = subprocess.run(
+            [sys.executable, "/root/aac/eval.py", "--seed", str(seed), "--n", str(n), "--items", f"/root/aac/data/{items}.jsonl",
+             "--out", str(out_dir / f"seed{seed}.jsonl"), *eval_args.split()],
+            capture_output=True, text=True, env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
+        )  # fmt: skip
+        print(result.stderr[-3000:])
+        if result.returncode:
+            raise RuntimeError(f"eval seed {seed} failed:\n{result.stderr[-4000:]}")
+        summaries.append(json.loads(result.stdout.strip().splitlines()[-1]))
     return summaries
+
+
+@app.function(image=gguf_image, volumes={"/mnt/halo": volume}, cpu=8, memory=49152, timeout=2 * 3600)
+def quantize(model: str, out_dir: str, kind: str = "Q4_K_M") -> str:
+    """Convert a merged Hugging Face checkpoint to GGUF and quantize it; returns the quantized file's Volume path."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    full = out / "model-bf16.gguf"
+    if not full.exists():
+        _run(["/usr/bin/python3", "/app/convert_hf_to_gguf.py", model, "--outtype", "bf16", "--outfile", str(full)])
+    quantized = out / f"model-{kind}.gguf"
+    if not quantized.exists():
+        _run(["/app/llama-quantize", str(full), str(quantized), kind])
+    volume.commit()
+    return str(quantized)
+
+
+@app.function(image=gguf_image, gpu="H100", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
+def evaluate_gguf(gguf: str, seeds: list[int], n: int, tag: str, items: str = "eval", eval_args: str = "") -> list[dict]:
+    """Serve a GGUF with llama-server and score it like `evaluate`."""
+    out_dir = Path("/mnt/halo/evals") / tag
+    command = ["/app/llama-server", "-m", gguf, "--port", "8000", "-ngl", "999", "--jinja",
+               "--parallel", "32", "--ctx-size", str(32 * 4096), "--kv-unified", "-fa", "on"]  # fmt: skip
+    server = _start_server(command, out_dir / "llama-server.log")
+    try:
+        return _score(out_dir, seeds, n, items, eval_args)
+    finally:
+        server.terminate()
+        volume.commit()
+
+
+@app.local_entrypoint()
+def gguf(model: str, out_dir: str, seeds: str = "0", n: int = 1000, tag: str = "gguf", eval_args: str = "") -> None:
+    """Quantize `model` to Q4_K_M under `out_dir` on the Volume, then score it with llama-server."""
+    quantized = quantize.remote(model, out_dir)
+    print("quantized:", quantized)
+    for summary in evaluate_gguf.remote(quantized, [int(s) for s in seeds.split(",")], n, tag, "eval", eval_args):
+        print(json.dumps(summary))
 
 
 @app.function(
