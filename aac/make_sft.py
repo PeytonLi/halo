@@ -54,6 +54,8 @@ def main() -> None:
             c for choice in response["choices"] for c in parse_candidates(choice["message"].get("content") or "")[0]
         ]
         gold = item["gold"].strip()
+        if len(gold) > 1 and gold[0] in "\"'“" and gold[-1] in "\"'”":  # SODA quotes some turns whole
+            gold = gold[1:-1]
         others = []
         for candidate in candidates:
             if fits(candidate, typed) and normalize(candidate) not in {normalize(gold), *map(normalize, others)}:
