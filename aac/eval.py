@@ -29,7 +29,7 @@ METRICS = (
 )  # fmt: skip
 
 
-def post_json(url: str, payload: dict, api_key: str, retries: int = 4) -> dict:
+def post_json(url: str, payload: dict, api_key: str, retries: int = 7) -> dict:
     request = urllib.request.Request(
         url,
         data=json.dumps(payload).encode(),
