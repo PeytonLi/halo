@@ -4,8 +4,9 @@
     python aac/eval.py --seed 0 --typed my_sentences.txt     # one sentence per line, or "partner turn<TAB>sentence"
 
 Each item is asked twice, as a user would: from the initials alone, then from the initials with the longest word
-spelled out. The seed picks which held-out items are scored; decoding is greedy with thinking off. The last line
-printed is a JSON summary, overall and per pool: top-1 / top-5 exact match from initials, top-5 with the keyword,
+spelled out. The seed picks which held-out items are scored; decoding is greedy with thinking off, and with
+`--samples K` the greedy reply is merged with K sampled ones (task.combine): fitting candidates first, by vote.
+The last line printed is a JSON summary, overall and per pool: top-1 / top-5 exact match from initials, top-5 with the keyword,
 `found` (either step), format validity, the share of candidates that fit what was typed, keystroke savings and
 mean output tokens.
 """
@@ -20,7 +21,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from task import build_messages, keystroke_savings, score, typed_items
+from task import build_messages, combine, keystroke_savings, score, typed_items
 
 DEFAULT_ITEMS = Path(__file__).parent / "data" / "eval.jsonl"
 METRICS = (
@@ -83,6 +84,8 @@ def main() -> None:
     parser.add_argument("--concurrency", type=int, default=32)
     parser.add_argument("--max_tokens", type=int, default=256)
     parser.add_argument("--out", help="write per-item outputs to this JSONL file")
+    parser.add_argument("--samples", type=int, default=0, help="sampled replies merged with the greedy one")
+    parser.add_argument("--temperature", type=float, default=1.0, help="temperature of the --samples replies")
     args = parser.parse_args()
 
     base = args.server.rstrip("/").removesuffix("/v1")
@@ -90,31 +93,41 @@ def main() -> None:
     model = args.model or _served_model(base, api_key)
     items = _load_items(args)
 
-    def expand(context: list, typed: list[str]) -> tuple[str, int]:
+    def chat(context: list, typed: list[str], temperature: float, n: int) -> tuple[list[str], int]:
         response = post_json(
             f"{base}/v1/chat/completions",
             {
                 "model": model,
                 "messages": build_messages(context, typed),
-                "temperature": 0.0,
+                "temperature": temperature,
+                "n": n,
                 "max_tokens": args.max_tokens,
                 "seed": args.seed,
                 "chat_template_kwargs": {"enable_thinking": False},
             },
             api_key,
         )
-        return response["choices"][0]["message"].get("content") or "", response["usage"]["completion_tokens"]
+        return [c["message"].get("content") or "" for c in response["choices"]], response["usage"]["completion_tokens"]
+
+    def expand(context: list, typed: list[str]) -> tuple[str, int, list[str]]:
+        replies, tokens = chat(context, typed, 0.0, 1)
+        if not args.samples:
+            return replies[0], tokens, replies
+        sampled, sampled_tokens = chat(context, typed, args.temperature, args.samples)
+        replies += sampled
+        return combine(replies, typed), tokens + sampled_tokens, replies
 
     def run(item: dict) -> dict:
         gold = item["gold"]
         initials, keyword = typed_items(gold), typed_items(gold, keyword=True)
-        completion, tokens = expand(item["context"], initials)
-        completion_keyword, _ = expand(item["context"], keyword)
+        completion, tokens, replies = expand(item["context"], initials)
+        completion_keyword, _, replies_keyword = expand(item["context"], keyword)
         first, second = score(completion, gold, initials), score(completion_keyword, gold, keyword)
         return item | first | {
             "completion": completion,
             "completion_keyword": completion_keyword,
             "output_tokens": tokens,
+            **({"replies": replies, "replies_keyword": replies_keyword} if args.samples else {}),
             "top5_keyword": second["top5"],
             "found": first["top5"] or second["top5"],
             "format_ok": first["format_ok"] and second["format_ok"],

@@ -91,7 +91,7 @@ def _start_vllm(model: str, log_path: Path) -> subprocess.Popen:
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=3 * 3600,
 )
-def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval") -> list[dict]:
+def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval", eval_args: str = "") -> list[dict]:
     """Serve `model` and score it once per seed on aac/data/<items>.jsonl; per-item outputs land under evals/<tag>/."""
     out_dir = Path("/mnt/halo/evals") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -101,7 +101,7 @@ def evaluate(model: str, seeds: list[int], n: int, tag: str, items: str = "eval"
         for seed in seeds:
             result = subprocess.run(
                 ["python", "/root/aac/eval.py", "--seed", str(seed), "--n", str(n), "--items", f"/root/aac/data/{items}.jsonl",
-                 "--out", str(out_dir / f"seed{seed}.jsonl")],
+                 "--out", str(out_dir / f"seed{seed}.jsonl"), *eval_args.split()],
                 capture_output=True, text=True, env=os.environ | {"VLLM_SERVER_URL": "http://localhost:8000"},
             )  # fmt: skip
             print(result.stderr[-3000:])
@@ -205,8 +205,9 @@ def train(model: str, tag: str, overrides: list[str], method: str = "grpo") -> s
 
 
 @app.local_entrypoint()
-def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", items: str = "eval") -> None:
-    summaries = evaluate.remote(model, [int(s) for s in seeds.split(",")], n, tag, items)
+def main(model: str, seeds: str = "0,1,2", n: int = 1000, tag: str = "base", items: str = "eval", eval_args: str = "") -> None:
+    """`eval_args` passes extra flags to aac/eval.py, e.g. "--samples 8 --temperature 1.0"."""
+    summaries = evaluate.remote(model, [int(s) for s in seeds.split(",")], n, tag, items, eval_args)
     for summary in summaries:
         print(json.dumps(summary))
 

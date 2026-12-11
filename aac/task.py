@@ -109,6 +109,19 @@ def score(completion: str, gold: str, typed: list[str]) -> dict:
     }
 
 
+def combine(completions: list[str], typed: list[str]) -> str:
+    """Merge several replies to one prompt into a single five-line reply. Each candidate scores 1/rank in every
+    reply it appears in; candidates that fit what was typed come first, highest score first, and the rest only fill
+    empty slots. Ties keep first-seen order, so pass the greedy reply first."""
+    votes: dict[str, list] = {}
+    for completion in completions:
+        for rank, candidate in enumerate(parse_candidates(completion)[0], 1):
+            if key := normalize(candidate):
+                votes.setdefault(key, [candidate, 0.0])[1] += 1 / rank
+    ranked = sorted(votes.values(), key=lambda cv: (not fits(cv[0], typed), -cv[1]))
+    return "\n".join(f"{i}. {c}" for i, (c, _) in enumerate(ranked[:N_CANDIDATES], 1))
+
+
 def keystroke_savings(gold: str, initials_rank: int, keyword_rank: int) -> float:
     """Share of keystrokes saved against typing the sentence out, for a user who types the initials and picks a
     candidate, else spells the rest of the keyword and picks, else types the whole sentence anyway."""
@@ -146,4 +159,8 @@ if __name__ == "__main__":
     assert keystroke_savings("I want to go home", 2, 0) == (full - 6) / full
     assert keystroke_savings("I want to go home", 0, 1) == (full - 9) / full
     assert keystroke_savings("I want to go home", 0, 0) == (full - 8 - full) / full
+    greedy = "1. I want to go home\n2. It was good here\n3. I went to get help\n4. Is what the guy has\n5. I wish to go"
+    merged = combine([greedy, "1. I wish to go home\n2. I want to go home", "1. I want to go home\n2. Its fine"], initials)
+    assert merged.splitlines() == ["1. I want to go home", "2. I wish to go home", "3. I went to get help",
+                                   "4. Is what the guy has", "5. It was good here"], merged
     print("task.py self-check passed")
