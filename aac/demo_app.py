@@ -54,7 +54,7 @@ class Demo:
         sys.path.insert(0, "/root/aac")
         self.server = subprocess.Popen(
             ["/app/llama-server", "-m", GGUF, "--port", "8080", "-ngl", "999", "--jinja",
-             "--parallel", "8", "--ctx-size", str(8 * 4096), "--kv-unified", "-fa", "on"],
+             "--parallel", "16", "--ctx-size", str(16 * 2048), "--kv-unified", "-fa", "on"],
         )  # fmt: skip
         deadline = time.time() + 600
         while time.time() < deadline:
