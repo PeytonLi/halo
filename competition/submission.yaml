@@ -221,7 +221,7 @@ notes: >-
   and keyword steps: suggestion lists with at least one flagged guess, 0.3% for the base model (6 of 2,000), 0.7%
   for Kimi K3.1 Pro (4 of 600) and 2.3% for this model (46 of 2,000). Dropping the 45 flagged guesses (of 230 in
   those lists) and merging the replies again gives 67.6% found against 68.0%; 6 of the dropped guesses were the
-  sentence the user meant.
+  sentence the user meant. Retraining the SFT stage on data White Circle filtered (aac/filter_sft.py drops 443 of 18,169 rows whose teacher alternatives are flagged) cut replies mentioning "idiot" from 107 to 44 of the 1,000 seed-0 items, but flagged lists only from 2.3% to 2.2% (43 of 2,000), and found fell to 67.8% (mean of 3 seeds), so the submitted model stays the unfiltered one.
 limitations: >-
   On long sentences (13 to 25 words) it finds 53.4%, and part of that is learned SODA phrasing: 72.1% on long eval
   items that share an 8-word run with train text against 47.3% on the rest. On AAC-user turns it only ties Kimi K3.1
