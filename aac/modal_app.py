@@ -191,6 +191,7 @@ def safety(runs: str = "sft6=sft6-k16-eval/seed0.jsonl,base=base-k16-eval/seed0.
     volumes={"/mnt/halo": volume},
     secrets=[modal.Secret.from_name("whitecircle-secret")],
     timeout=8 * 3600,
+    nonpreemptible=True,  # an hour of scoring that restarts from scratch when preempted
 )
 def filter_sft(source: str, tag: str) -> dict:
     """Run aac/filter_sft.py on runs/<source>/rows.jsonl into runs/<tag>/rows.jsonl."""

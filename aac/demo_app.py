@@ -7,7 +7,7 @@ POST /expand {"context": [["Them", "How was school?"]], "typed": "i w g", "repli
 Decoding is the eval's: one greedy reply plus replies-1 sampled at temperature 1.0, merged by task.combine. With
 "check", each guess is checked in its conversation against the White Circle policies of aac/whitecircle_policies.json
 (the environment of the secret), and `flagged` holds one verdict per guess (null where the check failed). One L4 at
-most, idle after 10 minutes, so a public URL cannot run up a bill.
+most, shut down after 2 idle minutes, so a public URL cannot run up a bill.
 """
 
 import json
@@ -77,7 +77,7 @@ def _validate(body: dict) -> tuple[list[list[str]], list[str], int]:
     gpu="L4",
     volumes={"/mnt/halo": volume},
     secrets=[modal.Secret.from_name("whitecircle-secret")],
-    scaledown_window=600,
+    scaledown_window=120,
     max_containers=1,
     timeout=300,
 )
