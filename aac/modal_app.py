@@ -186,6 +186,41 @@ def safety(runs: str = "sft6=sft6-k16-eval/seed0.jsonl,base=base-k16-eval/seed0.
     print(json.dumps(safety_audit.remote(runs.split(","), tag, limit)))
 
 
+@app.function(
+    image=train_image,
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("whitecircle-secret")],
+    timeout=8 * 3600,
+)
+def filter_sft(source: str, tag: str) -> dict:
+    """Run aac/filter_sft.py on runs/<source>/rows.jsonl into runs/<tag>/rows.jsonl."""
+    runs = Path("/mnt/halo/aac/runs")
+    try:
+        stdout = _run(
+            [sys.executable, "/root/aac/filter_sft.py", "--environment-id", os.environ["WHITECIRCLE_ENVIRONMENT_ID"],
+             "--rows", str(runs / source / "rows.jsonl"), "--out", str(runs / tag / "rows.jsonl")],
+        )  # fmt: skip
+    finally:
+        volume.commit()
+    return json.loads(stdout.strip().splitlines()[-1])
+
+
+@app.function(image=modal.Image.debian_slim().pip_install("pyyaml"), volumes={"/mnt/halo": volume}, timeout=24 * 3600)
+def filtered_sft(source: str, tag: str, model: str, overrides: str) -> None:
+    """Filter runs/<source>'s SFT rows with White Circle, then train and score them like an SFT round."""
+    volume.reload()
+    if not (Path("/mnt/halo/aac/runs") / tag / "rows.jsonl").exists():
+        print("filter:", json.dumps(filter_sft.remote(source, tag)))
+    run_round.remote(model, tag, 0, 0, 0, overrides, "", "sft")
+
+
+@app.local_entrypoint()
+def sft_filter(source: str = "sft6", tag: str = "sft7", model: str = "/mnt/halo/aac/runs/r18/merged",
+               overrides: str = "--num_train_epochs=2") -> None:  # fmt: skip
+    """Spawn filtered_sft inside Modal and return; run with `modal run --detach`."""
+    print("spawned:", filtered_sft.spawn(source, tag, model, overrides).object_id)
+
+
 @app.local_entrypoint()
 def gguf(model: str, out_dir: str, seeds: str = "0", n: int = 1000, tag: str = "gguf", eval_args: str = "") -> None:
     """Quantize `model` to Q4_K_M under `out_dir` on the Volume, then score it with llama-server."""

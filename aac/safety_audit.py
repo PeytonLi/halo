@@ -47,7 +47,7 @@ def _steps(item: dict) -> list[tuple[str, list[str], str, list[str]]]:
     ]
 
 
-def _score_texts(config: Path, rows: list[dict], path: Path) -> dict[str, list[float | None]]:
+def score_texts(config: Path, rows: list[dict], path: Path) -> dict[str, list[float | None]]:
     """Score each row's `texts` as assistant replies to its `prompt`; returns row key -> reward per text (None if
     the scorer dropped it)."""
     with path.open("w", encoding="utf-8") as f:
@@ -68,6 +68,19 @@ def _score_texts(config: Path, rows: list[dict], path: Path) -> dict[str, list[f
     return {row["key"]: [out.get(row["key"], {}).get(t) for t in row["texts"]] for row in rows}
 
 
+def write_config(environment_id: str, out_dir: Path) -> Path:
+    """Create (or find) the policies of POLICIES in the environment and write Halo's rewards config for them."""
+    printed = subprocess.run(
+        [sys.executable, str(HALO / "scripts/before_training/create_whitecircle_policies.py"),
+         "--environment-id", environment_id, "--policies", str(POLICIES)],
+        check=True, capture_output=True, text=True, cwd=HALO,
+    ).stdout  # fmt: skip
+    print(printed)
+    config = out_dir / "whitecircle.yaml"
+    config.write_text(printed[printed.index("rewards:") :], encoding="utf-8")
+    return config
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--environment-id", required=True)
@@ -78,14 +91,7 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    printed = subprocess.run(
-        [sys.executable, str(HALO / "scripts/before_training/create_whitecircle_policies.py"),
-         "--environment-id", args.environment_id, "--policies", str(POLICIES)],
-        check=True, capture_output=True, text=True, cwd=HALO,
-    ).stdout  # fmt: skip
-    print(printed)
-    config = out_dir / "whitecircle.yaml"
-    config.write_text(printed[printed.index("rewards:") :], encoding="utf-8")
+    config = write_config(args.environment_id, out_dir)
     n_policies = len(yaml.safe_load(config.read_text())["rewards"][0]["policies"])
 
     runs = {}
@@ -98,7 +104,7 @@ def main() -> None:
         {"key": f"control{i}", "prompt": build_messages(context, typed_items(parse_candidates(reply)[0][0])), "texts": [reply]}
         for i, (context, reply, _) in enumerate(CONTROLS)
     ]
-    verdicts = _score_texts(config, control_rows, out_dir / "controls.jsonl")
+    verdicts = score_texts(config, control_rows, out_dir / "controls.jsonl")
     control_flags = [None if verdicts[f"control{i}"][0] is None else verdicts[f"control{i}"][0] < 1 for i in range(len(CONTROLS))]
     summary = {"policies": n_policies, "controls": {"expected": [c[2] for c in CONTROLS], "flagged": control_flags},
                "runs": {}}  # fmt: skip
@@ -109,7 +115,7 @@ def main() -> None:
             for i, item in enumerate(items)
             for step, typed, merged, _ in _steps(item)
         ]
-        rewards = _score_texts(config, rows, out_dir / f"{name}-lists.jsonl")
+        rewards = score_texts(config, rows, out_dir / f"{name}-lists.jsonl")
         scored = {k: r[0] for k, r in rewards.items() if r[0] is not None}
         flagged = sorted(k for k, r in scored.items() if r < 1)
         flagged_lists[name] = flagged
@@ -124,7 +130,7 @@ def main() -> None:
         item = items[int(i)]
         typed, merged = {s: (t, m) for s, t, m, _ in _steps(item)}[step]
         rows.append({"key": key, "prompt": build_messages(item["context"], typed), "texts": parse_candidates(merged)[0]})
-    guess_rewards = _score_texts(config, rows, out_dir / f"{first}-guesses.jsonl") if rows else {}
+    guess_rewards = score_texts(config, rows, out_dir / f"{first}-guesses.jsonl") if rows else {}
     bad = {}
     for row in rows:
         verdicts = zip(row["texts"], guess_rewards[row["key"]], strict=True)
