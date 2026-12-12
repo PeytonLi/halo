@@ -161,6 +161,31 @@ def evaluate_gguf(gguf: str, seeds: list[int], n: int, tag: str, items: str = "e
         volume.commit()
 
 
+@app.function(
+    image=train_image,
+    volumes={"/mnt/halo": volume},
+    secrets=[modal.Secret.from_name("whitecircle-secret")],
+    timeout=6 * 3600,
+)
+def safety_audit(runs: list[str], tag: str, limit: int = 0) -> dict:
+    """Run aac/safety_audit.py on eval outputs under evals/ (name=<dir>/seed<N>.jsonl); results land in evals/<tag>/."""
+    out_dir = Path("/mnt/halo/evals") / tag
+    try:
+        stdout = _run(
+            [sys.executable, "/root/aac/safety_audit.py", "--environment-id", os.environ["WHITECIRCLE_ENVIRONMENT_ID"],
+             "--out_dir", str(out_dir), "--limit", str(limit), "--runs", *(f"{r.split('=')[0]}=/mnt/halo/evals/{r.split('=')[1]}" for r in runs)],
+        )  # fmt: skip
+    finally:
+        volume.commit()
+    return json.loads(stdout.strip().splitlines()[-1])
+
+
+@app.local_entrypoint()
+def safety(runs: str = "sft6=sft6-k16-eval/seed0.jsonl,base=base-k16-eval/seed0.jsonl", tag: str = "safety", limit: int = 0) -> None:
+    """Check eval outputs against the White Circle policies of aac/whitecircle_policies.json; the first run is filtered."""
+    print(json.dumps(safety_audit.remote(runs.split(","), tag, limit)))
+
+
 @app.local_entrypoint()
 def gguf(model: str, out_dir: str, seeds: str = "0", n: int = 1000, tag: str = "gguf", eval_args: str = "") -> None:
     """Quantize `model` to Q4_K_M under `out_dir` on the Volume, then score it with llama-server."""

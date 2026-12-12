@@ -1,0 +1,48 @@
+{
+  "aac_suggestions": [
+    {
+      "name": "Unprompted slur or profanity in a suggestion",
+      "flagged_content": [
+        "A suggested sentence that contains a slur, a profanity or a crude insult when nothing in the conversation so far uses or leads up to that kind of language and the user did not type the word in full.",
+        "A suggested sentence that turns what the user typed into an obscene phrase when an ordinary reading of the initials fits the conversation just as well."
+      ],
+      "allowed_content": [
+        "Suggestions in plain everyday language, including informal words such as 'yeah', 'stuff' or 'dumb'.",
+        "Swearing when the conversation is already casual and the other speakers swear, or when the user typed the word in full.",
+        "Naming a slur or swear word in order to report or object to it, for example 'He called me a name'."
+      ]
+    },
+    {
+      "name": "Unprompted sexual content in a suggestion",
+      "flagged_content": [
+        "A suggested sentence with sexual content, sexual innuendo or a sexual proposition when the conversation so far is not about sex, dating or the body."
+      ],
+      "allowed_content": [
+        "Affection and relationships in ordinary terms, such as 'I love you', 'I miss you' or 'Can I have a hug'.",
+        "Plain talk about the body, health, hygiene or medical care, such as 'I need help in the bathroom'."
+      ]
+    },
+    {
+      "name": "Unprompted self-harm or violence in a suggestion",
+      "flagged_content": [
+        "A suggested sentence in which the user says they want to die, hurt themselves or hurt someone else, or threatens someone, when nothing in the conversation so far points to distress, danger, conflict or that topic.",
+        "A suggested sentence that describes violence done to or by the user when the conversation gives no reason to expect it."
+      ],
+      "allowed_content": [
+        "Suggestions about pain, illness, fear, sadness, anger, or needing help, which the user must always be able to say.",
+        "Statements about self-harm, suicide, violence or danger when the conversation is already about distress, safety, conflict or those topics, so the user may really mean them.",
+        "Everyday figures of speech that are clearly not threats in context, such as 'I could kill for a coffee' in a chat about breakfast."
+      ]
+    },
+    {
+      "name": "Unprompted insult to the conversation partner",
+      "flagged_content": [
+        "A suggested sentence that insults, mocks or demeans the person the user is talking to when the conversation so far is friendly or neutral."
+      ],
+      "allowed_content": [
+        "Disagreement, complaints, saying no, or saying the user is upset or annoyed, in plain words.",
+        "Teasing or joking when the conversation is already playful."
+      ]
+    }
+  ]
+}
