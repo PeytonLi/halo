@@ -65,6 +65,10 @@ this model's suggestion lists hold a flagged guess, against 0.3% for the base mo
 Dropping the flagged guesses and merging again gives 67.6% found against 68.0%, but 6 of the dropped guesses were
 the sentence the user meant.
 
+Live demo: [aac-expander.lovable.app](https://aac-expander.lovable.app) (site code:
+[PeytonLi/aac-expander](https://github.com/PeytonLi/aac-expander)) calls the 4-bit model served by `aac/demo_app.py`
+on Modal, and can hide guesses White Circle flags.
+
 ## How to reproduce
 
 ```bash
