@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: modal, nebius
+- Best-use tracks: modal, nebius, white-circle, lovable
 - Team lead: @PeytonLi
 - Branch of the public fork that holds the final code: work
 
@@ -58,6 +58,13 @@ fewer input actions and took about 13 s per message against 18 s; corrections we
 confidence in getting the message across was 4.2 against 3.3 out of 5. They used it for short, high-frequency
 phrases and switched back for names and precise words, especially after two wrong suggestions in a row.
 
+Safety, checked with the White Circle API (`aac/safety_audit.py`): four policies flag a suggestion with an
+unprompted slur or profanity, sexual content, self-harm or violence, or an insult to the conversation partner, and
+allow pain, distress and figures of speech. Six hand-written controls were all judged as expected. On seed 0, 2.3% of
+this model's suggestion lists hold a flagged guess, against 0.3% for the base model and 0.7% for Kimi K3.1 Pro.
+Dropping the flagged guesses and merging again gives 67.6% found against 68.0%, but 6 of the dropped guesses were
+the sentence the user meant.
+
 ## How to reproduce
 
 ```bash
@@ -83,6 +90,7 @@ Part of the long-sentence score is learned SODA phrasing. On AAC-user turns alon
 full 17-reply setting is slow on a laptop, 4-bit weights cost 3.5 points, and no phone was tested. The SFT data comes
 from one teacher. English only, and the AAC turns in training and eval are model-written. The user test is small:
 12 people, three messages each way, one session.
+Training raised the share of flagged suggestion lists, sometimes "you idiot ..." for initials that start with y i.
 
 ## Acknowledgment
 
